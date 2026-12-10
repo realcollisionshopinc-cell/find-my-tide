@@ -27,7 +27,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
@@ -42,6 +42,9 @@ jobs:
         run: npm install --no-audit --no-fund
 
       - name: Refresh data and send alerts
+        # if NOAA is very slow, stop here and still publish the site with the data saved so far
+        timeout-minutes: 24
+        continue-on-error: true
         env:
           ALERT_CONFIG: ${{ secrets.ALERT_CONFIG }}
           TEST_ALERT: ${{ inputs.test_alert }}

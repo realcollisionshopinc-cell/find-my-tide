@@ -21,6 +21,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = path.join(ROOT, 'data');
 const UA = { 'User-Agent': 'personal-fishing-conditions-app (GitHub Actions job)' };
 const NOW = new Date();
+const START = Date.now(); // the slow optional downloads are skipped once the job has run this long, so the site always publishes
 const iso = d => d.toISOString().replace(/\.\d+Z$/, 'Z');
 // Area covered: Texas coast / Houston to Villahermosa, east past Haiti, north to the South Carolina coast.
 const BOX = { s: 17.5, n: 34, w: -98, e: -71 };
@@ -30,10 +31,10 @@ const inBox = (la, lo) => la >= BOX.s && la <= BOX.n && lo >= BOX.w && lo <= BOX
 
 async function readJSON(f, d = null) { try { return JSON.parse(await fs.readFile(path.join(DATA, f), 'utf8')); } catch { return d; } }
 const writeJSON = (f, o) => fs.writeFile(path.join(DATA, f), JSON.stringify(o));
-async function get(url, type = 'text', tries = 3) {
+async function get(url, type = 'text', tries = 3, ms = 90000) {
   for (let i = 0; i < tries; i++) {
     try {
-      const r = await fetch(url, { headers: UA, signal: AbortSignal.timeout(90000) });
+      const r = await fetch(url, { headers: UA, signal: AbortSignal.timeout(ms) });
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return type === 'json' ? await r.json() : await r.text();
     } catch (e) {
@@ -98,7 +99,7 @@ const ERD = 'https://coastwatch.noaa.gov/erddap/griddap';
 const NODATA = -32768;
 const lastTime = async ds => (await get(`${ERD}/${ds}.csv?time%5B(last)%5D`)).split('\n')[2]?.trim();
 async function ascii(url) {
-  const lines = (await get(url)).split('\n');
+  const lines = (await get(url, 'text', 1, 240000)).split('\n'); // big satellite grids: one try of up to 4 min (asciiRetry tries again)
   const h = {};
   for (let k = 0; k < 6; k++) { const [a, b] = lines[k].trim().split(/\s+/); h[a.toLowerCase()] = +b; }
   const nc = h.ncols, nr = h.nrows, nd = h.nodata_value;
@@ -122,7 +123,7 @@ const i16d = (arr, nc) => {
 // true if a saved picture already covers the current area (so a same-day picture can be kept)
 const sameBox = (g, tol = 0.1, enc = 'i16dgz') => g && g.enc === enc && Math.abs(g.lat0 - BOX.s) < tol && Math.abs(g.lon0 - BOX.w) < tol &&
   Math.abs(g.lat0 + (g.nlat - 1) * g.dlat - BOX.n) < tol && Math.abs(g.lon0 + (g.nlon - 1) * g.dlon - BOX.e) < tol;
-async function asciiRetry(url, tries = 3) {
+async function asciiRetry(url, tries = 2) {
   for (let t = 1; ; t++) { try { return await ascii(url); } catch (e) { if (t >= tries) throw e; await new Promise(r => setTimeout(r, 5000 * t)); } }
 }
 
@@ -130,21 +131,22 @@ async function asciiRetry(url, tries = 3) {
 const ACSPO = 'noaacwLEOACSPOSSTL3SnrtCDaily', BLEND = 'noaacwBLENDEDsstDNDaily';
 const timeBack = async (ds, n) => (await get(`${ERD}/${ds}.csv?time%5Blast-${n}%5D`)).split('\n')[2]?.trim();
 async function sst() {
-  const old = await readJSON('sst.json');
-  const [t2, t5] = await Promise.all([lastTime(ACSPO), lastTime(BLEND)]);
-  let msg;
-  if (old?.time === t2 && old?.fillTime === t5 && sameBox(old)) msg = `unchanged (${t2})`;
-  else { const o = await sstFor(t2, t5); await writeJSON('sst.json', o); msg = `new image ${t2}: ${o.counts}`; }
-  // the 3 days before the newest, for "Break movement" and live migration (newest vs. 3 days before) (only downloaded when they change)
-  for (const n of [1, 2, 3]) {
-    try {
-      const [a, b] = await Promise.all([timeBack(ACSPO, n), timeBack(BLEND, n)]);
-      const o = await readJSON(`sst-d${n}.json`);
-      if (o?.time === a && o?.fillTime === b && sameBox(o)) continue;
-      await writeJSON(`sst-d${n}.json`, await sstFor(a, b)); msg += `; day -${n} ${a}`;
-    } catch (e) { msg += `; day -${n} failed (${e.message})`; }
+  // Newest picture plus the 3 days before it (for "Break movement" and live migration).
+  // When a new day arrives, the saved pictures just shift back a slot, so usually only 1 new picture is downloaded.
+  const files = ['sst.json', 'sst-d1.json', 'sst-d2.json', 'sst-d3.json'];
+  const saved = (await Promise.all(files.map(f => readJSON(f)))).filter(o => o && sameBox(o));
+  const want = await Promise.all([0, 1, 2, 3].map(n => n === 0 ? Promise.all([lastTime(ACSPO), lastTime(BLEND)]) : Promise.all([timeBack(ACSPO, n), timeBack(BLEND, n)]).catch(() => null)));
+  const msg = [];
+  for (let n = 0; n < 4; n++) {
+    if (!want[n]) { msg.push(`day -${n}: time not found`); continue; }
+    const [a, b] = want[n];
+    const have = saved.find(o => o.time === a && o.fillTime === b);
+    if (have) { await writeJSON(files[n], have); msg.push(`${n ? `day -${n}` : 'newest'} ${a} kept`); continue; }
+    if (n > 0 && Date.now() - START > 12 * 60e3) { msg.push(`day -${n} skipped (out of time, next run)`); continue; }
+    try { const o = await sstFor(a, b); await writeJSON(files[n], o); msg.push(`${n ? `day -${n}` : 'newest'} ${a} new`); }
+    catch (e) { if (n === 0) throw e; msg.push(`day -${n} failed (${e.message})`); }
   }
-  return msg;
+  return msg.join('; ');
 }
 async function sstFor(t2, t5) {
   const hi = await asciiRetry(`${ERD}/${ACSPO}.esriAscii?sea_surface_temperature%5B(${t2})%5D${mapBox(1)}`);
@@ -391,8 +393,9 @@ await step('marine zone forecasts', () => zones(publicSpots));
 await step('hurricane center', nhc);
 await step('satellite water temp', sst);
 await step('satellite water clarity', clarity);
-await step('currents and eddies', ocean);
-await step('weed (sargassum)', weed);
+const late = () => Date.now() - START > 15 * 60e3; // past 15 min: leave the extras for the next run
+await step('currents and eddies', () => late() ? 'skipped (out of time, next run)' : ocean());
+await step('weed (sargassum)', () => late() ? 'skipped (out of time, next run)' : weed());
 await step('forecast accuracy', () => skill(allSpots, obs));
 if (cfg) await step('phone alerts', () => alerts(cfg, allSpots));
 else console.log('skip phone alerts (no ALERT_CONFIG secret yet)');
