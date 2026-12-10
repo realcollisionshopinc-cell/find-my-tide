@@ -1,0 +1,12 @@
+{
+  "name": "find-my-tide",
+  "private": true,
+  "type": "module",
+  "description": "Personal fishing conditions app. The helper job in scripts/update.mjs keeps data/ fresh.",
+  "scripts": {
+    "update": "node scripts/update.mjs"
+  },
+  "dependencies": {
+    "web-push": "^3.6.7"
+  }
+}
