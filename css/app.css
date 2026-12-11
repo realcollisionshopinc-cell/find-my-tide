@@ -5,6 +5,8 @@
   --teal: #0b6e74; --tealbg: #e6f3f3; --tealink: #084f54;
   --go: #0f6b3a; --caution: #b45309; --nogo: #a3161a;
   --great: #0f6b3a; --good: #4fa36b; --fair: #e0a030; --slow: #c2352b; --none: #d5dde5;
+  /* the same four as readable text (the bar colors above are too light or too dark for numbers) */
+  --great-t: #0f6b3a; --good-t: #2d7a4b; --fair-t: #8f5f06; --slow-t: #b0302a; --none-t: #5b6b7a;
   --warnbg: #fff4e0; --warnline: #e8b860; --warnink: #8a4b00;
   --fishoff: #d5dde5; --moonbg: #0f1c2b;
   color-scheme: light;
@@ -15,6 +17,7 @@ body.dark {
   --teal: #5fc0c6; --tealbg: #15333a; --tealink: #a6e0e3;
   --go: #3d9e68; --caution: #c9823a; --nogo: #d9615a;
   --great: #3d9e68; --good: #2f7a51; --fair: #a07a34; --slow: #9c4640; --none: #2a3846;
+  --great-t: #5cc48a; --good-t: #8cc9a2; --fair-t: #d9ab5c; --slow-t: #e8857d; --none-t: #9fb0c0;
   --warnbg: #2b2216; --warnline: #6e5426; --warnink: #ecc584;
   --fishoff: #2a3846; --moonbg: #0a121b;
   color-scheme: dark;
@@ -24,6 +27,7 @@ body.night {
   --teal: #ff6b5e; --tealbg: #1a0503; --tealink: #ff6b5e;
   --go: #ff6b5e; --caution: #ff6b5e; --nogo: #ff6b5e;
   --great: #ff6b5e; --good: #c8473d; --fair: #7a2a24; --slow: #2a0907; --none: #1a0503;
+  --great-t: #ff6b5e; --good-t: #ff6b5e; --fair-t: #e0473d; --slow-t: #c63d33; --none-t: #c63d33;
   --warnbg: #1a0503; --warnline: #5a1a14; --warnink: #ff6b5e;
   --fishoff: #3a0d0d; --moonbg: #0a0000;
   color-scheme: dark;

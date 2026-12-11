@@ -1,5 +1,5 @@
 // Service worker: lets the app open with weak or no signal, and shows phone alerts.
-const VERSION = 'v8';
+const VERSION = 'v9';
 // Weak signal on the water: if the network takes longer than this and a saved copy exists, use the saved copy
 // (the download keeps going in the background and is saved for next time).
 const SLOW_MS = 6000;

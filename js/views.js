@@ -34,7 +34,7 @@ route(/^\/spot\/([^/]+)\/hours\/(\w+)(?:\/(night))?(?:\/d\/(\d{4}-\d\d-\d\d))?$/
     <div class="chips">${days.map(k => `<a class="chip ${k === key ? 'on' : ''}" href="#/spot/${esc(sid)}/hours/${field}${night ? '/night' : ''}/d/${k}">${esc(fmtDayShort(k))}</a>`).join('')}</div>
     <div class="card scroll"><table class="t"><thead><tr><th>Time</th><th class="n">Fish</th><th${col('wind')}>Wind mph</th><th${col('wave')}>Waves ft</th><th${col('current')}>Current</th><th${col('tide')}>Tide ft</th><th${col('rain')} class="n">Rain</th>${field === 'pres' ? '<th class="n" style="font-weight:800">Pressure</th>' : ''}</tr></thead><tbody>
     ${rows.map(r => { const h = r.h, t = ts(r); return `<tr class="tap${r.t <= Date.now() && r.t + HOUR > Date.now() ? ' sel' : ''}" data-go="/spot/${esc(sid)}/hour/${r.t}">
-      <td style="white-space:nowrap">${esc(fmtHour(r.t))}</td><td class="n"><b style="color:var(--${biteClass(r.score)})">${r.score}</b></td>
+      <td style="white-space:nowrap">${esc(fmtHour(r.t))}</td><td class="n"><b style="color:var(--${biteClass(r.score)}-t)">${r.score}</b></td>
       <td${col('wind')}>${h.wind != null ? `${arrow(towardOf(h.wdir))} ${Math.round(h.wind)}${h.gust != null ? `<span class="sm"> g${Math.round(h.gust)}</span>` : ''}` : '--'}</td>
       <td${col('wave')}>${h.wave != null ? h.wave.toFixed(1) : '--'}${h.chop != null ? `<span class="sm"> chop ${h.chop.toFixed(1)}</span>` : ''}</td>
       <td${col('current')}>${h.cur != null ? `${arrow(h.curDir)} ${h.cur.toFixed(1)}` : '--'}</td>
@@ -193,6 +193,6 @@ route(/^\/month\/([^/]+)$/, async sid => {
     <div class="card">Days with a weather forecast use the full rating. Past that, the rating uses <b>tide, moon and sun only</b> and is marked <b>early outlook</b>. Check again as the day gets closer.</div>
     <div class="card scroll"><table class="t"><thead><tr><th>Day</th><th>Moon</th><th class="n">Day</th><th class="n">Night</th><th></th></tr></thead><tbody>
     ${rows.map(r => `<tr class="tap" ${r.outlook ? '' : `data-go="/spot/${esc(sid)}/d/${r.key}"`}><td style="white-space:nowrap">${esc(fmtDayShort(r.key))}</td><td>${moonSvg(r.astro.moonPhase, 22)}</td>
-      <td class="n"><b style="color:var(--${biteClass(r.day)})">${r.day ?? '--'}</b></td><td class="n"><b style="color:var(--${biteClass(r.night)})">${r.night ?? '--'}</b></td>
+      <td class="n"><b style="color:var(--${biteClass(r.day)}-t)">${r.day ?? '--'}</b></td><td class="n"><b style="color:var(--${biteClass(r.night)}-t)">${r.night ?? '--'}</b></td>
       <td class="sm">${r.outlook ? 'early outlook' : 'forecast'}</td></tr>`).join('')}</tbody></table></div>`, 'week');
 });

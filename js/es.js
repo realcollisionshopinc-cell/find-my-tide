@@ -410,7 +410,7 @@ export const ES_RULES = [
   [/^(.+?) \((.+?)\) is on your Home screen now\.$/, m => `${m[1]} (${m[2]}) ya está en tu pantalla de inicio.`],
   [/^(.+) is on your Home screen now\.$/, m => `${m[1]} ya está en tu pantalla de inicio.`],
   [/^(\d+) spots? with full conditions, on your Home screen now:$/, m => `${m[1]} lugar${m[1] === '1' ? '' : 'es'} con condiciones completas, ya en tu pantalla de inicio:`],
-  [/^No points found in (.+)\.(.*)$/, m => `No se encontraron puntos en ${m[1]}. Usa GPX, KML o CSV con columnas de latitud y longitud, o escribe "nombre, lat, lon".`],
+  [/^No points found in (.+?)\. Use GPX.*$/, m => `No se encontraron puntos en ${m[1] === 'typed list' ? 'la lista escrita' : m[1]}. Usa GPX, KML o CSV con columnas de latitud y longitud, o escribe "nombre, lat, lon".`],
   [/^Removed (.+)\. Its catch log entries are kept\.$/, m => `Se quitó ${m[1]}. Sus registros de pesca se conservan.`],
   [/^Saved (.+)$/, m => `Guardado ${m[1]}`],
   [/^Restored (\d+) log entries, (\d+) spots and (\d+) points\.?$/, m => `Restaurados ${m[1]} registros, ${m[2]} lugares y ${m[3]} puntos.`],
