@@ -130,7 +130,8 @@ route(/^\/spot\/([^/]+)\/details$/, async sid => {
       ${st.map(x => `<tr><td>${esc(x.name)} <span class="sm">(${esc(x.id)})</span></td><td class="n">${x.dist.toFixed(0)} mi</td><td class="n">${x.ok ? esc(fmtAge(x.t)) : '<b style="color:var(--nogo)">offline</b>'}</td></tr>`).join('')}
     </tbody></table><div class="sm">Readings within ${SETTINGS.data.measuredMaxMiles} mi show as "Now" on the main screen with their distance. Offline stations are checked every update and used again as soon as they report.</div></div>
     ${zone ? `<div class="card"><div class="lbl" style="margin-bottom:6px">NWS marine forecast · ${esc(zone.id)}</div><div class="sm">${esc(zone.name)}${zone.issued ? ` · fetched ${esc(fmtAge(zone.issued))}` : ''}</div>
-      ${periods.map(p => `<p style="margin:8px 0"><b>${esc(p.name)}:</b> ${esc(p.text)}</p>`).join('') || '<div class="sm">Not available right now.</div>'}
+      ${periods.length ? '<div class="sm esonly">Official NWS text, in English only.</div>' : ''}
+      ${periods.map(p => `<p style="margin:8px 0" data-notr><b>${esc(p.name)}:</b> ${esc(p.text)}</p>`).join('') || '<div class="sm">Not available right now.</div>'}
       ${zone.text ? `<details><summary>Full text</summary><pre class="zone">${esc(zone.text)}</pre></details>` : ''}</div>` : ''}
     <div class="card"><div class="lbl" style="margin-bottom:6px">Second opinion (opens the official page)</div>${links.map(([l, u]) => `<a class="btn ghost small" style="margin-top:8px" href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a>`).join('')}</div>`;
   show(html, 'home');

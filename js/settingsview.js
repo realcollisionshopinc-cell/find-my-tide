@@ -4,10 +4,12 @@ import { esc, fmtAge } from './util.js';
 import { banner, back } from './ui.js';
 import { store } from './store.js';
 import { DEFAULT_SPOTS } from './spots.js';
+import { lang, setLang } from './i18n.js';
+import { showInstall, standalone as installed } from './onboard.js';
 
 const b64u = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const fromB64u = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((s.length + 3) % 4)), c => c.charCodeAt(0));
-const standalone = () => window.matchMedia?.('(display-mode: standalone)').matches || navigator.standalone === true;
+const standalone = installed;
 const isIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
 async function vapidKeys() {
@@ -46,16 +48,24 @@ route(/^\/settings$/, async () => {
     ['Buoy readings', sh.buoys?.fetched], ['Satellite water temp image', sh.sst?.time], ['Water clarity image', sh.clarity?.time],
     ['Marine forecasts', sh.zones?.fetched], ['Forecast accuracy check', sh.skill?.updated],
   ];
+  const theme = p.theme || 'light';
   show(`${back('#/', 'Home')}<h1>Settings</h1>
+    <div class="card" data-notr><b>${lang() === 'es' ? 'Idioma' : 'Language'}</b><div class="grid2" style="margin-top:8px"><button class="btn ${lang() === 'en' ? '' : 'ghost'} small" data-lang="en">English</button><button class="btn ${lang() === 'es' ? '' : 'ghost'} small" data-lang="es">Español</button></div></div>
+    <div class="card"><b>Appearance</b><div class="sm">Dark mode is easier on the eyes indoors. Night mode (red on black) still takes over at night if it is on.</div>
+      ${[['light', 'Light'], ['dark', 'Dark'], ['system', 'Match my device']].map(([v, l]) => `<label class="toggle"><span>${l}</span><input type="radio" name="theme" value="${v}" ${theme === v ? 'checked' : ''}></label>`).join('')}</div>
     <div class="card"><b>Night mode</b><div class="sm">Red on black to protect night vision.</div>
       ${[['auto', 'Automatic: on after sunset, off at sunrise'], ['on', 'Always on'], ['off', 'Always off']].map(([v, l]) => `<label class="toggle"><span>${l}</span><input type="radio" name="night" value="${v}" ${p.night === v ? 'checked' : ''}></label>`).join('')}
       <div class="sm">The Night mode / Day mode button on a spot switches by hand until the next sunrise or sunset.</div></div>
     <div class="card"><b>Phone alerts</b><div class="sm" style="margin-bottom:6px">Free web push, sent by your GitHub update job every 30 minutes.</div>${alertsBlock}</div>
     <div class="card"><b>Data status</b><table class="t"><tbody>${ages.map(([l, t]) => `<tr><td>${l}</td><td class="n">${t ? esc(fmtAge(Date.parse(t))) : 'not yet'}</td></tr>`).join('')}</tbody></table>
       <button class="btn ghost small" id="refresh" style="margin-top:8px;width:100%">Refresh everything now</button></div>
+    ${installed() ? '' : '<div class="card"><b>Install the app</b><div class="sm" style="margin-bottom:8px">Put Find My Tide on your phone or computer.</div><button class="btn ghost small" id="install" style="width:100%">Install the app</button></div>'}
     <div class="card"><b>Scoring</b><div class="sm">All rating and safety numbers are in <b>js/settings.js</b> in your GitHub repository. Edit it there and the app and alerts both use the new numbers. Changes you approve from the catch log apply on this phone right away.</div></div>`, 'home');
 
   document.querySelectorAll('input[name=night]').forEach(r => r.onchange = () => { const q = store.prefs(); q.night = r.value; delete q.nightOverride; store.setPrefs(q); go('#/settings'); });
+  document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => setLang(b.dataset.lang));
+  document.querySelectorAll('input[name=theme]').forEach(r => r.onchange = () => { const q = store.prefs(); q.theme = r.value; store.setPrefs(q); go('#/settings'); });
+  document.getElementById('install')?.addEventListener('click', showInstall);
   document.getElementById('refresh').onclick = async e => { e.target.textContent = 'Refreshing...'; app.conds.clear(); await getShared(true); go('#/'); };
   const saveToggles = () => { const q = store.prefs(); q.alerts = { fishDays: document.getElementById('aFish').checked, storms: document.getElementById('aStorm').checked }; store.setPrefs(q); };
   document.getElementById('aFish')?.addEventListener('change', saveToggles);

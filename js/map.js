@@ -7,6 +7,7 @@ import { banner, back, tag } from './ui.js';
 import { store } from './store.js';
 import { SETTINGS } from './settings.js';
 import { MIGRATION, PATHS, routeDir, areaWord, dirWord, liveFront } from './migration.js';
+import { lang } from './i18n.js';
 
 const L = () => window.L;
 const TEAL = '#0b6e74', ORANGE = '#c2410c';
@@ -430,7 +431,7 @@ let mapOn = { ...DEFAULT_ON }, mapDay = 0;
 addEventListener('hashchange', e => { if (!/#\/(map|temp)/.test(e.newURL)) { mapFish = null; mapOn = { ...DEFAULT_ON }; mapDay = 0; } });
 
 // Live and typical migration for a fish. live = per route: { path, now, prev } from liveFront (null while loading).
-const MONTHS = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
+const MONTHS = [lang() === 'es' ? 'E' : 'J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D']; // January is "Enero" in Spanish
 const MOVE_MI = 20; // the fish's water must grow or shrink this much in 3 days to count as a move (smaller is noise)
 // Compares how many miles of the route have water the fish can use (as a share of what the satellite saw, so clouds
 // on one day don't count as a move). Growing = spreading away from the Keys; shrinking = pulling back toward them.

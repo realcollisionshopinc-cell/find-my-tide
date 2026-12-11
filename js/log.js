@@ -60,7 +60,7 @@ route(/^\/log(?:\/new\/([^/]+))?$/, async sidArg => {
 
   const list = log.slice(0, 30).map(e => {
     const m = matchOf(e);
-    return `<div class="card"><div class="row" style="font-size:15px;font-weight:700"><span>${esc(fmtDate(e.t))} · ${esc(e.spotName)}</span>${m ? `<b style="color:${m === 'Matched' ? 'var(--go)' : m === 'Missed' ? 'var(--nogo)' : 'var(--mute)'}">${m}</b>` : ''}</div>
+    return `<div class="card"><div class="row" style="font-size:15px;font-weight:700"><span>${esc(fmtDate(e.t))} · ${esc(e.spotName)}</span>${m ? `<b style="color:${m === 'Matched' ? 'var(--go)' : m === 'Missed' ? 'var(--nogo)' : 'var(--mute)'}">${m === 'Close' ? 'Rating close' : m}</b>` : ''}</div>
       <div style="font-size:15px">${e.count} ${esc(e.fish || 'fish')}${e.size ? `, biggest ${e.size} in` : ''} · ${esc(fmtTime(e.t))}</div>
       <div class="sm">${esc(condText(e.cond))}${e.notes ? ` · ${esc(e.notes)}` : ''}</div>
       <button class="btn ghost small" data-del="${esc(e.id)}" style="margin-top:6px;min-height:44px">Delete</button></div>`;

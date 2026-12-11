@@ -3,6 +3,12 @@
 A personal fishing conditions app for 7 South Florida spots, plus any spots you add.
 It works as a website and as an iPhone Home Screen app. Everything it uses is free.
 
+**English and Spanish.** On a first visit the app asks for a language, then whether night mode
+should turn on by itself at sunset, then shows simple steps to install it on a phone or computer
+(each question is asked once). The **EN | ES** switch in the top corner changes the language anytime.
+Settings also has **Appearance**: Light, Dark, or Match my device. Night mode (red on black) wins
+over dark mode when it is on. The official NWS forecast text and phone alerts stay in English.
+
 ## Setup (about 15 minutes, all on github.com)
 
 1. **Make the repository.** On github.com, click **+** (top right), then **New repository**.
@@ -101,6 +107,8 @@ You apply or undo those suggestions on your phone.
 | `index.html`, `css/`, `js/` | The app (no build step) |
 | `js/settings.js` | All scoring settings |
 | `js/spots.js` | The 7 starting spots and the FWC rules links |
+| `js/i18n.js`, `js/es.js` | The language switch and all Spanish text |
+| `js/onboard.js` | First-visit pop-ups (language, night mode, install) and the EN \| ES switch |
 | `data/` | Files written by the GitHub job |
 | `scripts/update.mjs` | The GitHub job |
 | `.github/workflows/update.yml` | When the job runs |

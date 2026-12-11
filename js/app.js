@@ -53,11 +53,18 @@ export function nightActive() {
 }
 // The Night/Day button: switches by hand until the next sunrise or sunset.
 export function setNight(v) { const p = store.prefs(); p.nightOverride = { v, until: sunNow().nextEvent }; store.setPrefs(p); }
-function applyTheme() {
-  const n = nightActive();
-  document.body.classList.toggle('night', n);
-  document.querySelector('meta[name=theme-color]')?.setAttribute('content', n ? '#000000' : '#f2f5f6');
+// Appearance: light, dark, or match the phone/computer. Night mode (red on black) wins when it is on.
+export function darkActive() {
+  const th = store.prefs().theme || 'light';
+  return th === 'dark' || (th === 'system' && !!window.matchMedia?.('(prefers-color-scheme: dark)').matches);
 }
+export function applyTheme() {
+  const n = nightActive(), d = !n && darkActive();
+  document.body.classList.toggle('night', n);
+  document.body.classList.toggle('dark', d);
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content', n ? '#000000' : d ? '#0e1621' : '#f2f5f6');
+}
+window.matchMedia?.('(prefers-color-scheme: dark)').addEventListener?.('change', () => applyTheme());
 
 // ---------- router ----------
 const routes = [];

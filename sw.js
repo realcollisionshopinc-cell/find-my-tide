@@ -1,5 +1,5 @@
 // Service worker: lets the app open with weak or no signal, and shows phone alerts.
-const VERSION = 'v7';
+const VERSION = 'v8';
 // Weak signal on the water: if the network takes longer than this and a saved copy exists, use the saved copy
 // (the download keeps going in the background and is saved for next time).
 const SLOW_MS = 6000;
@@ -16,7 +16,8 @@ const SHELL = `shell-${VERSION}`, DATA = 'data', LIB = 'lib';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/main.js', 'js/app.js', 'js/views.js', 'js/map.js', 'js/log.js', 'js/settingsview.js', 'js/ui.js', 'js/store.js',
   'js/data.js', 'js/score.js', 'js/astro.js', 'js/util.js', 'js/settings.js', 'js/spots.js', 'js/features.js', 'js/migration.js',
-  'icons/icon-192.png', 'icons/apple-touch-icon.png'];
+  'js/i18n.js', 'js/es.js', 'js/onboard.js',
+  'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png'];
 const LIBS = ['https://unpkg.com/leaflet@1.9.4/dist/leaflet.css', 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'];
 
 self.addEventListener('install', e => {
