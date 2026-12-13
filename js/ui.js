@@ -39,7 +39,8 @@ export function biteBar(rated, onlyNow, hrefFor) {
 }
 
 const TABS = [['home', '#/', 'Home', '<path d="M3 11l9-8 9 8M5 10v10h14V10"/>'], ['map', '#/map', 'Map', '<path d="M9 4l-6 2v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>'],
-  ['week', '#/week', 'Week', '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'], ['log', '#/log', 'Log', '<path d="M5 4h11l3 3v13H5z"/><path d="M8 10h8M8 14h8M8 18h5"/>']];
+  ['week', '#/week', 'Week', '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'], ['log', '#/log', 'Log', '<path d="M5 4h11l3 3v13H5z"/><path d="M8 10h8M8 14h8M8 18h5"/>'],
+  ['marinas', '#/marinas', 'Marinas', '<circle cx="12" cy="5" r="2"/><path d="M12 7v14M8 11h8M5 14a7 7 0 0014 0"/>']];
 export function tabBar(active) {
   return `<nav class="tabs" aria-label="Main"><div>${TABS.map(([id, href, label, svg]) =>
     `<a href="${href}" class="${active === id ? 'on' : ''}" ${active === id ? 'aria-current="page"' : ''}><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">${svg}</svg>${label}</a>`).join('')}</div></nav>`;

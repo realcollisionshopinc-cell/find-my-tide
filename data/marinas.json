@@ -1,0 +1,3127 @@
+{
+    "updated":  "2026-12-12",
+    "note":  "Researched places. check = confirmed (2 different sources agree) | single (one source) | disagree | null (not found). Hours 'sunset' = closes at sunset, 'sunrise' = opens at sunrise. limited = only location, public/private, hours and live bait are kept because the other details could not be confirmed by two sources.",
+    "places":  [
+                   {
+                       "id":  "naples-city-dock",
+                       "name":  "Naples City Dock",
+                       "area":  "naples",
+                       "type":  "marina",
+                       "address":  "880 12th Ave S, Naples, FL 34102",
+                       "latitude":  26.13235,
+                       "longitude":  -81.79264,
+                       "phone":  "(239) 213-3070",
+                       "website":  "https://www.naplesgov.com/cdw",
+                       "baitSold":  [
+                                        "live shrimp"
+                                    ],
+                       "baitHours":  "same",
+                       "hours":  {
+                                     "mon":  [
+                                                 "07:00",
+                                                 "17:00"
+                                             ],
+                                     "tue":  [
+                                                 "07:00",
+                                                 "17:00"
+                                             ],
+                                     "wed":  [
+                                                 "07:00",
+                                                 "17:00"
+                                             ],
+                                     "thu":  [
+                                                 "07:00",
+                                                 "17:00"
+                                             ],
+                                     "fri":  [
+                                                 "07:00",
+                                                 "17:00"
+                                             ],
+                                     "sat":  [
+                                                 "07:00",
+                                                 "17:00"
+                                             ],
+                                     "sun":  [
+                                                 "07:00",
+                                                 "17:00"
+                                             ]
+                                 },
+                       "dayNotes":  [
+                                        {
+                                            "date":  "2026-12-25",
+                                            "text":  "Closed Christmas Day"
+                                        },
+                                        {
+                                            "date":  "2027-12-25",
+                                            "text":  "Closed Christmas Day"
+                                        }
+                                    ],
+                       "notes":  "City-run marina with a fuel dock (ethanol-free gas and diesel). The city also sells frozen bait (herring, squid, chum). No ramp here; the city ramp is Naples Landing. Bait netting and fishing are not allowed at the dock.",
+                       "ramp":  null,
+                       "fuel":  true,
+                       "ice":  true,
+                       "baitShop":  true,
+                       "restrooms":  null,
+                       "fishCleaning":  null,
+                       "lastChecked":  "2026-12-12",
+                       "baitChecked":  null,
+                       "check":  {
+                                     "phone":  "confirmed",
+                                     "address":  "confirmed",
+                                     "hours":  "confirmed",
+                                     "bait":  "single",
+                                     "fees":  null
+                                 },
+                       "source":  [
+                                      {
+                                          "url":  "https://www.naplesgov.com/cdw",
+                                          "label":  "City of Naples: City Dock & Waterfront",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "phone",
+                                                        "address",
+                                                        "hours",
+                                                        "bait",
+                                                        "fuel",
+                                                        "ice"
+                                                    ]
+                                      },
+                                      {
+                                          "url":  "https://waterwayguide.com/marina/naples-city-dock",
+                                          "label":  "Waterway Guide",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "phone",
+                                                        "address",
+                                                        "hours",
+                                                        "fuel"
+                                                    ]
+                                      }
+                                  ],
+                       "access":  "public"
+                   },
+                   {
+                       "id":  "naples-landing",
+                       "name":  "Naples Landings Park and Boat Launch",
+                       "area":  "naples",
+                       "type":  "launch",
+                       "access":  "public",
+                       "limited":  true,
+                       "address":  "1101 9th St S, Naples, FL 34102",
+                       "latitude":  26.13554,
+                       "longitude":  -81.79284,
+                       "phone":  null,
+                       "website":  null,
+                       "baitSold":  [
+
+                                    ],
+                       "baitHours":  null,
+                       "hours":  {
+                                     "mon":  [
+                                                 "08:00",
+                                                 "sunset"
+                                             ],
+                                     "tue":  [
+                                                 "08:00",
+                                                 "sunset"
+                                             ],
+                                     "wed":  [
+                                                 "08:00",
+                                                 "sunset"
+                                             ],
+                                     "thu":  [
+                                                 "08:00",
+                                                 "sunset"
+                                             ],
+                                     "fri":  [
+                                                 "08:00",
+                                                 "sunset"
+                                             ],
+                                     "sat":  [
+                                                 "08:00",
+                                                 "sunset"
+                                             ],
+                                     "sun":  [
+                                                 "08:00",
+                                                 "sunset"
+                                             ]
+                                 },
+                       "dayNotes":  [
+
+                                    ],
+                       "notes":  "",
+                       "ramp":  null,
+                       "fuel":  null,
+                       "ice":  null,
+                       "baitShop":  null,
+                       "restrooms":  null,
+                       "fishCleaning":  null,
+                       "lastChecked":  "2026-12-12",
+                       "baitChecked":  null,
+                       "check":  {
+                                     "phone":  null,
+                                     "address":  "single",
+                                     "hours":  "single",
+                                     "bait":  "single",
+                                     "fees":  null
+                                 },
+                       "source":  [
+                                      {
+                                          "url":  "https://gis.myfwc.com/mapping/rest/services/Open_Data/FWC_Florida_Boat_Ramp_Inventory/MapServer/4",
+                                          "label":  "FWC Florida Boat Ramp Inventory (CO00646SJ)",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "address",
+                                                        "hours",
+                                                        "pin"
+                                                    ]
+                                      }
+                                  ]
+                   },
+                   {
+                       "id":  "bayview-park",
+                       "name":  "Bayview Park Boat Ramp",
+                       "area":  "naples",
+                       "type":  "launch",
+                       "access":  "public",
+                       "limited":  true,
+                       "address":  "1500 Danford St, Naples, FL 34112",
+                       "latitude":  26.10279,
+                       "longitude":  -81.78460,
+                       "phone":  null,
+                       "website":  null,
+                       "baitSold":  [
+
+                                    ],
+                       "baitHours":  null,
+                       "hours":  {
+                                     "mon":  [
+                                                 "06:00",
+                                                 "sunset"
+                                             ],
+                                     "tue":  [
+                                                 "06:00",
+                                                 "sunset"
+                                             ],
+                                     "wed":  [
+                                                 "06:00",
+                                                 "sunset"
+                                             ],
+                                     "thu":  [
+                                                 "06:00",
+                                                 "sunset"
+                                             ],
+                                     "fri":  [
+                                                 "06:00",
+                                                 "sunset"
+                                             ],
+                                     "sat":  [
+                                                 "06:00",
+                                                 "sunset"
+                                             ],
+                                     "sun":  [
+                                                 "06:00",
+                                                 "sunset"
+                                             ]
+                                 },
+                       "dayNotes":  [
+
+                                    ],
+                       "notes":  "",
+                       "ramp":  null,
+                       "fuel":  null,
+                       "ice":  null,
+                       "baitShop":  null,
+                       "restrooms":  null,
+                       "fishCleaning":  null,
+                       "lastChecked":  "2026-12-12",
+                       "baitChecked":  null,
+                       "check":  {
+                                     "phone":  null,
+                                     "address":  "confirmed",
+                                     "hours":  "single",
+                                     "bait":  "single",
+                                     "fees":  null
+                                 },
+                       "source":  [
+                                      {
+                                          "url":  "https://www.collierparks.com/Parks-and-Beaches/Boat-Parks/Bayview-Park",
+                                          "label":  "Collier County Parks: Bayview Park",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "address",
+                                                        "hours"
+                                                    ]
+                                      },
+                                      {
+                                          "url":  "https://gis.myfwc.com/mapping/rest/services/Open_Data/FWC_Florida_Boat_Ramp_Inventory/MapServer/4",
+                                          "label":  "FWC Florida Boat Ramp Inventory (CO00212ZA)",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "address",
+                                                        "pin"
+                                                    ]
+                                      }
+                                  ]
+                   },
+                   {
+                       "id":  "cocohatchee-river-park",
+                       "name":  "Cocohatchee River Park Marina",
+                       "area":  "naples",
+                       "type":  "both",
+                       "access":  "public",
+                       "limited":  true,
+                       "address":  "13531 Vanderbilt Dr, Naples, FL 34110",
+                       "latitude":  26.29361,
+                       "longitude":  -81.82002,
+                       "phone":  null,
+                       "website":  null,
+                       "baitSold":  null,
+                       "baitHours":  null,
+                       "hours":  {
+                                     "mon":  [
+                                                 "06:00",
+                                                 "sunset"
+                                             ],
+                                     "tue":  [
+                                                 "06:00",
+                                                 "sunset"
+                                             ],
+                                     "wed":  [
+                                                 "06:00",
+                                                 "sunset"
+                                             ],
+                                     "thu":  [
+                                                 "06:00",
+                                                 "sunset"
+                                             ],
+                                     "fri":  [
+                                                 "06:00",
+                                                 "sunset"
+                                             ],
+                                     "sat":  [
+                                                 "06:00",
+                                                 "sunset"
+                                             ],
+                                     "sun":  [
+                                                 "06:00",
+                                                 "sunset"
+                                             ]
+                                 },
+                       "dayNotes":  [
+
+                                    ],
+                       "notes":  "",
+                       "ramp":  null,
+                       "fuel":  null,
+                       "ice":  null,
+                       "baitShop":  null,
+                       "restrooms":  null,
+                       "fishCleaning":  null,
+                       "lastChecked":  "2026-12-12",
+                       "baitChecked":  null,
+                       "check":  {
+                                     "phone":  null,
+                                     "address":  "disagree",
+                                     "hours":  "disagree",
+                                     "bait":  null,
+                                     "fees":  null
+                                 },
+                       "source":  [
+                                      {
+                                          "url":  "https://www.collierparks.com/Parks-and-Beaches/Boat-Parks/Cocohatchee-River-Park",
+                                          "label":  "Collier County Parks: Cocohatchee River Park",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "address",
+                                                        "hours"
+                                                    ]
+                                      },
+                                      {
+                                          "url":  "https://waterwayguide.com/marina/cocohatchee-river-park",
+                                          "label":  "Waterway Guide",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "address"
+                                                    ]
+                                      },
+                                      {
+                                          "url":  "https://gis.myfwc.com/mapping/rest/services/Open_Data/FWC_Florida_Boat_Ramp_Inventory/MapServer/4",
+                                          "label":  "FWC Florida Boat Ramp Inventory (CO00240SB)",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "address",
+                                                        "hours",
+                                                        "pin"
+                                                    ]
+                                      }
+                                  ]
+                   },
+                   {
+                       "id":  "delnor-wiggins",
+                       "name":  "Delnor-Wiggins Pass State Park Boat Ramp",
+                       "area":  "naples",
+                       "type":  "launch",
+                       "access":  "public",
+                       "limited":  true,
+                       "address":  "11135 Gulfshore Dr, Naples, FL 34108",
+                       "latitude":  26.27788,
+                       "longitude":  -81.82518,
+                       "phone":  null,
+                       "website":  null,
+                       "baitSold":  [
+
+                                    ],
+                       "baitHours":  null,
+                       "hours":  {
+                                     "mon":  [
+                                                 "08:00",
+                                                 "sunset"
+                                             ],
+                                     "tue":  [
+                                                 "08:00",
+                                                 "sunset"
+                                             ],
+                                     "wed":  [
+                                                 "08:00",
+                                                 "sunset"
+                                             ],
+                                     "thu":  [
+                                                 "08:00",
+                                                 "sunset"
+                                             ],
+                                     "fri":  [
+                                                 "08:00",
+                                                 "sunset"
+                                             ],
+                                     "sat":  [
+                                                 "08:00",
+                                                 "sunset"
+                                             ],
+                                     "sun":  [
+                                                 "08:00",
+                                                 "sunset"
+                                             ]
+                                 },
+                       "dayNotes":  [
+
+                                    ],
+                       "notes":  "",
+                       "ramp":  null,
+                       "fuel":  null,
+                       "ice":  null,
+                       "baitShop":  null,
+                       "restrooms":  null,
+                       "fishCleaning":  null,
+                       "lastChecked":  "2026-12-12",
+                       "baitChecked":  null,
+                       "check":  {
+                                     "phone":  null,
+                                     "address":  "single",
+                                     "hours":  "confirmed",
+                                     "bait":  "single",
+                                     "fees":  null
+                                 },
+                       "source":  [
+                                      {
+                                          "url":  "https://floridastateparks.org/parks-and-trails/delnor-wiggins-pass-state-park/hours-fees",
+                                          "label":  "Florida State Parks: hours and fees",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "hours"
+                                                    ]
+                                      },
+                                      {
+                                          "url":  "https://gis.myfwc.com/mapping/rest/services/Open_Data/FWC_Florida_Boat_Ramp_Inventory/MapServer/4",
+                                          "label":  "FWC Florida Boat Ramp Inventory (CO00732YZ)",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "address",
+                                                        "hours",
+                                                        "pin"
+                                                    ]
+                                      }
+                                  ]
+                   },
+                   {
+                       "id":  "golden-gate-ramp",
+                       "name":  "Golden Gate Boat Ramp",
+                       "area":  "naples",
+                       "type":  "launch",
+                       "access":  "public",
+                       "limited":  true,
+                       "address":  "3300 Santa Barbara Blvd, Naples, FL 34116",
+                       "latitude":  26.16859,
+                       "longitude":  -81.71278,
+                       "phone":  null,
+                       "website":  null,
+                       "baitSold":  [
+
+                                    ],
+                       "baitHours":  null,
+                       "hours":  {
+                                     "mon":  [
+                                                 "06:00",
+                                                 "sunset"
+                                             ],
+                                     "tue":  [
+                                                 "06:00",
+                                                 "sunset"
+                                             ],
+                                     "wed":  [
+                                                 "06:00",
+                                                 "sunset"
+                                             ],
+                                     "thu":  [
+                                                 "06:00",
+                                                 "sunset"
+                                             ],
+                                     "fri":  [
+                                                 "06:00",
+                                                 "sunset"
+                                             ],
+                                     "sat":  [
+                                                 "06:00",
+                                                 "sunset"
+                                             ],
+                                     "sun":  [
+                                                 "06:00",
+                                                 "sunset"
+                                             ]
+                                 },
+                       "dayNotes":  [
+
+                                    ],
+                       "notes":  "",
+                       "ramp":  null,
+                       "fuel":  null,
+                       "ice":  null,
+                       "baitShop":  null,
+                       "restrooms":  null,
+                       "fishCleaning":  null,
+                       "lastChecked":  "2026-12-12",
+                       "baitChecked":  null,
+                       "check":  {
+                                     "phone":  null,
+                                     "address":  "confirmed",
+                                     "hours":  "single",
+                                     "bait":  "single",
+                                     "fees":  null
+                                 },
+                       "source":  [
+                                      {
+                                          "url":  "https://www.collierparks.com/Parks-and-Beaches/Boat-Parks/Golden-Gate-Boat-Ramp",
+                                          "label":  "Collier County Parks: Golden Gate Boat Ramp",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "address",
+                                                        "hours"
+                                                    ]
+                                      },
+                                      {
+                                          "url":  "https://gis.myfwc.com/mapping/rest/services/Open_Data/FWC_Florida_Boat_Ramp_Inventory/MapServer/4",
+                                          "label":  "FWC Florida Boat Ramp Inventory (CO22938IY)",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "address",
+                                                        "pin"
+                                                    ]
+                                      }
+                                  ]
+                   },
+                   {
+                       "id":  "shell-island-road",
+                       "name":  "Rookery Bay Shell Island Road Boat Launch",
+                       "area":  "naples",
+                       "type":  "launch",
+                       "access":  "public",
+                       "limited":  true,
+                       "address":  "10 Shell Island Rd, Naples, FL 34113",
+                       "latitude":  26.02380,
+                       "longitude":  -81.73413,
+                       "phone":  null,
+                       "website":  null,
+                       "baitSold":  [
+
+                                    ],
+                       "baitHours":  null,
+                       "hours":  null,
+                       "dayNotes":  [
+
+                                    ],
+                       "notes":  "",
+                       "ramp":  null,
+                       "fuel":  null,
+                       "ice":  null,
+                       "baitShop":  null,
+                       "restrooms":  null,
+                       "fishCleaning":  null,
+                       "lastChecked":  "2026-12-12",
+                       "baitChecked":  null,
+                       "check":  {
+                                     "phone":  null,
+                                     "address":  "single",
+                                     "hours":  null,
+                                     "bait":  "single",
+                                     "fees":  null
+                                 },
+                       "source":  [
+                                      {
+                                          "url":  "https://gis.myfwc.com/mapping/rest/services/Open_Data/FWC_Florida_Boat_Ramp_Inventory/MapServer/4",
+                                          "label":  "FWC Florida Boat Ramp Inventory (CO00237XX)",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "address",
+                                                        "hours",
+                                                        "pin"
+                                                    ]
+                                      }
+                                  ]
+                   },
+                   {
+                       "id":  "coastal-marine-fuel",
+                       "name":  "Coastal Marine Fuel Dock",
+                       "area":  "naples",
+                       "type":  "marina",
+                       "access":  "private",
+                       "limited":  true,
+                       "address":  "909 10th St S, Naples, FL 34102",
+                       "latitude":  26.13760,
+                       "longitude":  -81.79141,
+                       "phone":  null,
+                       "website":  null,
+                       "baitSold":  null,
+                       "baitHours":  null,
+                       "hours":  null,
+                       "dayNotes":  [
+
+                                    ],
+                       "notes":  "",
+                       "ramp":  null,
+                       "fuel":  null,
+                       "ice":  null,
+                       "baitShop":  null,
+                       "restrooms":  null,
+                       "fishCleaning":  null,
+                       "lastChecked":  "2026-12-12",
+                       "baitChecked":  null,
+                       "check":  {
+                                     "phone":  null,
+                                     "address":  "confirmed",
+                                     "hours":  null,
+                                     "bait":  null,
+                                     "fees":  null
+                                 },
+                       "source":  [
+                                      {
+                                          "url":  "https://marinas.com/view/marina/2gc86v8_Coastal_Marine_Fuel_Dock_Naples_FL_United_States",
+                                          "label":  "Marinas.com",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "address",
+                                                        "bait"
+                                                    ]
+                                      },
+                                      {
+                                          "url":  "https://app.dockwa.com/explore/destination/2gc86v8-coastal-marine-fuel-dock",
+                                          "label":  "Dockwa",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "address"
+                                                    ]
+                                      }
+                                  ]
+                   },
+                   {
+                       "id":  "naples-boat-club",
+                       "name":  "Naples Boat Club Marina",
+                       "area":  "naples",
+                       "type":  "marina",
+                       "access":  "private",
+                       "limited":  true,
+                       "address":  "895 10th St S, Naples, FL 34102",
+                       "latitude":  26.13775,
+                       "longitude":  -81.79225,
+                       "phone":  null,
+                       "website":  null,
+                       "baitSold":  null,
+                       "baitHours":  null,
+                       "hours":  {
+                                     "mon":  [
+                                                 "08:00",
+                                                 "17:00"
+                                             ],
+                                     "tue":  [
+                                                 "08:00",
+                                                 "17:00"
+                                             ],
+                                     "wed":  [
+                                                 "08:00",
+                                                 "17:00"
+                                             ],
+                                     "thu":  [
+                                                 "08:00",
+                                                 "17:00"
+                                             ],
+                                     "fri":  [
+                                                 "08:00",
+                                                 "17:00"
+                                             ],
+                                     "sat":  [
+                                                 "08:00",
+                                                 "17:00"
+                                             ],
+                                     "sun":  [
+                                                 "08:00",
+                                                 "17:00"
+                                             ]
+                                 },
+                       "dayNotes":  [
+
+                                    ],
+                       "notes":  "",
+                       "ramp":  null,
+                       "fuel":  null,
+                       "ice":  null,
+                       "baitShop":  null,
+                       "restrooms":  null,
+                       "fishCleaning":  null,
+                       "lastChecked":  "2026-12-12",
+                       "baitChecked":  null,
+                       "check":  {
+                                     "phone":  null,
+                                     "address":  "confirmed",
+                                     "hours":  "single",
+                                     "bait":  null,
+                                     "fees":  null
+                                 },
+                       "source":  [
+                                      {
+                                          "url":  "https://www.waterwayguide.com/marina/naples-boat-club",
+                                          "label":  "Waterway Guide",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "hours"
+                                                    ]
+                                      },
+                                      {
+                                          "url":  "https://marinas.com/view/marina/4qc1e42_Naples_Boat_Club_Naples_FL_United_States",
+                                          "label":  "Marinas.com",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "address"
+                                                    ]
+                                      },
+                                      {
+                                          "url":  "https://dockwa.com/explore/destination/4qc1e42-naples-boat-club",
+                                          "label":  "Dockwa",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "address"
+                                                    ]
+                                      }
+                                  ]
+                   },
+                   {
+                       "id":  "naples-bay-resort-marina",
+                       "name":  "The Marina at Naples Bay Resort",
+                       "area":  "naples",
+                       "type":  "marina",
+                       "access":  "private",
+                       "limited":  true,
+                       "address":  "1500 5th Ave S, Naples, FL 34102",
+                       "latitude":  26.13935,
+                       "longitude":  -81.78630,
+                       "phone":  null,
+                       "website":  null,
+                       "baitSold":  null,
+                       "baitHours":  null,
+                       "hours":  {
+                                     "mon":  [
+                                                 "08:00",
+                                                 "18:00"
+                                             ],
+                                     "tue":  [
+                                                 "08:00",
+                                                 "18:00"
+                                             ],
+                                     "wed":  [
+                                                 "08:00",
+                                                 "18:00"
+                                             ],
+                                     "thu":  [
+                                                 "08:00",
+                                                 "18:00"
+                                             ],
+                                     "fri":  [
+                                                 "08:00",
+                                                 "18:00"
+                                             ],
+                                     "sat":  [
+                                                 "08:00",
+                                                 "18:00"
+                                             ],
+                                     "sun":  [
+                                                 "08:00",
+                                                 "18:00"
+                                             ]
+                                 },
+                       "dayNotes":  [
+
+                                    ],
+                       "notes":  "",
+                       "ramp":  null,
+                       "fuel":  null,
+                       "ice":  null,
+                       "baitShop":  null,
+                       "restrooms":  null,
+                       "fishCleaning":  null,
+                       "lastChecked":  "2026-12-12",
+                       "baitChecked":  null,
+                       "check":  {
+                                     "phone":  null,
+                                     "address":  "confirmed",
+                                     "hours":  "disagree",
+                                     "bait":  null,
+                                     "fees":  null
+                                 },
+                       "source":  [
+                                      {
+                                          "url":  "https://waterwayguide.com/marina/3520",
+                                          "label":  "Waterway Guide",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "address",
+                                                        "hours"
+                                                    ]
+                                      },
+                                      {
+                                          "url":  "https://marinas.com/view/marina/ywcznz7_The_Marina_at_Naples_Bay_Resort__Naples_FL_United_States",
+                                          "label":  "Marinas.com",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "address"
+                                                    ]
+                                      },
+                                      {
+                                          "url":  "https://www.paradisecoast.com/Business-Directory/Naples-Bay-Resort-Boat-Rentals",
+                                          "label":  "Paradise Coast",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "hours"
+                                                    ]
+                                      }
+                                  ]
+                   },
+                   {
+                       "id":  "port-o-call-marina",
+                       "name":  "Port-O-Call Marina",
+                       "area":  "naples",
+                       "type":  "marina",
+                       "access":  "private",
+                       "limited":  true,
+                       "address":  "550 Port-O-Call Way, Naples, FL 34102",
+                       "latitude":  26.14103,
+                       "longitude":  -81.78893,
+                       "phone":  null,
+                       "website":  null,
+                       "baitSold":  [
+                                        "live bait (types not listed)"
+                                    ],
+                       "baitHours":  null,
+                       "hours":  null,
+                       "dayNotes":  [
+
+                                    ],
+                       "notes":  "",
+                       "ramp":  null,
+                       "fuel":  null,
+                       "ice":  null,
+                       "baitShop":  null,
+                       "restrooms":  null,
+                       "fishCleaning":  null,
+                       "lastChecked":  "2026-12-12",
+                       "baitChecked":  null,
+                       "check":  {
+                                     "phone":  null,
+                                     "address":  "single",
+                                     "hours":  null,
+                                     "bait":  "single",
+                                     "fees":  null
+                                 },
+                       "source":  [
+                                      {
+                                          "url":  "https://www.explorenaples.com/port-o-call-marina-naples.php",
+                                          "label":  "ExploreNaples",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "address",
+                                                        "bait"
+                                                    ]
+                                      }
+                                  ]
+                   },
+                   {
+                       "id":  "collier-blvd-boating-park",
+                       "name":  "Collier Boulevard Boating Park",
+                       "area":  "marco",
+                       "type":  "launch",
+                       "access":  "public",
+                       "limited":  true,
+                       "address":  "3620 Collier Blvd, Naples, FL 34113",
+                       "latitude":  25.98038,
+                       "longitude":  -81.70346,
+                       "phone":  null,
+                       "website":  null,
+                       "baitSold":  [
+
+                                    ],
+                       "baitHours":  null,
+                       "hours":  {
+                                     "mon":  [
+                                                 "06:00",
+                                                 "sunset"
+                                             ],
+                                     "tue":  [
+                                                 "06:00",
+                                                 "sunset"
+                                             ],
+                                     "wed":  [
+                                                 "06:00",
+                                                 "sunset"
+                                             ],
+                                     "thu":  [
+                                                 "06:00",
+                                                 "sunset"
+                                             ],
+                                     "fri":  [
+                                                 "06:00",
+                                                 "sunset"
+                                             ],
+                                     "sat":  [
+                                                 "06:00",
+                                                 "sunset"
+                                             ],
+                                     "sun":  [
+                                                 "06:00",
+                                                 "sunset"
+                                             ]
+                                 },
+                       "dayNotes":  [
+
+                                    ],
+                       "notes":  "",
+                       "ramp":  null,
+                       "fuel":  null,
+                       "ice":  null,
+                       "baitShop":  null,
+                       "restrooms":  null,
+                       "fishCleaning":  null,
+                       "lastChecked":  "2026-12-12",
+                       "baitChecked":  null,
+                       "check":  {
+                                     "phone":  null,
+                                     "address":  "confirmed",
+                                     "hours":  "disagree",
+                                     "bait":  "single",
+                                     "fees":  null
+                                 },
+                       "source":  [
+                                      {
+                                          "url":  "https://www.collierparks.com/Parks-and-Beaches/Boat-Parks/Collier-Boulevard-Boating-Park",
+                                          "label":  "Collier County Parks: Collier Boulevard Boating Park",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "address",
+                                                        "hours"
+                                                    ]
+                                      },
+                                      {
+                                          "url":  "https://gis.myfwc.com/mapping/rest/services/Open_Data/FWC_Florida_Boat_Ramp_Inventory/MapServer/4",
+                                          "label":  "FWC Florida Boat Ramp Inventory (CO70001AB)",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "address",
+                                                        "hours",
+                                                        "pin"
+                                                    ]
+                                      }
+                                  ]
+                   },
+                   {
+                       "id":  "caxambas-park",
+                       "name":  "Caxambas Park Boat Ramp",
+                       "area":  "marco",
+                       "type":  "launch",
+                       "access":  "public",
+                       "limited":  true,
+                       "address":  "909 Collier Ct, Marco Island, FL 34145",
+                       "latitude":  25.91260,
+                       "longitude":  -81.71707,
+                       "phone":  null,
+                       "website":  null,
+                       "baitSold":  null,
+                       "baitHours":  null,
+                       "hours":  {
+                                     "mon":  [
+                                                 "06:00",
+                                                 "sunset"
+                                             ],
+                                     "tue":  [
+                                                 "06:00",
+                                                 "sunset"
+                                             ],
+                                     "wed":  [
+                                                 "06:00",
+                                                 "sunset"
+                                             ],
+                                     "thu":  [
+                                                 "06:00",
+                                                 "sunset"
+                                             ],
+                                     "fri":  [
+                                                 "06:00",
+                                                 "sunset"
+                                             ],
+                                     "sat":  [
+                                                 "06:00",
+                                                 "sunset"
+                                             ],
+                                     "sun":  [
+                                                 "06:00",
+                                                 "sunset"
+                                             ]
+                                 },
+                       "dayNotes":  [
+
+                                    ],
+                       "notes":  "",
+                       "ramp":  null,
+                       "fuel":  null,
+                       "ice":  null,
+                       "baitShop":  null,
+                       "restrooms":  null,
+                       "fishCleaning":  null,
+                       "lastChecked":  "2026-12-12",
+                       "baitChecked":  null,
+                       "check":  {
+                                     "phone":  null,
+                                     "address":  "confirmed",
+                                     "hours":  "disagree",
+                                     "bait":  null,
+                                     "fees":  null
+                                 },
+                       "source":  [
+                                      {
+                                          "url":  "https://www.collierparks.com/Parks-and-Beaches/Boat-Parks/Caxambas-Park",
+                                          "label":  "Collier County Parks: Caxambas Park",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "address",
+                                                        "hours"
+                                                    ]
+                                      },
+                                      {
+                                          "url":  "https://gis.myfwc.com/mapping/rest/services/Open_Data/FWC_Florida_Boat_Ramp_Inventory/MapServer/4",
+                                          "label":  "FWC Florida Boat Ramp Inventory (CO00340ZM)",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "address",
+                                                        "hours",
+                                                        "pin"
+                                                    ]
+                                      },
+                                      {
+                                          "url":  "https://www.saltchef.com/catch_fish/FL/Collier/county_city_parks.html",
+                                          "label":  "SaltChef county parks list",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "address"
+                                                    ]
+                                      }
+                                  ]
+                   },
+                   {
+                       "id":  "goodland-boating-park",
+                       "name":  "Goodland Boating Park",
+                       "area":  "marco",
+                       "type":  "launch",
+                       "access":  "public",
+                       "limited":  true,
+                       "address":  "740 Palm Point Dr, Goodland, FL 34140",
+                       "latitude":  25.92096,
+                       "longitude":  -81.64609,
+                       "phone":  null,
+                       "website":  null,
+                       "baitSold":  null,
+                       "baitHours":  null,
+                       "hours":  {
+                                     "mon":  [
+                                                 "06:00",
+                                                 "sunset"
+                                             ],
+                                     "tue":  [
+                                                 "06:00",
+                                                 "sunset"
+                                             ],
+                                     "wed":  [
+                                                 "06:00",
+                                                 "sunset"
+                                             ],
+                                     "thu":  [
+                                                 "06:00",
+                                                 "sunset"
+                                             ],
+                                     "fri":  [
+                                                 "06:00",
+                                                 "sunset"
+                                             ],
+                                     "sat":  [
+                                                 "06:00",
+                                                 "sunset"
+                                             ],
+                                     "sun":  [
+                                                 "06:00",
+                                                 "sunset"
+                                             ]
+                                 },
+                       "dayNotes":  [
+
+                                    ],
+                       "notes":  "",
+                       "ramp":  null,
+                       "fuel":  null,
+                       "ice":  null,
+                       "baitShop":  null,
+                       "restrooms":  null,
+                       "fishCleaning":  null,
+                       "lastChecked":  "2026-12-12",
+                       "baitChecked":  null,
+                       "check":  {
+                                     "phone":  null,
+                                     "address":  "confirmed",
+                                     "hours":  "disagree",
+                                     "bait":  null,
+                                     "fees":  null
+                                 },
+                       "source":  [
+                                      {
+                                          "url":  "https://www.collierparks.com/Parks-and-Beaches/Boat-Parks/Goodland-Boating-Park",
+                                          "label":  "Collier County Parks: Goodland Boating Park",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "hours"
+                                                    ]
+                                      },
+                                      {
+                                          "url":  "https://gis.myfwc.com/mapping/rest/services/Open_Data/FWC_Florida_Boat_Ramp_Inventory/MapServer/4",
+                                          "label":  "FWC Florida Boat Ramp Inventory (CO75812RP)",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "address",
+                                                        "hours",
+                                                        "pin"
+                                                    ]
+                                      },
+                                      {
+                                          "url":  "https://colliercountyfl.qscend.com/311/knowledgebase/article/123549",
+                                          "label":  "Collier County 311",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "address"
+                                                    ]
+                                      }
+                                  ]
+                   },
+                   {
+                       "id":  "calusa-island-marina",
+                       "name":  "Safe Harbor Calusa Island (Calusa Island Marina)",
+                       "area":  "marco",
+                       "type":  "both",
+                       "address":  "385 Angler Dr, Goodland, FL 34140",
+                       "latitude":  25.92094,
+                       "longitude":  -81.65164,
+                       "phone":  "(239) 394-3668",
+                       "website":  "https://safeharbor.com/locations/safe-harbor-calusa-island",
+                       "baitSold":  [
+                                        "live bait (types not listed)"
+                                    ],
+                       "baitHours":  null,
+                       "hours":  {
+                                     "mon":  [
+                                                 "07:00",
+                                                 "17:00"
+                                             ],
+                                     "tue":  [
+                                                 "07:00",
+                                                 "17:00"
+                                             ],
+                                     "wed":  [
+                                                 "07:00",
+                                                 "17:00"
+                                             ],
+                                     "thu":  [
+                                                 "07:00",
+                                                 "17:00"
+                                             ],
+                                     "fri":  [
+                                                 "07:00",
+                                                 "17:00"
+                                             ],
+                                     "sat":  [
+                                                 "07:00",
+                                                 "17:00"
+                                             ],
+                                     "sun":  [
+                                                 "07:00",
+                                                 "17:00"
+                                             ]
+                                 },
+                       "dayNotes":  [
+
+                                    ],
+                       "notes":  "Full-service marina in Goodland with a boat ramp, live bait and tackle. Fuel dock: 7 AM-4:45 PM daily (Safe Harbor).",
+                       "ramp":  {
+                                    "fee":  "$10 (FWC)",
+                                    "lanes":  4,
+                                    "parking":  "15 trailer spaces"
+                                },
+                       "fuel":  true,
+                       "ice":  null,
+                       "baitShop":  true,
+                       "restrooms":  true,
+                       "fishCleaning":  null,
+                       "lastChecked":  "2026-12-12",
+                       "baitChecked":  null,
+                       "check":  {
+                                     "phone":  "confirmed",
+                                     "address":  "confirmed",
+                                     "hours":  "confirmed",
+                                     "bait":  "confirmed",
+                                     "fees":  "single"
+                                 },
+                       "source":  [
+                                      {
+                                          "url":  "https://safeharbor.com/locations/safe-harbor-calusa-island",
+                                          "label":  "Safe Harbor (owner)",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "fuel hours"
+                                                    ]
+                                      },
+                                      {
+                                          "url":  "https://www.waterwayguide.com/service/935",
+                                          "label":  "Waterway Guide",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "phone",
+                                                        "address",
+                                                        "hours"
+                                                    ]
+                                      },
+                                      {
+                                          "url":  "https://dockwa.com/explore/destination/3gcxqj-safe-harbor-calusa-island",
+                                          "label":  "Dockwa",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "phone",
+                                                        "address",
+                                                        "bait"
+                                                    ]
+                                      },
+                                      {
+                                          "url":  "https://maps.roadtrippers.com/us/goodland-fl/shopping/calusa-island-marina",
+                                          "label":  "Roadtrippers",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "hours",
+                                                        "bait"
+                                                    ]
+                                      },
+                                      {
+                                          "url":  "https://gis.myfwc.com/mapping/rest/services/Open_Data/FWC_Florida_Boat_Ramp_Inventory/MapServer/4",
+                                          "label":  "FWC Florida Boat Ramp Inventory (CO00362UW)",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "address",
+                                                        "fees",
+                                                        "lanes",
+                                                        "parking",
+                                                        "restrooms",
+                                                        "pin"
+                                                    ]
+                                      }
+                                  ],
+                       "access":  "private"
+                   },
+                   {
+                       "id":  "walkers-coon-key-marina",
+                       "name":  "Walker's Coon Key Marina",
+                       "area":  "marco",
+                       "type":  "marina",
+                       "access":  "private",
+                       "limited":  true,
+                       "address":  "604 E Palm Ave, Goodland, FL 34140",
+                       "latitude":  25.92260,
+                       "longitude":  -81.64442,
+                       "phone":  null,
+                       "website":  null,
+                       "baitSold":  null,
+                       "baitHours":  null,
+                       "hours":  null,
+                       "dayNotes":  [
+
+                                    ],
+                       "notes":  "",
+                       "ramp":  null,
+                       "fuel":  null,
+                       "ice":  null,
+                       "baitShop":  null,
+                       "restrooms":  null,
+                       "fishCleaning":  null,
+                       "lastChecked":  "2026-12-12",
+                       "baitChecked":  null,
+                       "check":  {
+                                     "phone":  null,
+                                     "address":  "single",
+                                     "hours":  null,
+                                     "bait":  null,
+                                     "fees":  null
+                                 },
+                       "source":  [
+                                      {
+                                          "url":  "https://www.usharbors.com/business/walkers-coon-key-marina/",
+                                          "label":  "US Harbors",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "address"
+                                                    ]
+                                      }
+                                  ]
+                   },
+                   {
+                       "id":  "rose-marina",
+                       "name":  "Rose Marina",
+                       "area":  "marco",
+                       "type":  "marina",
+                       "access":  "private",
+                       "limited":  true,
+                       "address":  "951 Bald Eagle Dr, Marco Island, FL 34145",
+                       "latitude":  25.96173,
+                       "longitude":  -81.72754,
+                       "phone":  null,
+                       "website":  null,
+                       "baitSold":  null,
+                       "baitHours":  null,
+                       "hours":  {
+                                     "mon":  [
+                                                 "07:00",
+                                                 "18:00"
+                                             ],
+                                     "tue":  [
+                                                 "07:00",
+                                                 "18:00"
+                                             ],
+                                     "wed":  [
+                                                 "07:00",
+                                                 "18:00"
+                                             ],
+                                     "thu":  [
+                                                 "07:00",
+                                                 "18:00"
+                                             ],
+                                     "fri":  [
+                                                 "07:00",
+                                                 "18:00"
+                                             ],
+                                     "sat":  [
+                                                 "07:00",
+                                                 "18:00"
+                                             ],
+                                     "sun":  [
+                                                 "07:00",
+                                                 "18:00"
+                                             ]
+                                 },
+                       "dayNotes":  [
+
+                                    ],
+                       "notes":  "",
+                       "ramp":  null,
+                       "fuel":  null,
+                       "ice":  null,
+                       "baitShop":  null,
+                       "restrooms":  null,
+                       "fishCleaning":  null,
+                       "lastChecked":  "2026-12-12",
+                       "baitChecked":  null,
+                       "check":  {
+                                     "phone":  null,
+                                     "address":  "confirmed",
+                                     "hours":  "disagree",
+                                     "bait":  null,
+                                     "fees":  null
+                                 },
+                       "source":  [
+                                      {
+                                          "url":  "https://marinas.com/view/marina/vgcyx2_Rose_Marina_Marco_Island_FL_United_States",
+                                          "label":  "Marinas.com",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "address",
+                                                        "bait"
+                                                    ]
+                                      },
+                                      {
+                                          "url":  "https://www.waterwayguide.com/marina/1-939/rose-marina",
+                                          "label":  "Waterway Guide",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "address",
+                                                        "hours"
+                                                    ]
+                                      },
+                                      {
+                                          "url":  "https://www.paradisecoast.com/Business-Directory/Rose-Marina",
+                                          "label":  "Paradise Coast",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "bait"
+                                                    ]
+                                      }
+                                  ]
+                   },
+                   {
+                       "id":  "tarpon-club-marina",
+                       "name":  "The Tarpon Club Marina",
+                       "area":  "marco",
+                       "type":  "marina",
+                       "access":  "private",
+                       "limited":  true,
+                       "address":  "250 Capri Blvd, Naples, FL 34113",
+                       "latitude":  25.98410,
+                       "longitude":  -81.72570,
+                       "phone":  null,
+                       "website":  null,
+                       "baitSold":  null,
+                       "baitHours":  null,
+                       "hours":  {
+                                     "mon":  "closed",
+                                     "tue":  [
+                                                 "07:30",
+                                                 "16:00"
+                                             ],
+                                     "wed":  [
+                                                 "07:30",
+                                                 "16:00"
+                                             ],
+                                     "thu":  [
+                                                 "07:30",
+                                                 "16:00"
+                                             ],
+                                     "fri":  [
+                                                 "07:30",
+                                                 "16:00"
+                                             ],
+                                     "sat":  [
+                                                 "07:30",
+                                                 "16:00"
+                                             ],
+                                     "sun":  [
+                                                 "07:30",
+                                                 "16:00"
+                                             ]
+                                 },
+                       "dayNotes":  [
+
+                                    ],
+                       "notes":  "",
+                       "ramp":  null,
+                       "fuel":  null,
+                       "ice":  null,
+                       "baitShop":  null,
+                       "restrooms":  null,
+                       "fishCleaning":  null,
+                       "lastChecked":  "2026-12-12",
+                       "baitChecked":  null,
+                       "check":  {
+                                     "phone":  null,
+                                     "address":  "confirmed",
+                                     "hours":  "single",
+                                     "bait":  null,
+                                     "fees":  null
+                                 },
+                       "source":  [
+                                      {
+                                          "url":  "https://www.tarponclubmarina.com",
+                                          "label":  "Tarpon Club Marina (own site)",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "hours",
+                                                        "bait"
+                                                    ]
+                                      },
+                                      {
+                                          "url":  "https://waterwayguide.com/marina/1-941/the-tarpon-club-marina",
+                                          "label":  "Waterway Guide",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "address"
+                                                    ]
+                                      },
+                                      {
+                                          "url":  "https://marinas.com/view/marina/lwcew1z",
+                                          "label":  "Marinas.com",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "address"
+                                                    ]
+                                      }
+                                  ]
+                   },
+                   {
+                       "id":  "pelican-bend",
+                       "name":  "Pelican Bend Restaurant & Marina",
+                       "area":  "marco",
+                       "type":  "marina",
+                       "access":  "private",
+                       "limited":  true,
+                       "address":  "219 Capri Blvd, Naples, FL 34113",
+                       "latitude":  25.98472,
+                       "longitude":  -81.72665,
+                       "phone":  null,
+                       "website":  null,
+                       "baitSold":  null,
+                       "baitHours":  null,
+                       "hours":  {
+                                     "mon":  [
+                                                 "11:00",
+                                                 "21:00"
+                                             ],
+                                     "tue":  [
+                                                 "11:00",
+                                                 "21:00"
+                                             ],
+                                     "wed":  [
+                                                 "11:00",
+                                                 "21:00"
+                                             ],
+                                     "thu":  [
+                                                 "11:00",
+                                                 "21:00"
+                                             ],
+                                     "fri":  [
+                                                 "11:00",
+                                                 "21:00"
+                                             ],
+                                     "sat":  [
+                                                 "11:00",
+                                                 "21:00"
+                                             ],
+                                     "sun":  [
+                                                 "11:00",
+                                                 "21:00"
+                                             ]
+                                 },
+                       "dayNotes":  [
+
+                                    ],
+                       "notes":  "",
+                       "ramp":  null,
+                       "fuel":  null,
+                       "ice":  null,
+                       "baitShop":  null,
+                       "restrooms":  null,
+                       "fishCleaning":  null,
+                       "lastChecked":  "2026-12-12",
+                       "baitChecked":  null,
+                       "check":  {
+                                     "phone":  null,
+                                     "address":  "single",
+                                     "hours":  "single",
+                                     "bait":  null,
+                                     "fees":  null
+                                 },
+                       "source":  [
+                                      {
+                                          "url":  "https://waterwayguide.com/marina/4026",
+                                          "label":  "Waterway Guide",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "address",
+                                                        "hours"
+                                                    ]
+                                      },
+                                      {
+                                          "url":  "https://www.openstreetmap.org/search?query=Pelican%20Bend%20Isles%20of%20Capri",
+                                          "label":  "OpenStreetMap",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "pin"
+                                                    ]
+                                      }
+                                  ]
+                   },
+                   {
+                       "id":  "port-of-the-islands-ramp",
+                       "name":  "Port of the Islands Marina Boat Ramp",
+                       "area":  "marco",
+                       "type":  "launch",
+                       "access":  "public",
+                       "limited":  true,
+                       "address":  "525 Newport Dr, Naples, FL 34114",
+                       "latitude":  25.95679,
+                       "longitude":  -81.51180,
+                       "phone":  null,
+                       "website":  null,
+                       "baitSold":  null,
+                       "baitHours":  null,
+                       "hours":  {
+                                     "mon":  [
+                                                 "06:00",
+                                                 "sunset"
+                                             ],
+                                     "tue":  [
+                                                 "06:00",
+                                                 "sunset"
+                                             ],
+                                     "wed":  [
+                                                 "06:00",
+                                                 "sunset"
+                                             ],
+                                     "thu":  [
+                                                 "06:00",
+                                                 "sunset"
+                                             ],
+                                     "fri":  [
+                                                 "06:00",
+                                                 "sunset"
+                                             ],
+                                     "sat":  [
+                                                 "06:00",
+                                                 "sunset"
+                                             ],
+                                     "sun":  [
+                                                 "06:00",
+                                                 "sunset"
+                                             ]
+                                 },
+                       "dayNotes":  [
+
+                                    ],
+                       "notes":  "",
+                       "ramp":  null,
+                       "fuel":  null,
+                       "ice":  null,
+                       "baitShop":  null,
+                       "restrooms":  null,
+                       "fishCleaning":  null,
+                       "lastChecked":  "2026-12-12",
+                       "baitChecked":  null,
+                       "check":  {
+                                     "phone":  null,
+                                     "address":  "confirmed",
+                                     "hours":  "single",
+                                     "bait":  null,
+                                     "fees":  null
+                                 },
+                       "source":  [
+                                      {
+                                          "url":  "https://www.collierparks.com/Parks-and-Beaches/Boat-Parks/Port-of-the-Islands-Marina",
+                                          "label":  "Collier County Parks: Port of the Islands Marina",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "address",
+                                                        "hours"
+                                                    ]
+                                      },
+                                      {
+                                          "url":  "https://gis.myfwc.com/mapping/rest/services/Open_Data/FWC_Florida_Boat_Ramp_Inventory/MapServer/4",
+                                          "label":  "FWC Florida Boat Ramp Inventory (CO00478AT)",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "address",
+                                                        "pin"
+                                                    ]
+                                      }
+                                  ]
+                   },
+                   {
+                       "id":  "collier-seminole-ramp",
+                       "name":  "Collier-Seminole State Park Boat Ramp",
+                       "area":  "marco",
+                       "type":  "launch",
+                       "access":  "public",
+                       "limited":  true,
+                       "address":  "20200 E Tamiami Trail, Naples, FL 34114",
+                       "latitude":  25.98801,
+                       "longitude":  -81.59423,
+                       "phone":  null,
+                       "website":  null,
+                       "baitSold":  [
+
+                                    ],
+                       "baitHours":  null,
+                       "hours":  {
+                                     "mon":  [
+                                                 "08:00",
+                                                 "sunset"
+                                             ],
+                                     "tue":  [
+                                                 "08:00",
+                                                 "sunset"
+                                             ],
+                                     "wed":  [
+                                                 "08:00",
+                                                 "sunset"
+                                             ],
+                                     "thu":  [
+                                                 "08:00",
+                                                 "sunset"
+                                             ],
+                                     "fri":  [
+                                                 "08:00",
+                                                 "sunset"
+                                             ],
+                                     "sat":  [
+                                                 "08:00",
+                                                 "sunset"
+                                             ],
+                                     "sun":  [
+                                                 "08:00",
+                                                 "sunset"
+                                             ]
+                                 },
+                       "dayNotes":  [
+
+                                    ],
+                       "notes":  "",
+                       "ramp":  null,
+                       "fuel":  null,
+                       "ice":  null,
+                       "baitShop":  null,
+                       "restrooms":  null,
+                       "fishCleaning":  null,
+                       "lastChecked":  "2026-12-12",
+                       "baitChecked":  null,
+                       "check":  {
+                                     "phone":  null,
+                                     "address":  "single",
+                                     "hours":  "confirmed",
+                                     "bait":  "single",
+                                     "fees":  null
+                                 },
+                       "source":  [
+                                      {
+                                          "url":  "https://floridastateparks.org/parks-and-trails/collier-seminole-state-park/hours-fees",
+                                          "label":  "Florida State Parks: hours and fees",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "hours"
+                                                    ]
+                                      },
+                                      {
+                                          "url":  "https://gis.myfwc.com/mapping/rest/services/Open_Data/FWC_Florida_Boat_Ramp_Inventory/MapServer/4",
+                                          "label":  "FWC Florida Boat Ramp Inventory (CO70002FT)",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "address",
+                                                        "hours",
+                                                        "pin"
+                                                    ]
+                                      }
+                                  ]
+                   },
+                   {
+                       "id":  "haulover-bill-bird-marina",
+                       "name":  "Bill Bird Marina at Haulover Park",
+                       "area":  "miami",
+                       "type":  "both",
+                       "access":  "public",
+                       "limited":  true,
+                       "address":  "10800 Collins Ave, Miami Beach, FL 33154",
+                       "latitude":  25.91693,
+                       "longitude":  -80.12356,
+                       "phone":  null,
+                       "website":  null,
+                       "baitSold":  null,
+                       "baitHours":  null,
+                       "hours":  {
+                                     "mon":  [
+                                                 "00:00",
+                                                 "24:00"
+                                             ],
+                                     "tue":  [
+                                                 "00:00",
+                                                 "24:00"
+                                             ],
+                                     "wed":  [
+                                                 "00:00",
+                                                 "24:00"
+                                             ],
+                                     "thu":  [
+                                                 "00:00",
+                                                 "24:00"
+                                             ],
+                                     "fri":  [
+                                                 "00:00",
+                                                 "24:00"
+                                             ],
+                                     "sat":  [
+                                                 "00:00",
+                                                 "24:00"
+                                             ],
+                                     "sun":  [
+                                                 "00:00",
+                                                 "24:00"
+                                             ]
+                                 },
+                       "dayNotes":  [
+
+                                    ],
+                       "notes":  "",
+                       "ramp":  null,
+                       "fuel":  null,
+                       "ice":  null,
+                       "baitShop":  null,
+                       "restrooms":  null,
+                       "fishCleaning":  null,
+                       "lastChecked":  "2026-12-12",
+                       "baitChecked":  null,
+                       "check":  {
+                                     "phone":  null,
+                                     "address":  "confirmed",
+                                     "hours":  "disagree",
+                                     "bait":  null,
+                                     "fees":  null
+                                 },
+                       "source":  [
+                                      {
+                                          "url":  "https://www.miamidade.gov/global/recreation/park/haulover-park.page",
+                                          "label":  "Miami-Dade Parks: Haulover Park and Bill Bird Marina",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "address",
+                                                        "hours"
+                                                    ]
+                                      },
+                                      {
+                                          "url":  "https://gis.myfwc.com/mapping/rest/services/Open_Data/FWC_Florida_Boat_Ramp_Inventory/MapServer/4",
+                                          "label":  "FWC Florida Boat Ramp Inventory (MI00090QV)",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "address",
+                                                        "hours",
+                                                        "pin"
+                                                    ]
+                                      }
+                                  ]
+                   },
+                   {
+                       "id":  "crandon-marina",
+                       "name":  "Crandon Marina",
+                       "area":  "miami",
+                       "type":  "both",
+                       "access":  "public",
+                       "limited":  true,
+                       "address":  "4000 Crandon Blvd, Key Biscayne, FL 33149",
+                       "latitude":  25.72357,
+                       "longitude":  -80.15466,
+                       "phone":  null,
+                       "website":  null,
+                       "baitSold":  null,
+                       "baitHours":  null,
+                       "hours":  {
+                                     "mon":  [
+                                                 "00:00",
+                                                 "24:00"
+                                             ],
+                                     "tue":  [
+                                                 "00:00",
+                                                 "24:00"
+                                             ],
+                                     "wed":  [
+                                                 "00:00",
+                                                 "24:00"
+                                             ],
+                                     "thu":  [
+                                                 "00:00",
+                                                 "24:00"
+                                             ],
+                                     "fri":  [
+                                                 "00:00",
+                                                 "24:00"
+                                             ],
+                                     "sat":  [
+                                                 "00:00",
+                                                 "24:00"
+                                             ],
+                                     "sun":  [
+                                                 "00:00",
+                                                 "24:00"
+                                             ]
+                                 },
+                       "dayNotes":  [
+
+                                    ],
+                       "notes":  "",
+                       "ramp":  null,
+                       "fuel":  null,
+                       "ice":  null,
+                       "baitShop":  null,
+                       "restrooms":  null,
+                       "fishCleaning":  null,
+                       "lastChecked":  "2026-12-12",
+                       "baitChecked":  null,
+                       "check":  {
+                                     "phone":  null,
+                                     "address":  "confirmed",
+                                     "hours":  "confirmed",
+                                     "bait":  null,
+                                     "fees":  null
+                                 },
+                       "source":  [
+                                      {
+                                          "url":  "https://www.miamidade.gov/global/recreation/park/crandon-park.page",
+                                          "label":  "Miami-Dade Parks: Crandon Park",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "address",
+                                                        "hours"
+                                                    ]
+                                      },
+                                      {
+                                          "url":  "https://gis.myfwc.com/mapping/rest/services/Open_Data/FWC_Florida_Boat_Ramp_Inventory/MapServer/4",
+                                          "label":  "FWC Florida Boat Ramp Inventory (MI00045FS)",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "address",
+                                                        "hours",
+                                                        "pin"
+                                                    ]
+                                      }
+                                  ]
+                   },
+                   {
+                       "id":  "pelican-harbor-marina",
+                       "name":  "Pelican Harbor Marina",
+                       "area":  "miami",
+                       "type":  "both",
+                       "access":  "public",
+                       "limited":  true,
+                       "address":  "1275 NE 79th St, Miami, FL 33138",
+                       "latitude":  25.84749,
+                       "longitude":  -80.16804,
+                       "phone":  null,
+                       "website":  null,
+                       "baitSold":  null,
+                       "baitHours":  null,
+                       "hours":  {
+                                     "mon":  [
+                                                 "00:00",
+                                                 "24:00"
+                                             ],
+                                     "tue":  [
+                                                 "00:00",
+                                                 "24:00"
+                                             ],
+                                     "wed":  [
+                                                 "00:00",
+                                                 "24:00"
+                                             ],
+                                     "thu":  [
+                                                 "00:00",
+                                                 "24:00"
+                                             ],
+                                     "fri":  [
+                                                 "00:00",
+                                                 "24:00"
+                                             ],
+                                     "sat":  [
+                                                 "00:00",
+                                                 "24:00"
+                                             ],
+                                     "sun":  [
+                                                 "00:00",
+                                                 "24:00"
+                                             ]
+                                 },
+                       "dayNotes":  [
+
+                                    ],
+                       "notes":  "",
+                       "ramp":  null,
+                       "fuel":  null,
+                       "ice":  null,
+                       "baitShop":  null,
+                       "restrooms":  null,
+                       "fishCleaning":  null,
+                       "lastChecked":  "2026-12-12",
+                       "baitChecked":  null,
+                       "check":  {
+                                     "phone":  null,
+                                     "address":  "confirmed",
+                                     "hours":  "confirmed",
+                                     "bait":  null,
+                                     "fees":  null
+                                 },
+                       "source":  [
+                                      {
+                                          "url":  "https://www.miamidade.gov/global/recreation/park/pelican-harbor-marina.page",
+                                          "label":  "Miami-Dade Parks: Pelican Harbor Marina",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "address",
+                                                        "hours"
+                                                    ]
+                                      },
+                                      {
+                                          "url":  "https://www.miamiandbeaches.com/l/outdoor-experiences/pelican-harbor-marina/1001?category=31",
+                                          "label":  "Greater Miami & Miami Beach",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "address"
+                                                    ]
+                                      },
+                                      {
+                                          "url":  "https://gis.myfwc.com/mapping/rest/services/Open_Data/FWC_Florida_Boat_Ramp_Inventory/MapServer/4",
+                                          "label":  "FWC Florida Boat Ramp Inventory (MI00170NU)",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "address",
+                                                        "hours",
+                                                        "pin"
+                                                    ]
+                                      }
+                                  ]
+                   },
+                   {
+                       "id":  "matheson-hammock-marina",
+                       "name":  "Matheson Hammock Marina",
+                       "area":  "miami",
+                       "type":  "both",
+                       "access":  "public",
+                       "limited":  true,
+                       "address":  "9610 Old Cutler Rd, Coral Gables, FL 33156",
+                       "latitude":  25.67880,
+                       "longitude":  -80.26049,
+                       "phone":  null,
+                       "website":  null,
+                       "baitSold":  null,
+                       "baitHours":  null,
+                       "hours":  {
+                                     "mon":  [
+                                                 "sunrise",
+                                                 "sunset"
+                                             ],
+                                     "tue":  [
+                                                 "sunrise",
+                                                 "sunset"
+                                             ],
+                                     "wed":  [
+                                                 "sunrise",
+                                                 "sunset"
+                                             ],
+                                     "thu":  [
+                                                 "sunrise",
+                                                 "sunset"
+                                             ],
+                                     "fri":  [
+                                                 "sunrise",
+                                                 "sunset"
+                                             ],
+                                     "sat":  [
+                                                 "sunrise",
+                                                 "sunset"
+                                             ],
+                                     "sun":  [
+                                                 "sunrise",
+                                                 "sunset"
+                                             ]
+                                 },
+                       "dayNotes":  [
+
+                                    ],
+                       "notes":  "",
+                       "ramp":  null,
+                       "fuel":  null,
+                       "ice":  null,
+                       "baitShop":  null,
+                       "restrooms":  null,
+                       "fishCleaning":  null,
+                       "lastChecked":  "2026-12-12",
+                       "baitChecked":  null,
+                       "check":  {
+                                     "phone":  null,
+                                     "address":  "confirmed",
+                                     "hours":  "confirmed",
+                                     "bait":  null,
+                                     "fees":  null
+                                 },
+                       "source":  [
+                                      {
+                                          "url":  "https://www.miamidade.gov/global/recreation/park/matheson-hammock-park.page",
+                                          "label":  "Miami-Dade Parks: Matheson Hammock Park",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "address",
+                                                        "hours"
+                                                    ]
+                                      },
+                                      {
+                                          "url":  "https://gis.myfwc.com/mapping/rest/services/Open_Data/FWC_Florida_Boat_Ramp_Inventory/MapServer/4",
+                                          "label":  "FWC Florida Boat Ramp Inventory (MI00034XS)",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "address",
+                                                        "hours",
+                                                        "pin"
+                                                    ]
+                                      }
+                                  ]
+                   },
+                   {
+                       "id":  "black-point-marina",
+                       "name":  "Black Point Park and Marina",
+                       "area":  "miami",
+                       "type":  "both",
+                       "access":  "public",
+                       "limited":  true,
+                       "address":  "24775 SW 87th Ave, Homestead, FL 33032",
+                       "latitude":  25.53836,
+                       "longitude":  -80.32766,
+                       "phone":  null,
+                       "website":  null,
+                       "baitSold":  null,
+                       "baitHours":  null,
+                       "hours":  {
+                                     "mon":  [
+                                                 "00:00",
+                                                 "24:00"
+                                             ],
+                                     "tue":  [
+                                                 "00:00",
+                                                 "24:00"
+                                             ],
+                                     "wed":  [
+                                                 "00:00",
+                                                 "24:00"
+                                             ],
+                                     "thu":  [
+                                                 "00:00",
+                                                 "24:00"
+                                             ],
+                                     "fri":  [
+                                                 "00:00",
+                                                 "24:00"
+                                             ],
+                                     "sat":  [
+                                                 "00:00",
+                                                 "24:00"
+                                             ],
+                                     "sun":  [
+                                                 "00:00",
+                                                 "24:00"
+                                             ]
+                                 },
+                       "dayNotes":  [
+
+                                    ],
+                       "notes":  "",
+                       "ramp":  null,
+                       "fuel":  null,
+                       "ice":  null,
+                       "baitShop":  null,
+                       "restrooms":  null,
+                       "fishCleaning":  null,
+                       "lastChecked":  "2026-12-12",
+                       "baitChecked":  null,
+                       "check":  {
+                                     "phone":  null,
+                                     "address":  "disagree",
+                                     "hours":  "confirmed",
+                                     "bait":  null,
+                                     "fees":  null
+                                 },
+                       "source":  [
+                                      {
+                                          "url":  "https://www.miamidade.gov/global/recreation/park/black-point-park-and-marina.page",
+                                          "label":  "Miami-Dade Parks: Black Point Park and Marina",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "address",
+                                                        "hours"
+                                                    ]
+                                      },
+                                      {
+                                          "url":  "https://gis.myfwc.com/mapping/rest/services/Open_Data/FWC_Florida_Boat_Ramp_Inventory/MapServer/4",
+                                          "label":  "FWC Florida Boat Ramp Inventory (MI00155RM)",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "other address",
+                                                        "hours",
+                                                        "pin"
+                                                    ]
+                                      }
+                                  ]
+                   },
+                   {
+                       "id":  "homestead-bayfront-marina",
+                       "name":  "Homestead Bayfront Park (Herbert Hoover Marina)",
+                       "area":  "miami",
+                       "type":  "both",
+                       "access":  "public",
+                       "limited":  true,
+                       "address":  "9698 N Canal Dr, Homestead, FL 33033",
+                       "latitude":  25.46254,
+                       "longitude":  -80.33825,
+                       "phone":  null,
+                       "website":  null,
+                       "baitSold":  null,
+                       "baitHours":  null,
+                       "hours":  {
+                                     "mon":  [
+                                                 "06:00",
+                                                 "22:00"
+                                             ],
+                                     "tue":  [
+                                                 "06:00",
+                                                 "22:00"
+                                             ],
+                                     "wed":  [
+                                                 "06:00",
+                                                 "22:00"
+                                             ],
+                                     "thu":  [
+                                                 "06:00",
+                                                 "22:00"
+                                             ],
+                                     "fri":  [
+                                                 "06:00",
+                                                 "22:00"
+                                             ],
+                                     "sat":  [
+                                                 "06:00",
+                                                 "22:00"
+                                             ],
+                                     "sun":  [
+                                                 "06:00",
+                                                 "22:00"
+                                             ]
+                                 },
+                       "dayNotes":  [
+
+                                    ],
+                       "notes":  "",
+                       "ramp":  null,
+                       "fuel":  null,
+                       "ice":  null,
+                       "baitShop":  null,
+                       "restrooms":  null,
+                       "fishCleaning":  null,
+                       "lastChecked":  "2026-12-12",
+                       "baitChecked":  null,
+                       "check":  {
+                                     "phone":  null,
+                                     "address":  "confirmed",
+                                     "hours":  "confirmed",
+                                     "bait":  null,
+                                     "fees":  null
+                                 },
+                       "source":  [
+                                      {
+                                          "url":  "https://www.miamidade.gov/global/recreation/park/homestead-bayfront-park.page",
+                                          "label":  "Miami-Dade Parks: Homestead Bayfront Park",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "address",
+                                                        "hours"
+                                                    ]
+                                      },
+                                      {
+                                          "url":  "https://gis.myfwc.com/mapping/rest/services/Open_Data/FWC_Florida_Boat_Ramp_Inventory/MapServer/4",
+                                          "label":  "FWC Florida Boat Ramp Inventory (MI00141FL)",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "address",
+                                                        "hours",
+                                                        "pin"
+                                                    ]
+                                      }
+                                  ]
+                   },
+                   {
+                       "id":  "regatta-park-ramp",
+                       "name":  "Regatta Park - Seminole Boat Ramp",
+                       "area":  "miami",
+                       "type":  "launch",
+                       "access":  "public",
+                       "limited":  true,
+                       "address":  "3500 Pan American Dr, Miami, FL 33133",
+                       "latitude":  25.72745,
+                       "longitude":  -80.23774,
+                       "phone":  null,
+                       "website":  null,
+                       "baitSold":  [
+
+                                    ],
+                       "baitHours":  null,
+                       "hours":  {
+                                     "mon":  [
+                                                 "00:00",
+                                                 "24:00"
+                                             ],
+                                     "tue":  [
+                                                 "00:00",
+                                                 "24:00"
+                                             ],
+                                     "wed":  [
+                                                 "00:00",
+                                                 "24:00"
+                                             ],
+                                     "thu":  [
+                                                 "00:00",
+                                                 "24:00"
+                                             ],
+                                     "fri":  [
+                                                 "00:00",
+                                                 "24:00"
+                                             ],
+                                     "sat":  [
+                                                 "00:00",
+                                                 "24:00"
+                                             ],
+                                     "sun":  [
+                                                 "00:00",
+                                                 "24:00"
+                                             ]
+                                 },
+                       "dayNotes":  [
+
+                                    ],
+                       "notes":  "",
+                       "ramp":  null,
+                       "fuel":  null,
+                       "ice":  null,
+                       "baitShop":  null,
+                       "restrooms":  null,
+                       "fishCleaning":  null,
+                       "lastChecked":  "2026-12-12",
+                       "baitChecked":  null,
+                       "check":  {
+                                     "phone":  null,
+                                     "address":  "single",
+                                     "hours":  "single",
+                                     "bait":  "single",
+                                     "fees":  null
+                                 },
+                       "source":  [
+                                      {
+                                          "url":  "https://gis.myfwc.com/mapping/rest/services/Open_Data/FWC_Florida_Boat_Ramp_Inventory/MapServer/4",
+                                          "label":  "FWC Florida Boat Ramp Inventory (MI00233MB)",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "address",
+                                                        "hours",
+                                                        "pin"
+                                                    ]
+                                      }
+                                  ]
+                   },
+                   {
+                       "id":  "morningside-park-ramp",
+                       "name":  "Morningside Park Boat Ramp",
+                       "area":  "miami",
+                       "type":  "launch",
+                       "access":  "public",
+                       "limited":  true,
+                       "address":  "750 NE 55th Terrace, Miami, FL 33137",
+                       "latitude":  25.82322,
+                       "longitude":  -80.17857,
+                       "phone":  null,
+                       "website":  null,
+                       "baitSold":  [
+
+                                    ],
+                       "baitHours":  null,
+                       "hours":  {
+                                     "mon":  [
+                                                 "sunrise",
+                                                 "sunset"
+                                             ],
+                                     "tue":  [
+                                                 "sunrise",
+                                                 "sunset"
+                                             ],
+                                     "wed":  [
+                                                 "sunrise",
+                                                 "sunset"
+                                             ],
+                                     "thu":  [
+                                                 "sunrise",
+                                                 "sunset"
+                                             ],
+                                     "fri":  [
+                                                 "sunrise",
+                                                 "sunset"
+                                             ],
+                                     "sat":  [
+                                                 "sunrise",
+                                                 "sunset"
+                                             ],
+                                     "sun":  [
+                                                 "sunrise",
+                                                 "sunset"
+                                             ]
+                                 },
+                       "dayNotes":  [
+
+                                    ],
+                       "notes":  "",
+                       "ramp":  null,
+                       "fuel":  null,
+                       "ice":  null,
+                       "baitShop":  null,
+                       "restrooms":  null,
+                       "fishCleaning":  null,
+                       "lastChecked":  "2026-12-12",
+                       "baitChecked":  null,
+                       "check":  {
+                                     "phone":  null,
+                                     "address":  "confirmed",
+                                     "hours":  "single",
+                                     "bait":  "single",
+                                     "fees":  null
+                                 },
+                       "source":  [
+                                      {
+                                          "url":  "https://gis.myfwc.com/mapping/rest/services/Open_Data/FWC_Florida_Boat_Ramp_Inventory/MapServer/4",
+                                          "label":  "FWC Florida Boat Ramp Inventory (MI00174KL)",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "address",
+                                                        "hours",
+                                                        "pin"
+                                                    ]
+                                      },
+                                      {
+                                          "url":  "https://www.miami.gov/files/assets/public/v/2/document-resources/pdf-docs/capital-improvements/m-dc-public-boat-ramps.pdf",
+                                          "label":  "City of Miami: public boat ramps list",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "address"
+                                                    ]
+                                      }
+                                  ]
+                   },
+                   {
+                       "id":  "watson-island-ramp",
+                       "name":  "Watson Island Boat Ramp (Lot 70)",
+                       "area":  "miami",
+                       "type":  "launch",
+                       "access":  "public",
+                       "limited":  true,
+                       "address":  "1050 MacArthur Causeway, Miami, FL 33132",
+                       "latitude":  25.78365,
+                       "longitude":  -80.17257,
+                       "phone":  null,
+                       "website":  null,
+                       "baitSold":  [
+
+                                    ],
+                       "baitHours":  null,
+                       "hours":  {
+                                     "mon":  [
+                                                 "00:00",
+                                                 "24:00"
+                                             ],
+                                     "tue":  [
+                                                 "00:00",
+                                                 "24:00"
+                                             ],
+                                     "wed":  [
+                                                 "00:00",
+                                                 "24:00"
+                                             ],
+                                     "thu":  [
+                                                 "00:00",
+                                                 "24:00"
+                                             ],
+                                     "fri":  [
+                                                 "00:00",
+                                                 "24:00"
+                                             ],
+                                     "sat":  [
+                                                 "00:00",
+                                                 "24:00"
+                                             ],
+                                     "sun":  [
+                                                 "00:00",
+                                                 "24:00"
+                                             ]
+                                 },
+                       "dayNotes":  [
+
+                                    ],
+                       "notes":  "",
+                       "ramp":  null,
+                       "fuel":  null,
+                       "ice":  null,
+                       "baitShop":  null,
+                       "restrooms":  null,
+                       "fishCleaning":  null,
+                       "lastChecked":  "2026-12-12",
+                       "baitChecked":  null,
+                       "check":  {
+                                     "phone":  null,
+                                     "address":  "disagree",
+                                     "hours":  "single",
+                                     "bait":  "single",
+                                     "fees":  null
+                                 },
+                       "source":  [
+                                      {
+                                          "url":  "https://gis.myfwc.com/mapping/rest/services/Open_Data/FWC_Florida_Boat_Ramp_Inventory/MapServer/4",
+                                          "label":  "FWC Florida Boat Ramp Inventory (MI00009AA)",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "address",
+                                                        "hours",
+                                                        "pin"
+                                                    ]
+                                      },
+                                      {
+                                          "url":  "https://www.miami.gov/files/assets/public/v/2/document-resources/pdf-docs/capital-improvements/m-dc-public-boat-ramps.pdf",
+                                          "label":  "City of Miami: public boat ramps list",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "other address"
+                                                    ]
+                                      }
+                                  ]
+                   },
+                   {
+                       "id":  "gerry-curtis-ramp",
+                       "name":  "Gerry Curtis Park Boat Ramp",
+                       "area":  "miami",
+                       "type":  "launch",
+                       "access":  "public",
+                       "limited":  true,
+                       "address":  "2396 NW River Dr, Miami, FL 33125",
+                       "latitude":  25.79046,
+                       "longitude":  -80.23385,
+                       "phone":  null,
+                       "website":  null,
+                       "baitSold":  [
+
+                                    ],
+                       "baitHours":  null,
+                       "hours":  {
+                                     "mon":  [
+                                                 "08:00",
+                                                 "18:00"
+                                             ],
+                                     "tue":  [
+                                                 "08:00",
+                                                 "18:00"
+                                             ],
+                                     "wed":  [
+                                                 "08:00",
+                                                 "18:00"
+                                             ],
+                                     "thu":  [
+                                                 "08:00",
+                                                 "18:00"
+                                             ],
+                                     "fri":  [
+                                                 "08:00",
+                                                 "18:00"
+                                             ],
+                                     "sat":  [
+                                                 "08:00",
+                                                 "18:00"
+                                             ],
+                                     "sun":  [
+                                                 "08:00",
+                                                 "18:00"
+                                             ]
+                                 },
+                       "dayNotes":  [
+
+                                    ],
+                       "notes":  "",
+                       "ramp":  null,
+                       "fuel":  null,
+                       "ice":  null,
+                       "baitShop":  null,
+                       "restrooms":  null,
+                       "fishCleaning":  null,
+                       "lastChecked":  "2026-12-12",
+                       "baitChecked":  null,
+                       "check":  {
+                                     "phone":  null,
+                                     "address":  "single",
+                                     "hours":  "single",
+                                     "bait":  "single",
+                                     "fees":  null
+                                 },
+                       "source":  [
+                                      {
+                                          "url":  "https://gis.myfwc.com/mapping/rest/services/Open_Data/FWC_Florida_Boat_Ramp_Inventory/MapServer/4",
+                                          "label":  "FWC Florida Boat Ramp Inventory (MI00228LE)",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "address",
+                                                        "hours",
+                                                        "pin"
+                                                    ]
+                                      },
+                                      {
+                                          "url":  "https://www.miami.gov/files/assets/public/v/2/document-resources/pdf-docs/capital-improvements/m-dc-public-boat-ramps.pdf",
+                                          "label":  "City of Miami: public boat ramps list",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "address"
+                                                    ]
+                                      }
+                                  ]
+                   },
+                   {
+                       "id":  "pennekamp-ramp",
+                       "name":  "John Pennekamp Coral Reef State Park Boat Ramp",
+                       "area":  "keylargo",
+                       "type":  "launch",
+                       "access":  "public",
+                       "limited":  true,
+                       "address":  "102601 Overseas Hwy, Key Largo, FL 33037",
+                       "latitude":  25.12430,
+                       "longitude":  -80.40718,
+                       "phone":  null,
+                       "website":  null,
+                       "baitSold":  null,
+                       "baitHours":  null,
+                       "hours":  {
+                                     "mon":  [
+                                                 "08:00",
+                                                 "sunset"
+                                             ],
+                                     "tue":  [
+                                                 "08:00",
+                                                 "sunset"
+                                             ],
+                                     "wed":  [
+                                                 "08:00",
+                                                 "sunset"
+                                             ],
+                                     "thu":  [
+                                                 "08:00",
+                                                 "sunset"
+                                             ],
+                                     "fri":  [
+                                                 "08:00",
+                                                 "sunset"
+                                             ],
+                                     "sat":  [
+                                                 "08:00",
+                                                 "sunset"
+                                             ],
+                                     "sun":  [
+                                                 "08:00",
+                                                 "sunset"
+                                             ]
+                                 },
+                       "dayNotes":  [
+
+                                    ],
+                       "notes":  "",
+                       "ramp":  null,
+                       "fuel":  null,
+                       "ice":  null,
+                       "baitShop":  null,
+                       "restrooms":  null,
+                       "fishCleaning":  null,
+                       "lastChecked":  "2026-12-12",
+                       "baitChecked":  null,
+                       "check":  {
+                                     "phone":  null,
+                                     "address":  "single",
+                                     "hours":  "confirmed",
+                                     "bait":  null,
+                                     "fees":  null
+                                 },
+                       "source":  [
+                                      {
+                                          "url":  "https://www.floridastateparks.org/index.php/parks-and-trails/john-pennekamp-coral-reef-state-park/hours-fees",
+                                          "label":  "Florida State Parks: Pennekamp hours and fees",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "hours"
+                                                    ]
+                                      },
+                                      {
+                                          "url":  "https://gis.myfwc.com/mapping/rest/services/Open_Data/FWC_Florida_Boat_Ramp_Inventory/MapServer/4",
+                                          "label":  "FWC Florida Boat Ramp Inventory (MO00090VN)",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "address",
+                                                        "hours",
+                                                        "pin"
+                                                    ]
+                                      }
+                                  ]
+                   },
+                   {
+                       "id":  "caribbean-club-ramp",
+                       "name":  "Caribbean Club Boat Ramp",
+                       "area":  "keylargo",
+                       "type":  "launch",
+                       "access":  "private",
+                       "limited":  true,
+                       "address":  "104080 Overseas Hwy, Key Largo, FL 33037",
+                       "latitude":  25.14541,
+                       "longitude":  -80.39689,
+                       "phone":  null,
+                       "website":  null,
+                       "baitSold":  null,
+                       "baitHours":  null,
+                       "hours":  null,
+                       "dayNotes":  [
+
+                                    ],
+                       "notes":  "",
+                       "ramp":  null,
+                       "fuel":  null,
+                       "ice":  null,
+                       "baitShop":  null,
+                       "restrooms":  null,
+                       "fishCleaning":  null,
+                       "lastChecked":  "2026-12-12",
+                       "baitChecked":  null,
+                       "check":  {
+                                     "phone":  null,
+                                     "address":  "disagree",
+                                     "hours":  null,
+                                     "bait":  null,
+                                     "fees":  null
+                                 },
+                       "source":  [
+                                      {
+                                          "url":  "https://www.caribbeanclubkl.com/visit",
+                                          "label":  "Caribbean Club (own site): visit",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "address"
+                                                    ]
+                                      },
+                                      {
+                                          "url":  "https://gis.myfwc.com/mapping/rest/services/Open_Data/FWC_Florida_Boat_Ramp_Inventory/MapServer/4",
+                                          "label":  "FWC Florida Boat Ramp Inventory (MO00264PP)",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "other address",
+                                                        "hours",
+                                                        "pin"
+                                                    ]
+                                      }
+                                  ]
+                   },
+                   {
+                       "id":  "mike-forster-ramp",
+                       "name":  "Mike Forster Memorial Park (Sunset Point) Boat Ramp",
+                       "area":  "keylargo",
+                       "type":  "launch",
+                       "access":  "public",
+                       "limited":  true,
+                       "address":  "20 Sunset Rd, Key Largo, FL 33037",
+                       "latitude":  25.04967,
+                       "longitude":  -80.48932,
+                       "phone":  null,
+                       "website":  null,
+                       "baitSold":  [
+
+                                    ],
+                       "baitHours":  null,
+                       "hours":  {
+                                     "mon":  [
+                                                 "07:30",
+                                                 "sunset"
+                                             ],
+                                     "tue":  [
+                                                 "07:30",
+                                                 "sunset"
+                                             ],
+                                     "wed":  [
+                                                 "07:30",
+                                                 "sunset"
+                                             ],
+                                     "thu":  [
+                                                 "07:30",
+                                                 "sunset"
+                                             ],
+                                     "fri":  [
+                                                 "07:30",
+                                                 "sunset"
+                                             ],
+                                     "sat":  [
+                                                 "07:30",
+                                                 "sunset"
+                                             ],
+                                     "sun":  [
+                                                 "07:30",
+                                                 "sunset"
+                                             ]
+                                 },
+                       "dayNotes":  [
+
+                                    ],
+                       "notes":  "",
+                       "ramp":  null,
+                       "fuel":  null,
+                       "ice":  null,
+                       "baitShop":  null,
+                       "restrooms":  null,
+                       "fishCleaning":  null,
+                       "lastChecked":  "2026-12-12",
+                       "baitChecked":  null,
+                       "check":  {
+                                     "phone":  null,
+                                     "address":  "confirmed",
+                                     "hours":  "single",
+                                     "bait":  "single",
+                                     "fees":  null
+                                 },
+                       "source":  [
+                                      {
+                                          "url":  "https://www.monroecounty-fl.gov/1365/Key-LargoMike-Forster-Memorial-Park",
+                                          "label":  "Monroe County Parks: Mike Forster Memorial Park",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "address",
+                                                        "pin"
+                                                    ]
+                                      },
+                                      {
+                                          "url":  "https://gis.myfwc.com/mapping/rest/services/Open_Data/FWC_Florida_Boat_Ramp_Inventory/MapServer/4",
+                                          "label":  "FWC Florida Boat Ramp Inventory (MO00299FI)",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "address",
+                                                        "hours",
+                                                        "pin"
+                                                    ]
+                                      }
+                                  ]
+                   },
+                   {
+                       "id":  "harry-harris-park",
+                       "name":  "Harry Harris Park Boat Ramp",
+                       "area":  "keylargo",
+                       "type":  "launch",
+                       "access":  "public",
+                       "limited":  true,
+                       "address":  "50 E Beach Rd, Tavernier, FL 33070",
+                       "latitude":  25.02474,
+                       "longitude":  -80.49446,
+                       "phone":  null,
+                       "website":  null,
+                       "baitSold":  [
+
+                                    ],
+                       "baitHours":  null,
+                       "hours":  {
+                                     "mon":  [
+                                                 "sunrise",
+                                                 "sunset"
+                                             ],
+                                     "tue":  [
+                                                 "sunrise",
+                                                 "sunset"
+                                             ],
+                                     "wed":  [
+                                                 "sunrise",
+                                                 "sunset"
+                                             ],
+                                     "thu":  [
+                                                 "sunrise",
+                                                 "sunset"
+                                             ],
+                                     "fri":  [
+                                                 "sunrise",
+                                                 "sunset"
+                                             ],
+                                     "sat":  [
+                                                 "sunrise",
+                                                 "sunset"
+                                             ],
+                                     "sun":  [
+                                                 "sunrise",
+                                                 "sunset"
+                                             ]
+                                 },
+                       "dayNotes":  [
+
+                                    ],
+                       "notes":  "",
+                       "ramp":  null,
+                       "fuel":  null,
+                       "ice":  null,
+                       "baitShop":  null,
+                       "restrooms":  null,
+                       "fishCleaning":  null,
+                       "lastChecked":  "2026-12-12",
+                       "baitChecked":  null,
+                       "check":  {
+                                     "phone":  null,
+                                     "address":  "confirmed",
+                                     "hours":  "disagree",
+                                     "bait":  "single",
+                                     "fees":  null
+                                 },
+                       "source":  [
+                                      {
+                                          "url":  "https://www.monroecounty-fl.gov/1354/Harry-Harris-Park",
+                                          "label":  "Monroe County Parks: Harry Harris Park",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "address",
+                                                        "hours"
+                                                    ]
+                                      },
+                                      {
+                                          "url":  "https://gis.myfwc.com/mapping/rest/services/Open_Data/FWC_Florida_Boat_Ramp_Inventory/MapServer/4",
+                                          "label":  "FWC Florida Boat Ramp Inventory (MO00350CA)",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "address",
+                                                        "hours",
+                                                        "pin"
+                                                    ]
+                                      }
+                                  ]
+                   },
+                   {
+                       "id":  "pilot-house-marina",
+                       "name":  "Pilot House Marina",
+                       "area":  "keylargo",
+                       "type":  "marina",
+                       "access":  "private",
+                       "limited":  true,
+                       "address":  "13 Seagate Blvd, Key Largo, FL 33037",
+                       "latitude":  25.08767,
+                       "longitude":  -80.44069,
+                       "phone":  null,
+                       "website":  null,
+                       "baitSold":  null,
+                       "baitHours":  null,
+                       "hours":  {
+                                     "mon":  [
+                                                 "07:00",
+                                                 "17:00"
+                                             ],
+                                     "tue":  [
+                                                 "07:00",
+                                                 "17:00"
+                                             ],
+                                     "wed":  [
+                                                 "07:00",
+                                                 "17:00"
+                                             ],
+                                     "thu":  [
+                                                 "07:00",
+                                                 "17:00"
+                                             ],
+                                     "fri":  [
+                                                 "07:00",
+                                                 "17:00"
+                                             ],
+                                     "sat":  [
+                                                 "07:00",
+                                                 "17:00"
+                                             ],
+                                     "sun":  [
+                                                 "07:00",
+                                                 "17:00"
+                                             ]
+                                 },
+                       "dayNotes":  [
+
+                                    ],
+                       "notes":  "",
+                       "ramp":  null,
+                       "fuel":  null,
+                       "ice":  null,
+                       "baitShop":  null,
+                       "restrooms":  null,
+                       "fishCleaning":  null,
+                       "lastChecked":  "2026-12-12",
+                       "baitChecked":  null,
+                       "check":  {
+                                     "phone":  null,
+                                     "address":  "confirmed",
+                                     "hours":  "single",
+                                     "bait":  null,
+                                     "fees":  null
+                                 },
+                       "source":  [
+                                      {
+                                          "url":  "https://waterwayguide.com/marina/pilot-house-marina",
+                                          "label":  "Waterway Guide",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "address",
+                                                        "hours"
+                                                    ]
+                                      },
+                                      {
+                                          "url":  "https://marinas.com/view/marina/d9cqz8_Pilot_House_Marina_Key_Largo_FL_United_States",
+                                          "label":  "Marinas.com",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "address",
+                                                        "bait"
+                                                    ]
+                                      }
+                                  ]
+                   },
+                   {
+                       "id":  "key-largo-fisheries",
+                       "name":  "Key Largo Fisheries Marina",
+                       "area":  "keylargo",
+                       "type":  "marina",
+                       "access":  "private",
+                       "limited":  true,
+                       "address":  "1313 Ocean Bay Dr, Suite B, Key Largo, FL 33037",
+                       "latitude":  25.08787,
+                       "longitude":  -80.44165,
+                       "phone":  null,
+                       "website":  null,
+                       "baitSold":  null,
+                       "baitHours":  null,
+                       "hours":  null,
+                       "dayNotes":  [
+
+                                    ],
+                       "notes":  "",
+                       "ramp":  null,
+                       "fuel":  null,
+                       "ice":  null,
+                       "baitShop":  null,
+                       "restrooms":  null,
+                       "fishCleaning":  null,
+                       "lastChecked":  "2026-12-12",
+                       "baitChecked":  null,
+                       "check":  {
+                                     "phone":  null,
+                                     "address":  "single",
+                                     "hours":  null,
+                                     "bait":  null,
+                                     "fees":  null
+                                 },
+                       "source":  [
+                                      {
+                                          "url":  "https://marinas.com/view/marina/95c7jry_Key_Largo_Fisheries_Marina_Key_Largo_FL_United_States",
+                                          "label":  "Marinas.com",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "address"
+                                                    ]
+                                      },
+                                      {
+                                          "url":  "https://ownoutdoors.com/en/keylargofisheries",
+                                          "label":  "OwnOutdoors",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "bait"
+                                                    ]
+                                      }
+                                  ]
+                   },
+                   {
+                       "id":  "mangrove-marina",
+                       "name":  "Mangrove Marina",
+                       "area":  "keylargo",
+                       "type":  "marina",
+                       "access":  "private",
+                       "limited":  true,
+                       "address":  "200 Florida Ave, Tavernier, FL 33070",
+                       "latitude":  25.01080,
+                       "longitude":  -80.52039,
+                       "phone":  null,
+                       "website":  null,
+                       "baitSold":  null,
+                       "baitHours":  null,
+                       "hours":  {
+                                     "mon":  [
+                                                 "08:00",
+                                                 "17:00"
+                                             ],
+                                     "tue":  [
+                                                 "08:00",
+                                                 "17:00"
+                                             ],
+                                     "wed":  [
+                                                 "08:00",
+                                                 "17:00"
+                                             ],
+                                     "thu":  [
+                                                 "08:00",
+                                                 "17:00"
+                                             ],
+                                     "fri":  [
+                                                 "08:00",
+                                                 "17:00"
+                                             ],
+                                     "sat":  [
+                                                 "08:00",
+                                                 "17:00"
+                                             ],
+                                     "sun":  null
+                                 },
+                       "dayNotes":  [
+
+                                    ],
+                       "notes":  "",
+                       "ramp":  null,
+                       "fuel":  null,
+                       "ice":  null,
+                       "baitShop":  null,
+                       "restrooms":  null,
+                       "fishCleaning":  null,
+                       "lastChecked":  "2026-12-12",
+                       "baitChecked":  null,
+                       "check":  {
+                                     "phone":  null,
+                                     "address":  "confirmed",
+                                     "hours":  "single",
+                                     "bait":  null,
+                                     "fees":  null
+                                 },
+                       "source":  [
+                                      {
+                                          "url":  "https://dockwa.com/explore/destination/55c3w7-mangrove-marina",
+                                          "label":  "Dockwa",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "address"
+                                                    ]
+                                      },
+                                      {
+                                          "url":  "https://marinas.com/view/marina/55c3w7_Mangrove_Marina_Tavernier_FL_United_States",
+                                          "label":  "Marinas.com",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "address"
+                                                    ]
+                                      },
+                                      {
+                                          "url":  "https://waterwayguide.com/marina/mangrove-marina",
+                                          "label":  "Waterway Guide",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "hours"
+                                                    ]
+                                      }
+                                  ]
+                   }
+               ]
+}
