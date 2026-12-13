@@ -55,7 +55,7 @@ export const dirHref = p => isIOS()
   ? `https://maps.apple.com/?daddr=${p.latitude},${p.longitude}&q=${encodeURIComponent(p.name)}`
   : `https://www.google.com/maps/dir/?api=1&destination=${p.latitude},${p.longitude}`;
 const STAR = on => `<svg width="26" height="26" viewBox="0 0 24 24" fill="${on ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1 6.3L12 17.5 6.5 20.4l1-6.3L3 9.7l6.2-.9z"/></svg>`;
-const CHK = { confirmed: ['ok', 'Confirmed (2 sources)'], single: ['warn', 'Not double-checked. Call first.'], disagree: ['warn', 'Sources disagree. Call first.'] };
+const CHK = { confirmed: ['ok', 'Confirmed (2 sources)'], official: ['ok', 'From the official site'], single: ['warn', 'Not double-checked. Call first.'], disagree: ['warn', 'Sources disagree. Call first.'] };
 const FIELDS = { phone: ['phone'], address: ['address', 'latitude', 'longitude'], hours: ['hours'], bait: ['baitSold', 'baitHours'], fees: ['ramp'] };
 function mark(p, fact, has) {
   if (p.mine) return '<span class="mk mine">Added by you</span>';

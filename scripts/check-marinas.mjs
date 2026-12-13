@@ -6,7 +6,7 @@ const AREAS = {
   miami: { box: [25.40, -80.50, 25.98, -80.10], codes: ['305', '786'] },
   keylargo: { box: [24.95, -80.60, 25.35, -80.25], codes: ['305'] },
 };
-const TYPES = ['marina', 'launch', 'both'], CHECKS = ['confirmed', 'single', 'disagree', null];
+const TYPES = ['marina', 'launch', 'both'], CHECKS = ['confirmed', 'official', 'single', 'disagree', null];
 const DAYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
 const TIME = /^([01]\d|2[0-4]):[0-5]\d$/;
 
@@ -41,8 +41,8 @@ export function checkPlaces(places) {
     for (const [k, v] of Object.entries(p.check || {})) if (!CHECKS.includes(v)) bad(p, `check.${k} has unknown value "${v}"`);
     if (!p.sample && !(p.source || []).length) bad(p, 'no sources');
     for (const s of p.source || []) if (!/^https?:\/\//.test(s.url || '')) bad(p, `source without a link: ${s.label}`);
-    if (p.check?.phone === 'confirmed' && !p.phone) bad(p, 'phone marked confirmed but empty');
-    if (p.check?.hours === 'confirmed' && !p.hours) bad(p, 'hours marked confirmed but empty');
+    for (const k of ['phone', 'hours', 'address']) if (['confirmed', 'official'].includes(p.check?.[k]) && !p[k]) bad(p, `${k} marked ${p.check[k]} but empty`);
+    if (['confirmed', 'official'].includes(p.check?.bait) && p.baitSold == null) bad(p, `bait marked ${p.check.bait} but empty`);
   }
   for (let i = 0; i < places.length; i++) for (let j = i + 1; j < places.length; j++)
     if (mi(places[i], places[j]) < 0.03) out.push(`${places[i].id} and ${places[j].id}: pins are within 50 m of each other (same place twice?)`);

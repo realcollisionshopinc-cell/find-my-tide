@@ -1,6 +1,6 @@
 {
     "updated":  "2026-12-12",
-    "note":  "Researched places. check = confirmed (2 different sources agree) | single (one source) | disagree | null (not found). Hours 'sunset' = closes at sunset, 'sunrise' = opens at sunrise. limited = only location, public/private, hours and live bait are kept because the other details could not be confirmed by two sources.",
+    "note":  "Researched places. check = confirmed (2 different sources agree) | official (stated on the place's own official website) | single (one source) | disagree | null (not found). A fact that is neither confirmed nor official is left empty. Hours 'sunset' = closes at sunset, 'sunrise' = opens at sunrise.",
     "places":  [
                    {
                        "id":  "naples-city-dock",
@@ -106,74 +106,62 @@
                        "area":  "naples",
                        "type":  "launch",
                        "access":  "public",
-                       "limited":  true,
                        "address":  "1101 9th St S, Naples, FL 34102",
                        "latitude":  26.13554,
                        "longitude":  -81.79284,
                        "phone":  null,
-                       "website":  null,
-                       "baitSold":  [
-
-                                    ],
+                       "website":  "https://www.naplesgov.com/cdw/park/naples-landing-park-and-public-boat-launch",
+                       "baitSold":  null,
                        "baitHours":  null,
-                       "hours":  {
-                                     "mon":  [
-                                                 "08:00",
-                                                 "sunset"
-                                             ],
-                                     "tue":  [
-                                                 "08:00",
-                                                 "sunset"
-                                             ],
-                                     "wed":  [
-                                                 "08:00",
-                                                 "sunset"
-                                             ],
-                                     "thu":  [
-                                                 "08:00",
-                                                 "sunset"
-                                             ],
-                                     "fri":  [
-                                                 "08:00",
-                                                 "sunset"
-                                             ],
-                                     "sat":  [
-                                                 "08:00",
-                                                 "sunset"
-                                             ],
-                                     "sun":  [
-                                                 "08:00",
-                                                 "sunset"
-                                             ]
-                                 },
+                       "hours":  null,
                        "dayNotes":  [
 
                                     ],
-                       "notes":  "",
-                       "ramp":  null,
+                       "notes":  "City of Naples public park and boat launch on Naples Bay, with a pavilion, playground and restrooms.",
+                       "ramp":  {
+                                    "fee":  "City parking meters: $5 per hour, 8 AM to 6 PM. Or a $120 yearly trailer parking permit from City Hall (735 8th St S). Collier County permits are not valid here.",
+                                    "lanes":  null,
+                                    "parking":  null
+                                },
                        "fuel":  null,
                        "ice":  null,
                        "baitShop":  null,
-                       "restrooms":  null,
+                       "restrooms":  true,
                        "fishCleaning":  null,
                        "lastChecked":  "2026-12-12",
                        "baitChecked":  null,
                        "check":  {
                                      "phone":  null,
-                                     "address":  "single",
-                                     "hours":  "single",
-                                     "bait":  "single",
-                                     "fees":  null
+                                     "address":  "confirmed",
+                                     "hours":  null,
+                                     "bait":  null,
+                                     "fees":  "official"
                                  },
                        "source":  [
                                       {
-                                          "url":  "https://gis.myfwc.com/mapping/rest/services/Open_Data/FWC_Florida_Boat_Ramp_Inventory/MapServer/4",
-                                          "label":  "FWC Florida Boat Ramp Inventory (CO00646SJ)",
+                                          "url":  "https://www.naplesgov.com/cdw/park/naples-landing-park-and-public-boat-launch",
+                                          "label":  "City of Naples: Naples Landing",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "fees",
+                                                        "restrooms"
+                                                    ]
+                                      },
+                                      {
+                                          "url":  "https://www.explorenaples.com/boat-ramps.phtml",
+                                          "label":  "ExploreNaples: Boat Ramps",
                                           "date":  "2026-12-12",
                                           "facts":  [
                                                         "address",
-                                                        "hours",
-                                                        "pin"
+                                                        "yearly permit"
+                                                    ]
+                                      },
+                                      {
+                                          "url":  "https://gis.myfwc.com/mapping/rest/services/Open_Data/FWC_Florida_Boat_Ramp_Inventory/MapServer/4",
+                                          "label":  "FWC Florida Boat Ramp Inventory",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "address"
                                                     ]
                                       }
                                   ]
@@ -184,15 +172,12 @@
                        "area":  "naples",
                        "type":  "launch",
                        "access":  "public",
-                       "limited":  true,
                        "address":  "1500 Danford St, Naples, FL 34112",
                        "latitude":  26.10279,
                        "longitude":  -81.78460,
-                       "phone":  null,
-                       "website":  null,
-                       "baitSold":  [
-
-                                    ],
+                       "phone":  "(239) 252-4000",
+                       "website":  "https://www.collierparks.com/Parks-and-Beaches/Boat-Parks/Bayview-Park",
+                       "baitSold":  null,
                        "baitHours":  null,
                        "hours":  {
                                      "mon":  [
@@ -227,39 +212,52 @@
                        "dayNotes":  [
 
                                     ],
-                       "notes":  "",
-                       "ramp":  null,
+                       "notes":  "County park on Naples Bay. The county says it gets very busy on weekends, so arrive early. The phone is the Collier County Parks main line.",
+                       "ramp":  {
+                                    "fee":  "Collier County: $10 daily launch, plus $10 daily parking for visitors without a Collier County beach parking permit (pay at the station or with the T-2 app). Yearly launch permit: $100 for residents, $250 for non-residents, plus tax.",
+                                    "lanes":  null,
+                                    "parking":  null
+                                },
                        "fuel":  null,
                        "ice":  null,
                        "baitShop":  null,
-                       "restrooms":  null,
+                       "restrooms":  true,
                        "fishCleaning":  null,
                        "lastChecked":  "2026-12-12",
                        "baitChecked":  null,
                        "check":  {
-                                     "phone":  null,
+                                     "phone":  "official",
                                      "address":  "confirmed",
-                                     "hours":  "single",
-                                     "bait":  "single",
-                                     "fees":  null
+                                     "hours":  "official",
+                                     "bait":  null,
+                                     "fees":  "official"
                                  },
                        "source":  [
                                       {
                                           "url":  "https://www.collierparks.com/Parks-and-Beaches/Boat-Parks/Bayview-Park",
-                                          "label":  "Collier County Parks: Bayview Park",
+                                          "label":  "Collier County Parks",
                                           "date":  "2026-12-12",
                                           "facts":  [
-                                                        "address",
-                                                        "hours"
+                                                        "phone",
+                                                        "hours",
+                                                        "restrooms"
                                                     ]
                                       },
                                       {
-                                          "url":  "https://gis.myfwc.com/mapping/rest/services/Open_Data/FWC_Florida_Boat_Ramp_Inventory/MapServer/4",
-                                          "label":  "FWC Florida Boat Ramp Inventory (CO00212ZA)",
+                                          "url":  "https://www.collierparks.com/Parks-and-Beaches/Boat-Parks/Boat-Ramp-Permits",
+                                          "label":  "Collier County Parks: Boat Ramp Permits",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "fees"
+                                                    ]
+                                      },
+                                      {
+                                          "url":  "https://www.google.com/maps/search/Bayview%20Boat%20Ramp%20Naples",
+                                          "label":  "Google Maps listing",
                                           "date":  "2026-12-12",
                                           "facts":  [
                                                         "address",
-                                                        "pin"
+                                                        "phone"
                                                     ]
                                       }
                                   ]
@@ -270,12 +268,11 @@
                        "area":  "naples",
                        "type":  "both",
                        "access":  "public",
-                       "limited":  true,
-                       "address":  "13531 Vanderbilt Dr, Naples, FL 34110",
+                       "address":  "397 Dockside Dr, Naples, FL 34110",
                        "latitude":  26.29361,
                        "longitude":  -81.82002,
-                       "phone":  null,
-                       "website":  null,
+                       "phone":  "(239) 252-4000",
+                       "website":  "https://www.collierparks.com/Parks-and-Beaches/Boat-Parks/Cocohatchee-River-Park",
                        "baitSold":  null,
                        "baitHours":  null,
                        "hours":  {
@@ -311,9 +308,13 @@
                        "dayNotes":  [
 
                                     ],
-                       "notes":  "",
-                       "ramp":  null,
-                       "fuel":  null,
+                       "notes":  "County park on the Cocohatchee River, with Gulf access through Wiggins Pass. Fuel can be bought by credit card daily, 7 AM to 1 PM, except Christmas Day.",
+                       "ramp":  {
+                                    "fee":  "Collier County: $10 daily launch, plus $10 daily parking for visitors without a Collier County beach parking permit (pay at the station or with the T-2 app). Yearly launch permit: $100 for residents, $250 for non-residents, plus tax.",
+                                    "lanes":  4,
+                                    "parking":  null
+                                },
+                       "fuel":  true,
                        "ice":  null,
                        "baitShop":  null,
                        "restrooms":  null,
@@ -321,38 +322,39 @@
                        "lastChecked":  "2026-12-12",
                        "baitChecked":  null,
                        "check":  {
-                                     "phone":  null,
-                                     "address":  "disagree",
-                                     "hours":  "disagree",
+                                     "phone":  "official",
+                                     "address":  "official",
+                                     "hours":  "official",
                                      "bait":  null,
-                                     "fees":  null
+                                     "fees":  "official"
                                  },
                        "source":  [
                                       {
                                           "url":  "https://www.collierparks.com/Parks-and-Beaches/Boat-Parks/Cocohatchee-River-Park",
-                                          "label":  "Collier County Parks: Cocohatchee River Park",
+                                          "label":  "Collier County Parks",
                                           "date":  "2026-12-12",
                                           "facts":  [
                                                         "address",
-                                                        "hours"
-                                                    ]
-                                      },
-                                      {
-                                          "url":  "https://waterwayguide.com/marina/cocohatchee-river-park",
-                                          "label":  "Waterway Guide",
-                                          "date":  "2026-12-12",
-                                          "facts":  [
-                                                        "address"
-                                                    ]
-                                      },
-                                      {
-                                          "url":  "https://gis.myfwc.com/mapping/rest/services/Open_Data/FWC_Florida_Boat_Ramp_Inventory/MapServer/4",
-                                          "label":  "FWC Florida Boat Ramp Inventory (CO00240SB)",
-                                          "date":  "2026-12-12",
-                                          "facts":  [
-                                                        "address",
+                                                        "phone",
                                                         "hours",
-                                                        "pin"
+                                                        "lanes",
+                                                        "fuel"
+                                                    ]
+                                      },
+                                      {
+                                          "url":  "https://www.collierparks.com/Parks-and-Beaches/Boat-Parks/Boat-Ramp-Permits",
+                                          "label":  "Collier County Parks: Boat Ramp Permits",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "fees"
+                                                    ]
+                                      },
+                                      {
+                                          "url":  "https://www.google.com/maps/search/Cocohatchee%20River%20Park%20Naples",
+                                          "label":  "Google Maps listing",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "phone"
                                                     ]
                                       }
                                   ]
@@ -363,15 +365,12 @@
                        "area":  "naples",
                        "type":  "launch",
                        "access":  "public",
-                       "limited":  true,
                        "address":  "11135 Gulfshore Dr, Naples, FL 34108",
                        "latitude":  26.27788,
                        "longitude":  -81.82518,
-                       "phone":  null,
-                       "website":  null,
-                       "baitSold":  [
-
-                                    ],
+                       "phone":  "(239) 409-0637",
+                       "website":  "https://www.floridastateparks.org/parks-and-trails/delnor-wiggins-pass-state-park",
+                       "baitSold":  null,
                        "baitHours":  null,
                        "hours":  {
                                      "mon":  [
@@ -406,39 +405,45 @@
                        "dayNotes":  [
 
                                     ],
-                       "notes":  "",
-                       "ramp":  null,
+                       "notes":  "State park ramp into Water Turkey Bay, near Wiggins Pass. The park says temporary restrooms are in use and drinking water is not available. The park closes to new cars when it is full.",
+                       "ramp":  {
+                                    "fee":  "$5 boat ramp fee plus $6 per vehicle park entry (pay at the kiosk).",
+                                    "lanes":  null,
+                                    "parking":  null
+                                },
                        "fuel":  null,
                        "ice":  null,
                        "baitShop":  null,
-                       "restrooms":  null,
+                       "restrooms":  true,
                        "fishCleaning":  null,
                        "lastChecked":  "2026-12-12",
                        "baitChecked":  null,
                        "check":  {
-                                     "phone":  null,
-                                     "address":  "single",
-                                     "hours":  "confirmed",
-                                     "bait":  "single",
-                                     "fees":  null
+                                     "phone":  "official",
+                                     "address":  "official",
+                                     "hours":  "official",
+                                     "bait":  null,
+                                     "fees":  "official"
                                  },
                        "source":  [
                                       {
-                                          "url":  "https://floridastateparks.org/parks-and-trails/delnor-wiggins-pass-state-park/hours-fees",
-                                          "label":  "Florida State Parks: hours and fees",
-                                          "date":  "2026-12-12",
-                                          "facts":  [
-                                                        "hours"
-                                                    ]
-                                      },
-                                      {
-                                          "url":  "https://gis.myfwc.com/mapping/rest/services/Open_Data/FWC_Florida_Boat_Ramp_Inventory/MapServer/4",
-                                          "label":  "FWC Florida Boat Ramp Inventory (CO00732YZ)",
+                                          "url":  "https://www.floridastateparks.org/parks-and-trails/delnor-wiggins-pass-state-park",
+                                          "label":  "Florida State Parks",
                                           "date":  "2026-12-12",
                                           "facts":  [
                                                         "address",
+                                                        "phone",
                                                         "hours",
-                                                        "pin"
+                                                        "fees",
+                                                        "restrooms"
+                                                    ]
+                                      },
+                                      {
+                                          "url":  "https://www.google.com/maps/search/Delnor-Wiggins%20Pass%20Boat%20Ramp",
+                                          "label":  "Google Maps listing",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "address"
                                                     ]
                                       }
                                   ]
@@ -449,15 +454,12 @@
                        "area":  "naples",
                        "type":  "launch",
                        "access":  "public",
-                       "limited":  true,
                        "address":  "3300 Santa Barbara Blvd, Naples, FL 34116",
                        "latitude":  26.16859,
                        "longitude":  -81.71278,
-                       "phone":  null,
-                       "website":  null,
-                       "baitSold":  [
-
-                                    ],
+                       "phone":  "(239) 252-6128",
+                       "website":  "https://www.collierparks.com/Parks-and-Beaches/Boat-Parks/Golden-Gate-Boat-Ramp",
+                       "baitSold":  null,
                        "baitHours":  null,
                        "hours":  {
                                      "mon":  [
@@ -492,8 +494,12 @@
                        "dayNotes":  [
 
                                     ],
-                       "notes":  "",
-                       "ramp":  null,
+                       "notes":  "Inland ramp behind Golden Gate Community Park, for small boats. Fresh and brackish water only, with no direct Gulf access. The phone is Golden Gate Community Park.",
+                       "ramp":  {
+                                    "fee":  "Collier County: $10 daily launch, plus $10 daily parking for visitors without a Collier County beach parking permit (pay at the station or with the T-2 app). Yearly launch permit: $100 for residents, $250 for non-residents, plus tax.",
+                                    "lanes":  null,
+                                    "parking":  null
+                                },
                        "fuel":  null,
                        "ice":  null,
                        "baitShop":  null,
@@ -502,29 +508,38 @@
                        "lastChecked":  "2026-12-12",
                        "baitChecked":  null,
                        "check":  {
-                                     "phone":  null,
+                                     "phone":  "official",
                                      "address":  "confirmed",
-                                     "hours":  "single",
-                                     "bait":  "single",
-                                     "fees":  null
+                                     "hours":  "official",
+                                     "bait":  null,
+                                     "fees":  "official"
                                  },
                        "source":  [
                                       {
                                           "url":  "https://www.collierparks.com/Parks-and-Beaches/Boat-Parks/Golden-Gate-Boat-Ramp",
-                                          "label":  "Collier County Parks: Golden Gate Boat Ramp",
+                                          "label":  "Collier County Parks",
                                           "date":  "2026-12-12",
                                           "facts":  [
                                                         "address",
+                                                        "phone",
                                                         "hours"
                                                     ]
                                       },
                                       {
-                                          "url":  "https://gis.myfwc.com/mapping/rest/services/Open_Data/FWC_Florida_Boat_Ramp_Inventory/MapServer/4",
-                                          "label":  "FWC Florida Boat Ramp Inventory (CO22938IY)",
+                                          "url":  "https://www.collierparks.com/Parks-and-Beaches/Boat-Parks/Boat-Ramp-Permits",
+                                          "label":  "Collier County Parks: Boat Ramp Permits",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "fees"
+                                                    ]
+                                      },
+                                      {
+                                          "url":  "https://www.google.com/maps/search/Golden%20Gate%20Boat%20Ramp%20Naples",
+                                          "label":  "Google Maps listing",
                                           "date":  "2026-12-12",
                                           "facts":  [
                                                         "address",
-                                                        "pin"
+                                                        "phone"
                                                     ]
                                       }
                                   ]
@@ -535,22 +550,23 @@
                        "area":  "naples",
                        "type":  "launch",
                        "access":  "public",
-                       "limited":  true,
                        "address":  "10 Shell Island Rd, Naples, FL 34113",
                        "latitude":  26.02380,
                        "longitude":  -81.73413,
                        "phone":  null,
                        "website":  null,
-                       "baitSold":  [
-
-                                    ],
+                       "baitSold":  null,
                        "baitHours":  null,
                        "hours":  null,
                        "dayNotes":  [
 
                                     ],
-                       "notes":  "",
-                       "ramp":  null,
+                       "notes":  "Primitive launch in the Rookery Bay Reserve. Parking is limited.",
+                       "ramp":  {
+                                    "fee":  "Free",
+                                    "lanes":  null,
+                                    "parking":  null
+                                },
                        "fuel":  null,
                        "ice":  null,
                        "baitShop":  null,
@@ -560,20 +576,35 @@
                        "baitChecked":  null,
                        "check":  {
                                      "phone":  null,
-                                     "address":  "single",
+                                     "address":  "confirmed",
                                      "hours":  null,
-                                     "bait":  "single",
-                                     "fees":  null
+                                     "bait":  null,
+                                     "fees":  "confirmed"
                                  },
                        "source":  [
                                       {
                                           "url":  "https://gis.myfwc.com/mapping/rest/services/Open_Data/FWC_Florida_Boat_Ramp_Inventory/MapServer/4",
-                                          "label":  "FWC Florida Boat Ramp Inventory (CO00237XX)",
+                                          "label":  "FWC Florida Boat Ramp Inventory",
                                           "date":  "2026-12-12",
                                           "facts":  [
                                                         "address",
-                                                        "hours",
-                                                        "pin"
+                                                        "fees"
+                                                    ]
+                                      },
+                                      {
+                                          "url":  "https://boatrampguide.com/ramps/rookery-bay-natioanl-esturarine-reserach-reserve-shell-island-road-primitive-boat-launch-naples-fl",
+                                          "label":  "Boat Ramp Guide",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "fees"
+                                                    ]
+                                      },
+                                      {
+                                          "url":  "https://www.google.com/maps/search/Shell%20Island%20Road%20Boat%20Ramp%20Naples",
+                                          "label":  "Google Maps listing",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "address"
                                                     ]
                                       }
                                   ]
@@ -584,11 +615,10 @@
                        "area":  "naples",
                        "type":  "marina",
                        "access":  "private",
-                       "limited":  true,
                        "address":  "909 10th St S, Naples, FL 34102",
                        "latitude":  26.13760,
                        "longitude":  -81.79141,
-                       "phone":  null,
+                       "phone":  "(239) 263-4525",
                        "website":  null,
                        "baitSold":  null,
                        "baitHours":  null,
@@ -596,9 +626,9 @@
                        "dayNotes":  [
 
                                     ],
-                       "notes":  "",
+                       "notes":  "Fuel dock on Naples Bay at 909 10th St S.",
                        "ramp":  null,
-                       "fuel":  null,
+                       "fuel":  true,
                        "ice":  null,
                        "baitShop":  null,
                        "restrooms":  null,
@@ -606,7 +636,7 @@
                        "lastChecked":  "2026-12-12",
                        "baitChecked":  null,
                        "check":  {
-                                     "phone":  null,
+                                     "phone":  "confirmed",
                                      "address":  "confirmed",
                                      "hours":  null,
                                      "bait":  null,
@@ -614,72 +644,45 @@
                                  },
                        "source":  [
                                       {
+                                          "url":  "https://www.google.com/maps/search/Coastal%20Marine%20Fuel%20Naples",
+                                          "label":  "Google Maps listing",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "address",
+                                                        "phone",
+                                                        "fuel"
+                                                    ]
+                                      },
+                                      {
                                           "url":  "https://marinas.com/view/marina/2gc86v8_Coastal_Marine_Fuel_Dock_Naples_FL_United_States",
                                           "label":  "Marinas.com",
                                           "date":  "2026-12-12",
                                           "facts":  [
                                                         "address",
-                                                        "bait"
-                                                    ]
-                                      },
-                                      {
-                                          "url":  "https://app.dockwa.com/explore/destination/2gc86v8-coastal-marine-fuel-dock",
-                                          "label":  "Dockwa",
-                                          "date":  "2026-12-12",
-                                          "facts":  [
-                                                        "address"
+                                                        "phone",
+                                                        "fuel"
                                                     ]
                                       }
                                   ]
                    },
                    {
                        "id":  "naples-boat-club",
-                       "name":  "Naples Boat Club Marina",
+                       "name":  "Naples Boat Club",
                        "area":  "naples",
                        "type":  "marina",
                        "access":  "private",
-                       "limited":  true,
-                       "address":  "895 10th St S, Naples, FL 34102",
+                       "address":  "909 10th St S, Naples, FL 34102",
                        "latitude":  26.13775,
                        "longitude":  -81.79225,
-                       "phone":  null,
-                       "website":  null,
+                       "phone":  "(239) 430-4994",
+                       "website":  "https://naplesboatclub.com",
                        "baitSold":  null,
                        "baitHours":  null,
-                       "hours":  {
-                                     "mon":  [
-                                                 "08:00",
-                                                 "17:00"
-                                             ],
-                                     "tue":  [
-                                                 "08:00",
-                                                 "17:00"
-                                             ],
-                                     "wed":  [
-                                                 "08:00",
-                                                 "17:00"
-                                             ],
-                                     "thu":  [
-                                                 "08:00",
-                                                 "17:00"
-                                             ],
-                                     "fri":  [
-                                                 "08:00",
-                                                 "17:00"
-                                             ],
-                                     "sat":  [
-                                                 "08:00",
-                                                 "17:00"
-                                             ],
-                                     "sun":  [
-                                                 "08:00",
-                                                 "17:00"
-                                             ]
-                                 },
+                       "hours":  null,
                        "dayNotes":  [
 
                                     ],
-                       "notes":  "",
+                       "notes":  "Members boat club and boathouse on Naples Bay.",
                        "ramp":  null,
                        "fuel":  null,
                        "ice":  null,
@@ -689,35 +692,29 @@
                        "lastChecked":  "2026-12-12",
                        "baitChecked":  null,
                        "check":  {
-                                     "phone":  null,
-                                     "address":  "confirmed",
-                                     "hours":  "single",
+                                     "phone":  "official",
+                                     "address":  "official",
+                                     "hours":  null,
                                      "bait":  null,
                                      "fees":  null
                                  },
                        "source":  [
                                       {
-                                          "url":  "https://www.waterwayguide.com/marina/naples-boat-club",
-                                          "label":  "Waterway Guide",
+                                          "url":  "https://naplesboatclub.com",
+                                          "label":  "Naples Boat Club",
                                           "date":  "2026-12-12",
                                           "facts":  [
-                                                        "hours"
+                                                        "address",
+                                                        "phone"
                                                     ]
                                       },
                                       {
-                                          "url":  "https://marinas.com/view/marina/4qc1e42_Naples_Boat_Club_Naples_FL_United_States",
-                                          "label":  "Marinas.com",
+                                          "url":  "https://www.google.com/maps/search/Naples%20Boat%20Club%20909%2010th%20St%20S",
+                                          "label":  "Google Maps listing",
                                           "date":  "2026-12-12",
                                           "facts":  [
-                                                        "address"
-                                                    ]
-                                      },
-                                      {
-                                          "url":  "https://dockwa.com/explore/destination/4qc1e42-naples-boat-club",
-                                          "label":  "Dockwa",
-                                          "date":  "2026-12-12",
-                                          "facts":  [
-                                                        "address"
+                                                        "address",
+                                                        "phone"
                                                     ]
                                       }
                                   ]
@@ -728,48 +725,18 @@
                        "area":  "naples",
                        "type":  "marina",
                        "access":  "private",
-                       "limited":  true,
                        "address":  "1500 5th Ave S, Naples, FL 34102",
                        "latitude":  26.13935,
                        "longitude":  -81.78630,
-                       "phone":  null,
-                       "website":  null,
+                       "phone":  "(239) 530-5134",
+                       "website":  "https://www.naplesbayresort.com/marinas-naples-florida/",
                        "baitSold":  null,
                        "baitHours":  null,
-                       "hours":  {
-                                     "mon":  [
-                                                 "08:00",
-                                                 "18:00"
-                                             ],
-                                     "tue":  [
-                                                 "08:00",
-                                                 "18:00"
-                                             ],
-                                     "wed":  [
-                                                 "08:00",
-                                                 "18:00"
-                                             ],
-                                     "thu":  [
-                                                 "08:00",
-                                                 "18:00"
-                                             ],
-                                     "fri":  [
-                                                 "08:00",
-                                                 "18:00"
-                                             ],
-                                     "sat":  [
-                                                 "08:00",
-                                                 "18:00"
-                                             ],
-                                     "sun":  [
-                                                 "08:00",
-                                                 "18:00"
-                                             ]
-                                 },
+                       "hours":  null,
                        "dayNotes":  [
 
                                     ],
-                       "notes":  "",
+                       "notes":  "Marina at Naples Bay Resort, with boat rentals. The phone is the marina and boutique line.",
                        "ramp":  null,
                        "fuel":  null,
                        "ice":  null,
@@ -779,36 +746,27 @@
                        "lastChecked":  "2026-12-12",
                        "baitChecked":  null,
                        "check":  {
-                                     "phone":  null,
+                                     "phone":  "official",
                                      "address":  "confirmed",
-                                     "hours":  "disagree",
+                                     "hours":  null,
                                      "bait":  null,
                                      "fees":  null
                                  },
                        "source":  [
                                       {
-                                          "url":  "https://waterwayguide.com/marina/3520",
-                                          "label":  "Waterway Guide",
+                                          "url":  "https://www.naplesbayresort.com/marinas-naples-florida/",
+                                          "label":  "Naples Bay Resort: Marina",
                                           "date":  "2026-12-12",
                                           "facts":  [
-                                                        "address",
-                                                        "hours"
+                                                        "phone"
                                                     ]
                                       },
                                       {
-                                          "url":  "https://marinas.com/view/marina/ywcznz7_The_Marina_at_Naples_Bay_Resort__Naples_FL_United_States",
-                                          "label":  "Marinas.com",
+                                          "url":  "https://www.google.com/maps/search/Naples%20Bay%20Resort%20Marina",
+                                          "label":  "Google Maps listing",
                                           "date":  "2026-12-12",
                                           "facts":  [
                                                         "address"
-                                                    ]
-                                      },
-                                      {
-                                          "url":  "https://www.paradisecoast.com/Business-Directory/Naples-Bay-Resort-Boat-Rentals",
-                                          "label":  "Paradise Coast",
-                                          "date":  "2026-12-12",
-                                          "facts":  [
-                                                        "hours"
                                                     ]
                                       }
                                   ]
@@ -819,44 +777,51 @@
                        "area":  "naples",
                        "type":  "marina",
                        "access":  "private",
-                       "limited":  true,
                        "address":  "550 Port-O-Call Way, Naples, FL 34102",
                        "latitude":  26.14103,
                        "longitude":  -81.78893,
-                       "phone":  null,
-                       "website":  null,
-                       "baitSold":  [
-                                        "live bait (types not listed)"
-                                    ],
+                       "phone":  "(239) 774-0479",
+                       "website":  "https://www.portofnaplesmarina.com",
+                       "baitSold":  null,
                        "baitHours":  null,
                        "hours":  null,
                        "dayNotes":  [
 
                                     ],
-                       "notes":  "",
+                       "notes":  "Boat rentals, public cruises and fishing charters. The marina sells snacks, drinks and ice. Captain Pete's Bait & Tackle, the bait shop that was here, is listed on Google Maps as permanently closed.",
                        "ramp":  null,
                        "fuel":  null,
-                       "ice":  null,
+                       "ice":  true,
                        "baitShop":  null,
                        "restrooms":  null,
                        "fishCleaning":  null,
                        "lastChecked":  "2026-12-12",
                        "baitChecked":  null,
                        "check":  {
-                                     "phone":  null,
-                                     "address":  "single",
+                                     "phone":  "official",
+                                     "address":  "official",
                                      "hours":  null,
-                                     "bait":  "single",
+                                     "bait":  null,
                                      "fees":  null
                                  },
                        "source":  [
                                       {
-                                          "url":  "https://www.explorenaples.com/port-o-call-marina-naples.php",
-                                          "label":  "ExploreNaples",
+                                          "url":  "https://www.portofnaplesmarina.com",
+                                          "label":  "Port O Call Marina",
                                           "date":  "2026-12-12",
                                           "facts":  [
                                                         "address",
-                                                        "bait"
+                                                        "phone",
+                                                        "ice"
+                                                    ]
+                                      },
+                                      {
+                                          "url":  "https://www.google.com/maps/search/Port%20O%20Call%20Marina%20Naples",
+                                          "label":  "Google Maps listing",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "phone",
+                                                        "bait shop closed"
                                                     ]
                                       }
                                   ]
@@ -867,99 +832,11 @@
                        "area":  "marco",
                        "type":  "launch",
                        "access":  "public",
-                       "limited":  true,
                        "address":  "3620 Collier Blvd, Naples, FL 34113",
                        "latitude":  25.98038,
                        "longitude":  -81.70346,
-                       "phone":  null,
-                       "website":  null,
-                       "baitSold":  [
-
-                                    ],
-                       "baitHours":  null,
-                       "hours":  {
-                                     "mon":  [
-                                                 "06:00",
-                                                 "sunset"
-                                             ],
-                                     "tue":  [
-                                                 "06:00",
-                                                 "sunset"
-                                             ],
-                                     "wed":  [
-                                                 "06:00",
-                                                 "sunset"
-                                             ],
-                                     "thu":  [
-                                                 "06:00",
-                                                 "sunset"
-                                             ],
-                                     "fri":  [
-                                                 "06:00",
-                                                 "sunset"
-                                             ],
-                                     "sat":  [
-                                                 "06:00",
-                                                 "sunset"
-                                             ],
-                                     "sun":  [
-                                                 "06:00",
-                                                 "sunset"
-                                             ]
-                                 },
-                       "dayNotes":  [
-
-                                    ],
-                       "notes":  "",
-                       "ramp":  null,
-                       "fuel":  null,
-                       "ice":  null,
-                       "baitShop":  null,
-                       "restrooms":  null,
-                       "fishCleaning":  null,
-                       "lastChecked":  "2026-12-12",
-                       "baitChecked":  null,
-                       "check":  {
-                                     "phone":  null,
-                                     "address":  "confirmed",
-                                     "hours":  "disagree",
-                                     "bait":  "single",
-                                     "fees":  null
-                                 },
-                       "source":  [
-                                      {
-                                          "url":  "https://www.collierparks.com/Parks-and-Beaches/Boat-Parks/Collier-Boulevard-Boating-Park",
-                                          "label":  "Collier County Parks: Collier Boulevard Boating Park",
-                                          "date":  "2026-12-12",
-                                          "facts":  [
-                                                        "address",
-                                                        "hours"
-                                                    ]
-                                      },
-                                      {
-                                          "url":  "https://gis.myfwc.com/mapping/rest/services/Open_Data/FWC_Florida_Boat_Ramp_Inventory/MapServer/4",
-                                          "label":  "FWC Florida Boat Ramp Inventory (CO70001AB)",
-                                          "date":  "2026-12-12",
-                                          "facts":  [
-                                                        "address",
-                                                        "hours",
-                                                        "pin"
-                                                    ]
-                                      }
-                                  ]
-                   },
-                   {
-                       "id":  "caxambas-park",
-                       "name":  "Caxambas Park Boat Ramp",
-                       "area":  "marco",
-                       "type":  "launch",
-                       "access":  "public",
-                       "limited":  true,
-                       "address":  "909 Collier Ct, Marco Island, FL 34145",
-                       "latitude":  25.91260,
-                       "longitude":  -81.71707,
-                       "phone":  null,
-                       "website":  null,
+                       "phone":  "(239) 252-4000",
+                       "website":  "https://www.collierparks.com/Parks-and-Beaches/Boat-Parks/Collier-Boulevard-Boating-Park",
                        "baitSold":  null,
                        "baitHours":  null,
                        "hours":  {
@@ -995,9 +872,13 @@
                        "dayNotes":  [
 
                                     ],
-                       "notes":  "",
-                       "ramp":  null,
-                       "fuel":  null,
+                       "notes":  "Just north of the Marco Island bridge. The county says it gets crowded in season (January to April), so arrive early. No fuel.",
+                       "ramp":  {
+                                    "fee":  "Collier County: $10 daily launch, plus $10 daily parking for visitors without a Collier County beach parking permit (pay at the station or with the T-2 app). Yearly launch permit: $100 for residents, $250 for non-residents, plus tax.",
+                                    "lanes":  2,
+                                    "parking":  null
+                                },
+                       "fuel":  false,
                        "ice":  null,
                        "baitShop":  null,
                        "restrooms":  null,
@@ -1005,35 +886,132 @@
                        "lastChecked":  "2026-12-12",
                        "baitChecked":  null,
                        "check":  {
-                                     "phone":  null,
+                                     "phone":  "official",
                                      "address":  "confirmed",
-                                     "hours":  "disagree",
+                                     "hours":  "official",
                                      "bait":  null,
-                                     "fees":  null
+                                     "fees":  "official"
+                                 },
+                       "source":  [
+                                      {
+                                          "url":  "https://www.collierparks.com/Parks-and-Beaches/Boat-Parks/Collier-Boulevard-Boating-Park",
+                                          "label":  "Collier County Parks",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "address",
+                                                        "phone",
+                                                        "hours",
+                                                        "lanes",
+                                                        "fuel"
+                                                    ]
+                                      },
+                                      {
+                                          "url":  "https://www.collierparks.com/Parks-and-Beaches/Boat-Parks/Boat-Ramp-Permits",
+                                          "label":  "Collier County Parks: Boat Ramp Permits",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "fees"
+                                                    ]
+                                      },
+                                      {
+                                          "url":  "https://www.google.com/maps/search/Collier%20Boulevard%20Boating%20Park",
+                                          "label":  "Google Maps listing",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "address"
+                                                    ]
+                                      }
+                                  ]
+                   },
+                   {
+                       "id":  "caxambas-park",
+                       "name":  "Caxambas Park Boat Ramp",
+                       "area":  "marco",
+                       "type":  "launch",
+                       "access":  "public",
+                       "address":  "909 Collier Ct, Marco Island, FL 34145",
+                       "latitude":  25.91260,
+                       "longitude":  -81.71707,
+                       "phone":  "(239) 252-4000",
+                       "website":  "https://www.collierparks.com/Parks-and-Beaches/Boat-Parks/Caxambas-Park",
+                       "baitSold":  null,
+                       "baitHours":  null,
+                       "hours":  {
+                                     "mon":  [
+                                                 "06:00",
+                                                 "sunset"
+                                             ],
+                                     "tue":  [
+                                                 "06:00",
+                                                 "sunset"
+                                             ],
+                                     "wed":  [
+                                                 "06:00",
+                                                 "sunset"
+                                             ],
+                                     "thu":  [
+                                                 "06:00",
+                                                 "sunset"
+                                             ],
+                                     "fri":  [
+                                                 "06:00",
+                                                 "sunset"
+                                             ],
+                                     "sat":  [
+                                                 "06:00",
+                                                 "sunset"
+                                             ],
+                                     "sun":  [
+                                                 "06:00",
+                                                 "sunset"
+                                             ]
+                                 },
+                       "dayNotes":  [
+
+                                    ],
+                       "notes":  "County park on Caxambas Pass, with easy access to the Ten Thousand Islands and the Gulf. Concessions sell snacks and sunscreen. Fuel can be bought by credit card daily, 7 AM to 1 PM, except Christmas Day.",
+                       "ramp":  {
+                                    "fee":  "Collier County: $10 daily launch, plus $10 daily parking for visitors without a Collier County beach parking permit (pay at the station or with the T-2 app). Yearly launch permit: $100 for residents, $250 for non-residents, plus tax.",
+                                    "lanes":  null,
+                                    "parking":  null
+                                },
+                       "fuel":  true,
+                       "ice":  null,
+                       "baitShop":  null,
+                       "restrooms":  null,
+                       "fishCleaning":  null,
+                       "lastChecked":  "2026-12-12",
+                       "baitChecked":  null,
+                       "check":  {
+                                     "phone":  "official",
+                                     "address":  "confirmed",
+                                     "hours":  "official",
+                                     "bait":  null,
+                                     "fees":  "official"
                                  },
                        "source":  [
                                       {
                                           "url":  "https://www.collierparks.com/Parks-and-Beaches/Boat-Parks/Caxambas-Park",
-                                          "label":  "Collier County Parks: Caxambas Park",
+                                          "label":  "Collier County Parks",
                                           "date":  "2026-12-12",
                                           "facts":  [
                                                         "address",
-                                                        "hours"
-                                                    ]
-                                      },
-                                      {
-                                          "url":  "https://gis.myfwc.com/mapping/rest/services/Open_Data/FWC_Florida_Boat_Ramp_Inventory/MapServer/4",
-                                          "label":  "FWC Florida Boat Ramp Inventory (CO00340ZM)",
-                                          "date":  "2026-12-12",
-                                          "facts":  [
-                                                        "address",
+                                                        "phone",
                                                         "hours",
-                                                        "pin"
+                                                        "fuel"
                                                     ]
                                       },
                                       {
-                                          "url":  "https://www.saltchef.com/catch_fish/FL/Collier/county_city_parks.html",
-                                          "label":  "SaltChef county parks list",
+                                          "url":  "https://www.collierparks.com/Parks-and-Beaches/Boat-Parks/Boat-Ramp-Permits",
+                                          "label":  "Collier County Parks: Boat Ramp Permits",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "fees"
+                                                    ]
+                                      },
+                                      {
+                                          "url":  "https://www.google.com/maps/search/Caxambas%20Boat%20Park",
+                                          "label":  "Google Maps listing",
                                           "date":  "2026-12-12",
                                           "facts":  [
                                                         "address"
@@ -1047,12 +1025,11 @@
                        "area":  "marco",
                        "type":  "launch",
                        "access":  "public",
-                       "limited":  true,
                        "address":  "740 Palm Point Dr, Goodland, FL 34140",
                        "latitude":  25.92096,
                        "longitude":  -81.64609,
-                       "phone":  null,
-                       "website":  null,
+                       "phone":  "(239) 252-4000",
+                       "website":  "https://www.collierparks.com/Parks-and-Beaches/Boat-Parks/Goodland-Boating-Park",
                        "baitSold":  null,
                        "baitHours":  null,
                        "hours":  {
@@ -1088,47 +1065,46 @@
                        "dayNotes":  [
 
                                     ],
-                       "notes":  "",
-                       "ramp":  null,
+                       "notes":  "County park on Goodland Bay with a fishing pier, fish-cleaning station, covered picnic pavilion, wet slips and life jacket loans. The county says its ship store is temporarily closed.",
+                       "ramp":  {
+                                    "fee":  "Collier County: $10 daily launch, plus $10 daily parking for visitors without a Collier County beach parking permit (pay at the station or with the T-2 app). Yearly launch permit: $100 for residents, $250 for non-residents, plus tax.",
+                                    "lanes":  2,
+                                    "parking":  null
+                                },
                        "fuel":  null,
                        "ice":  null,
-                       "baitShop":  null,
+                       "baitShop":  false,
                        "restrooms":  null,
-                       "fishCleaning":  null,
+                       "fishCleaning":  true,
                        "lastChecked":  "2026-12-12",
                        "baitChecked":  null,
                        "check":  {
-                                     "phone":  null,
-                                     "address":  "confirmed",
-                                     "hours":  "disagree",
+                                     "phone":  "official",
+                                     "address":  "official",
+                                     "hours":  "official",
                                      "bait":  null,
-                                     "fees":  null
+                                     "fees":  "official"
                                  },
                        "source":  [
                                       {
                                           "url":  "https://www.collierparks.com/Parks-and-Beaches/Boat-Parks/Goodland-Boating-Park",
-                                          "label":  "Collier County Parks: Goodland Boating Park",
-                                          "date":  "2026-12-12",
-                                          "facts":  [
-                                                        "hours"
-                                                    ]
-                                      },
-                                      {
-                                          "url":  "https://gis.myfwc.com/mapping/rest/services/Open_Data/FWC_Florida_Boat_Ramp_Inventory/MapServer/4",
-                                          "label":  "FWC Florida Boat Ramp Inventory (CO75812RP)",
+                                          "label":  "Collier County Parks",
                                           "date":  "2026-12-12",
                                           "facts":  [
                                                         "address",
+                                                        "phone",
                                                         "hours",
-                                                        "pin"
+                                                        "lanes",
+                                                        "fish cleaning",
+                                                        "ship store closed"
                                                     ]
                                       },
                                       {
-                                          "url":  "https://colliercountyfl.qscend.com/311/knowledgebase/article/123549",
-                                          "label":  "Collier County 311",
+                                          "url":  "https://www.collierparks.com/Parks-and-Beaches/Boat-Parks/Boat-Ramp-Permits",
+                                          "label":  "Collier County Parks: Boat Ramp Permits",
                                           "date":  "2026-12-12",
                                           "facts":  [
-                                                        "address"
+                                                        "fees"
                                                     ]
                                       }
                                   ]
@@ -1256,45 +1232,94 @@
                    },
                    {
                        "id":  "walkers-coon-key-marina",
-                       "name":  "Walker's Coon Key Marina",
+                       "name":  "San Marco Marina",
                        "area":  "marco",
                        "type":  "marina",
                        "access":  "private",
-                       "limited":  true,
                        "address":  "604 E Palm Ave, Goodland, FL 34140",
                        "latitude":  25.92260,
                        "longitude":  -81.64442,
-                       "phone":  null,
-                       "website":  null,
+                       "phone":  "(239) 394-2797",
+                       "website":  "https://sanmarcomarina.com",
                        "baitSold":  null,
                        "baitHours":  null,
-                       "hours":  null,
+                       "hours":  {
+                                     "mon":  [
+                                                 "08:00",
+                                                 "17:00"
+                                             ],
+                                     "tue":  [
+                                                 "08:00",
+                                                 "17:00"
+                                             ],
+                                     "wed":  [
+                                                 "08:00",
+                                                 "17:00"
+                                             ],
+                                     "thu":  [
+                                                 "08:00",
+                                                 "17:00"
+                                             ],
+                                     "fri":  [
+                                                 "08:00",
+                                                 "17:00"
+                                             ],
+                                     "sat":  [
+                                                 "08:00",
+                                                 "17:00"
+                                             ],
+                                     "sun":  [
+                                                 "08:00",
+                                                 "17:00"
+                                             ]
+                                 },
                        "dayNotes":  [
 
                                     ],
-                       "notes":  "",
+                       "notes":  "Formerly Walker's Coon Key Marina. Fuel dock, ship store (cold drinks, snacks, ice and gear), boat rentals, storage and boat repair. Waterway Guide lists the fuel dock as open 8 AM to 4:30 PM.",
                        "ramp":  null,
-                       "fuel":  null,
-                       "ice":  null,
+                       "fuel":  true,
+                       "ice":  true,
                        "baitShop":  null,
-                       "restrooms":  null,
+                       "restrooms":  true,
                        "fishCleaning":  null,
                        "lastChecked":  "2026-12-12",
                        "baitChecked":  null,
                        "check":  {
-                                     "phone":  null,
-                                     "address":  "single",
-                                     "hours":  null,
+                                     "phone":  "official",
+                                     "address":  "official",
+                                     "hours":  "confirmed",
                                      "bait":  null,
                                      "fees":  null
                                  },
                        "source":  [
                                       {
-                                          "url":  "https://www.usharbors.com/business/walkers-coon-key-marina/",
-                                          "label":  "US Harbors",
+                                          "url":  "https://sanmarcomarina.com/amenities/",
+                                          "label":  "San Marco Marina",
                                           "date":  "2026-12-12",
                                           "facts":  [
-                                                        "address"
+                                                        "address",
+                                                        "phone",
+                                                        "fuel",
+                                                        "ice",
+                                                        "restrooms"
+                                                    ]
+                                      },
+                                      {
+                                          "url":  "https://www.google.com/maps/search/San%20Marco%20Marina%20Goodland",
+                                          "label":  "Google Maps listing",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "hours",
+                                                        "phone"
+                                                    ]
+                                      },
+                                      {
+                                          "url":  "https://waterwayguide.com/marina/1-934/san-marco-marina",
+                                          "label":  "Waterway Guide",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "hours"
                                                     ]
                                       }
                                   ]
@@ -1305,71 +1330,80 @@
                        "area":  "marco",
                        "type":  "marina",
                        "access":  "private",
-                       "limited":  true,
                        "address":  "951 Bald Eagle Dr, Marco Island, FL 34145",
                        "latitude":  25.96173,
                        "longitude":  -81.72754,
-                       "phone":  null,
-                       "website":  null,
+                       "phone":  "(239) 394-2502",
+                       "website":  "https://www.rosemarina.com",
                        "baitSold":  null,
                        "baitHours":  null,
                        "hours":  {
                                      "mon":  [
                                                  "07:00",
-                                                 "18:00"
+                                                 "17:00"
                                              ],
                                      "tue":  [
                                                  "07:00",
-                                                 "18:00"
+                                                 "17:00"
                                              ],
                                      "wed":  [
                                                  "07:00",
-                                                 "18:00"
+                                                 "17:00"
                                              ],
                                      "thu":  [
                                                  "07:00",
-                                                 "18:00"
+                                                 "17:00"
                                              ],
                                      "fri":  [
                                                  "07:00",
-                                                 "18:00"
+                                                 "17:00"
                                              ],
                                      "sat":  [
                                                  "07:00",
-                                                 "18:00"
+                                                 "17:00"
                                              ],
                                      "sun":  [
                                                  "07:00",
-                                                 "18:00"
+                                                 "17:00"
                                              ]
                                  },
                        "dayNotes":  [
 
                                     ],
-                       "notes":  "",
+                       "notes":  "On the Marco River. Fuel dock, bait and tackle, boat rentals, storage and service. The marina's store is open 7 AM to 5 PM from October to April and 7 AM to 4 PM in August and September. No source says whether it sells live bait.",
                        "ramp":  null,
-                       "fuel":  null,
+                       "fuel":  true,
                        "ice":  null,
-                       "baitShop":  null,
+                       "baitShop":  true,
                        "restrooms":  null,
                        "fishCleaning":  null,
                        "lastChecked":  "2026-12-12",
                        "baitChecked":  null,
                        "check":  {
-                                     "phone":  null,
-                                     "address":  "confirmed",
-                                     "hours":  "disagree",
+                                     "phone":  "official",
+                                     "address":  "official",
+                                     "hours":  "confirmed",
                                      "bait":  null,
                                      "fees":  null
                                  },
                        "source":  [
                                       {
-                                          "url":  "https://marinas.com/view/marina/vgcyx2_Rose_Marina_Marco_Island_FL_United_States",
-                                          "label":  "Marinas.com",
+                                          "url":  "https://www.rosemarina.com/island-coastal-outfitters",
+                                          "label":  "Rose Marina",
                                           "date":  "2026-12-12",
                                           "facts":  [
                                                         "address",
-                                                        "bait"
+                                                        "phone",
+                                                        "hours"
+                                                    ]
+                                      },
+                                      {
+                                          "url":  "https://www.google.com/maps/search/Rose%20Marina%20Marco%20Island",
+                                          "label":  "Google Maps listing",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "hours",
+                                                        "phone"
                                                     ]
                                       },
                                       {
@@ -1377,8 +1411,17 @@
                                           "label":  "Waterway Guide",
                                           "date":  "2026-12-12",
                                           "facts":  [
-                                                        "address",
-                                                        "hours"
+                                                        "hours",
+                                                        "fuel"
+                                                    ]
+                                      },
+                                      {
+                                          "url":  "https://marinas.com/view/marina/vgcyx2_Rose_Marina_Marco_Island_FL_United_States",
+                                          "label":  "Marinas.com",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "fuel",
+                                                        "bait shop"
                                                     ]
                                       },
                                       {
@@ -1386,7 +1429,7 @@
                                           "label":  "Paradise Coast",
                                           "date":  "2026-12-12",
                                           "facts":  [
-                                                        "bait"
+                                                        "bait shop"
                                                     ]
                                       }
                                   ]
@@ -1397,16 +1440,18 @@
                        "area":  "marco",
                        "type":  "marina",
                        "access":  "private",
-                       "limited":  true,
                        "address":  "250 Capri Blvd, Naples, FL 34113",
                        "latitude":  25.98410,
                        "longitude":  -81.72570,
-                       "phone":  null,
-                       "website":  null,
+                       "phone":  "(239) 394-5643",
+                       "website":  "https://tarponclubmarina.com",
                        "baitSold":  null,
                        "baitHours":  null,
                        "hours":  {
-                                     "mon":  "closed",
+                                     "mon":  [
+                                                 "07:30",
+                                                 "16:00"
+                                             ],
                                      "tue":  [
                                                  "07:30",
                                                  "16:00"
@@ -1435,46 +1480,42 @@
                        "dayNotes":  [
 
                                     ],
-                       "notes":  "",
+                       "notes":  "Dry storage marina on the Isles of Capri. Its site says fuel and bait are available, but not whether the bait is live. Open daily 7:30 AM to 4 PM from November to May; from June to October it is closed Mondays. The earliest launch is 8:30 AM. The map pin is approximate.",
                        "ramp":  null,
-                       "fuel":  null,
+                       "fuel":  true,
                        "ice":  null,
-                       "baitShop":  null,
+                       "baitShop":  true,
                        "restrooms":  null,
                        "fishCleaning":  null,
                        "lastChecked":  "2026-12-12",
                        "baitChecked":  null,
                        "check":  {
-                                     "phone":  null,
-                                     "address":  "confirmed",
-                                     "hours":  "single",
+                                     "phone":  "official",
+                                     "address":  "official",
+                                     "hours":  "official",
                                      "bait":  null,
                                      "fees":  null
                                  },
                        "source":  [
                                       {
-                                          "url":  "https://www.tarponclubmarina.com",
-                                          "label":  "Tarpon Club Marina (own site)",
+                                          "url":  "https://tarponclubmarina.com",
+                                          "label":  "The Tarpon Club Marina",
                                           "date":  "2026-12-12",
                                           "facts":  [
+                                                        "address",
+                                                        "phone",
                                                         "hours",
+                                                        "fuel",
                                                         "bait"
                                                     ]
                                       },
                                       {
-                                          "url":  "https://waterwayguide.com/marina/1-941/the-tarpon-club-marina",
-                                          "label":  "Waterway Guide",
+                                          "url":  "https://www.google.com/maps/search/Tarpon%20Club%20Marina",
+                                          "label":  "Google Maps listing",
                                           "date":  "2026-12-12",
                                           "facts":  [
-                                                        "address"
-                                                    ]
-                                      },
-                                      {
-                                          "url":  "https://marinas.com/view/marina/lwcew1z",
-                                          "label":  "Marinas.com",
-                                          "date":  "2026-12-12",
-                                          "facts":  [
-                                                        "address"
+                                                        "hours",
+                                                        "phone"
                                                     ]
                                       }
                                   ]
@@ -1485,48 +1526,44 @@
                        "area":  "marco",
                        "type":  "marina",
                        "access":  "private",
-                       "limited":  true,
                        "address":  "219 Capri Blvd, Naples, FL 34113",
                        "latitude":  25.98472,
                        "longitude":  -81.72665,
-                       "phone":  null,
-                       "website":  null,
+                       "phone":  "(239) 394-3452",
+                       "website":  "https://www.pelicanbendinc.com",
                        "baitSold":  null,
                        "baitHours":  null,
                        "hours":  {
-                                     "mon":  [
-                                                 "11:00",
-                                                 "21:00"
-                                             ],
+                                     "mon":  "closed",
                                      "tue":  [
                                                  "11:00",
-                                                 "21:00"
+                                                 "20:00"
                                              ],
                                      "wed":  [
                                                  "11:00",
-                                                 "21:00"
+                                                 "20:00"
                                              ],
                                      "thu":  [
                                                  "11:00",
-                                                 "21:00"
+                                                 "20:00"
                                              ],
                                      "fri":  [
                                                  "11:00",
-                                                 "21:00"
+                                                 "20:30"
                                              ],
                                      "sat":  [
                                                  "11:00",
-                                                 "21:00"
+                                                 "20:00"
                                              ],
                                      "sun":  [
                                                  "11:00",
-                                                 "21:00"
+                                                 "20:00"
                                              ]
                                  },
                        "dayNotes":  [
 
                                     ],
-                       "notes":  "",
+                       "notes":  "Restaurant with boat docks on the Isles of Capri. Hours are the restaurant's. No reservations.",
                        "ramp":  null,
                        "fuel":  null,
                        "ice":  null,
@@ -1536,28 +1573,30 @@
                        "lastChecked":  "2026-12-12",
                        "baitChecked":  null,
                        "check":  {
-                                     "phone":  null,
-                                     "address":  "single",
-                                     "hours":  "single",
+                                     "phone":  "official",
+                                     "address":  "official",
+                                     "hours":  "official",
                                      "bait":  null,
                                      "fees":  null
                                  },
                        "source":  [
                                       {
-                                          "url":  "https://waterwayguide.com/marina/4026",
-                                          "label":  "Waterway Guide",
+                                          "url":  "https://www.pelicanbendinc.com",
+                                          "label":  "Pelican Bend",
                                           "date":  "2026-12-12",
                                           "facts":  [
                                                         "address",
+                                                        "phone",
                                                         "hours"
                                                     ]
                                       },
                                       {
-                                          "url":  "https://www.openstreetmap.org/search?query=Pelican%20Bend%20Isles%20of%20Capri",
-                                          "label":  "OpenStreetMap",
+                                          "url":  "https://www.google.com/maps/search/Pelican%20Bend%20Naples",
+                                          "label":  "Google Maps listing",
                                           "date":  "2026-12-12",
                                           "facts":  [
-                                                        "pin"
+                                                        "hours",
+                                                        "phone"
                                                     ]
                                       }
                                   ]
@@ -1568,12 +1607,11 @@
                        "area":  "marco",
                        "type":  "launch",
                        "access":  "public",
-                       "limited":  true,
                        "address":  "525 Newport Dr, Naples, FL 34114",
                        "latitude":  25.95679,
                        "longitude":  -81.51180,
-                       "phone":  null,
-                       "website":  null,
+                       "phone":  "(239) 252-4000",
+                       "website":  "https://www.collierparks.com/Parks-and-Beaches/Boat-Parks/Port-of-the-Islands-Marina",
                        "baitSold":  null,
                        "baitHours":  null,
                        "hours":  {
@@ -1609,9 +1647,13 @@
                        "dayNotes":  [
 
                                     ],
-                       "notes":  "",
-                       "ramp":  null,
-                       "fuel":  null,
+                       "notes":  "County boat park off US 41, on the canal down to the Ten Thousand Islands. One oversized ramp. Fuel can be bought by credit card daily, 7 AM to 1 PM, except Christmas Day.",
+                       "ramp":  {
+                                    "fee":  "Collier County: $10 daily launch, plus $10 daily parking for visitors without a Collier County beach parking permit (pay at the station or with the T-2 app). Yearly launch permit: $100 for residents, $250 for non-residents, plus tax.",
+                                    "lanes":  1,
+                                    "parking":  "94-space parking lot"
+                                },
+                       "fuel":  true,
                        "ice":  null,
                        "baitShop":  null,
                        "restrooms":  null,
@@ -1619,29 +1661,32 @@
                        "lastChecked":  "2026-12-12",
                        "baitChecked":  null,
                        "check":  {
-                                     "phone":  null,
-                                     "address":  "confirmed",
-                                     "hours":  "single",
+                                     "phone":  "official",
+                                     "address":  "official",
+                                     "hours":  "official",
                                      "bait":  null,
-                                     "fees":  null
+                                     "fees":  "official"
                                  },
                        "source":  [
                                       {
                                           "url":  "https://www.collierparks.com/Parks-and-Beaches/Boat-Parks/Port-of-the-Islands-Marina",
-                                          "label":  "Collier County Parks: Port of the Islands Marina",
+                                          "label":  "Collier County Parks",
                                           "date":  "2026-12-12",
                                           "facts":  [
                                                         "address",
-                                                        "hours"
+                                                        "phone",
+                                                        "hours",
+                                                        "lanes",
+                                                        "parking",
+                                                        "fuel"
                                                     ]
                                       },
                                       {
-                                          "url":  "https://gis.myfwc.com/mapping/rest/services/Open_Data/FWC_Florida_Boat_Ramp_Inventory/MapServer/4",
-                                          "label":  "FWC Florida Boat Ramp Inventory (CO00478AT)",
+                                          "url":  "https://www.collierparks.com/Parks-and-Beaches/Boat-Parks/Boat-Ramp-Permits",
+                                          "label":  "Collier County Parks: Boat Ramp Permits",
                                           "date":  "2026-12-12",
                                           "facts":  [
-                                                        "address",
-                                                        "pin"
+                                                        "fees"
                                                     ]
                                       }
                                   ]
@@ -1652,15 +1697,12 @@
                        "area":  "marco",
                        "type":  "launch",
                        "access":  "public",
-                       "limited":  true,
                        "address":  "20200 E Tamiami Trail, Naples, FL 34114",
                        "latitude":  25.98801,
                        "longitude":  -81.59423,
-                       "phone":  null,
-                       "website":  null,
-                       "baitSold":  [
-
-                                    ],
+                       "phone":  "(239) 393-7306",
+                       "website":  "https://www.floridastateparks.org/parks-and-trails/collier-seminole-state-park",
+                       "baitSold":  null,
                        "baitHours":  null,
                        "hours":  {
                                      "mon":  [
@@ -1695,8 +1737,12 @@
                        "dayNotes":  [
 
                                     ],
-                       "notes":  "",
-                       "ramp":  null,
+                       "notes":  "State park ramp on the Blackwater River, which runs to the Ten Thousand Islands. The ranger station is open 8 AM to 5 PM.",
+                       "ramp":  {
+                                    "fee":  "$4 plus tax for the boat ramp, plus $5 per vehicle park entry.",
+                                    "lanes":  null,
+                                    "parking":  null
+                                },
                        "fuel":  null,
                        "ice":  null,
                        "baitShop":  null,
@@ -1705,29 +1751,30 @@
                        "lastChecked":  "2026-12-12",
                        "baitChecked":  null,
                        "check":  {
-                                     "phone":  null,
-                                     "address":  "single",
-                                     "hours":  "confirmed",
-                                     "bait":  "single",
-                                     "fees":  null
+                                     "phone":  "official",
+                                     "address":  "official",
+                                     "hours":  "official",
+                                     "bait":  null,
+                                     "fees":  "official"
                                  },
                        "source":  [
                                       {
-                                          "url":  "https://floridastateparks.org/parks-and-trails/collier-seminole-state-park/hours-fees",
-                                          "label":  "Florida State Parks: hours and fees",
-                                          "date":  "2026-12-12",
-                                          "facts":  [
-                                                        "hours"
-                                                    ]
-                                      },
-                                      {
-                                          "url":  "https://gis.myfwc.com/mapping/rest/services/Open_Data/FWC_Florida_Boat_Ramp_Inventory/MapServer/4",
-                                          "label":  "FWC Florida Boat Ramp Inventory (CO70002FT)",
+                                          "url":  "https://www.floridastateparks.org/parks-and-trails/collier-seminole-state-park/hours-fees",
+                                          "label":  "Florida State Parks",
                                           "date":  "2026-12-12",
                                           "facts":  [
                                                         "address",
+                                                        "phone",
                                                         "hours",
-                                                        "pin"
+                                                        "fees"
+                                                    ]
+                                      },
+                                      {
+                                          "url":  "https://www.google.com/maps/search/Collier-Seminole%20State%20Park",
+                                          "label":  "Google Maps listing",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "phone"
                                                     ]
                                       }
                                   ]
@@ -1738,12 +1785,11 @@
                        "area":  "miami",
                        "type":  "both",
                        "access":  "public",
-                       "limited":  true,
                        "address":  "10800 Collins Ave, Miami Beach, FL 33154",
                        "latitude":  25.91693,
                        "longitude":  -80.12356,
-                       "phone":  null,
-                       "website":  null,
+                       "phone":  "(305) 947-3525",
+                       "website":  "https://www.miamidade.gov/global/recreation/park/haulover-park.page",
                        "baitSold":  null,
                        "baitHours":  null,
                        "hours":  {
@@ -1779,40 +1825,58 @@
                        "dayNotes":  [
 
                                     ],
-                       "notes":  "",
-                       "ramp":  null,
-                       "fuel":  null,
-                       "ice":  null,
-                       "baitShop":  null,
-                       "restrooms":  null,
-                       "fishCleaning":  null,
+                       "notes":  "County marina by Haulover Inlet. The ramps and ramp parking are open 24 hours; the entrance may close on busy weekends and holidays. Office 8 AM to 5 PM daily. Bait and tackle stores, gas and diesel, fish-cleaning area. The county does not say whether live bait is sold.",
+                       "ramp":  {
+                                    "fee":  "$20 per boat trailer on weekdays, $30 Friday to Sunday and holidays, plus tax. Cars without a trailer: $7 weekdays, $10 weekends and holidays.",
+                                    "lanes":  null,
+                                    "parking":  null
+                                },
+                       "fuel":  true,
+                       "ice":  true,
+                       "baitShop":  true,
+                       "restrooms":  true,
+                       "fishCleaning":  true,
                        "lastChecked":  "2026-12-12",
                        "baitChecked":  null,
                        "check":  {
-                                     "phone":  null,
+                                     "phone":  "official",
                                      "address":  "confirmed",
-                                     "hours":  "disagree",
+                                     "hours":  "official",
                                      "bait":  null,
-                                     "fees":  null
+                                     "fees":  "official"
                                  },
                        "source":  [
                                       {
                                           "url":  "https://www.miamidade.gov/global/recreation/park/haulover-park.page",
-                                          "label":  "Miami-Dade Parks: Haulover Park and Bill Bird Marina",
+                                          "label":  "Miami-Dade Parks",
                                           "date":  "2026-12-12",
                                           "facts":  [
-                                                        "address",
-                                                        "hours"
+                                                        "phone",
+                                                        "hours",
+                                                        "fees",
+                                                        "fuel",
+                                                        "ice",
+                                                        "bait shop",
+                                                        "restrooms",
+                                                        "fish cleaning"
                                                     ]
                                       },
                                       {
-                                          "url":  "https://gis.myfwc.com/mapping/rest/services/Open_Data/FWC_Florida_Boat_Ramp_Inventory/MapServer/4",
-                                          "label":  "FWC Florida Boat Ramp Inventory (MI00090QV)",
+                                          "url":  "https://www.miamidade.gov/parks/marinas.asp",
+                                          "label":  "Miami-Dade Parks: marina fees and phone numbers",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "phone"
+                                                    ]
+                                      },
+                                      {
+                                          "url":  "https://www.google.com/maps/search/Bill%20Bird%20Marina",
+                                          "label":  "Google Maps listing",
                                           "date":  "2026-12-12",
                                           "facts":  [
                                                         "address",
-                                                        "hours",
-                                                        "pin"
+                                                        "phone",
+                                                        "hours"
                                                     ]
                                       }
                                   ]
@@ -1823,12 +1887,11 @@
                        "area":  "miami",
                        "type":  "both",
                        "access":  "public",
-                       "limited":  true,
                        "address":  "4000 Crandon Blvd, Key Biscayne, FL 33149",
                        "latitude":  25.72357,
                        "longitude":  -80.15466,
-                       "phone":  null,
-                       "website":  null,
+                       "phone":  "(305) 361-1281",
+                       "website":  "https://www.miamidade.gov/global/recreation/park/crandon-park.page",
                        "baitSold":  null,
                        "baitHours":  null,
                        "hours":  {
@@ -1864,40 +1927,55 @@
                        "dayNotes":  [
 
                                     ],
-                       "notes":  "",
-                       "ramp":  null,
-                       "fuel":  null,
+                       "notes":  "County marina on Key Biscayne. The boat ramp is open 24 hours; the office is open 8 AM to 5 PM daily. Bait and tackle shop, gas and diesel, marine store. The county does not say whether live bait is sold.",
+                       "ramp":  {
+                                    "fee":  "$20 Monday to Thursday, $30 Friday to Sunday and holidays. Yearly ramp pass $360.",
+                                    "lanes":  null,
+                                    "parking":  null
+                                },
+                       "fuel":  true,
                        "ice":  null,
-                       "baitShop":  null,
-                       "restrooms":  null,
+                       "baitShop":  true,
+                       "restrooms":  true,
                        "fishCleaning":  null,
                        "lastChecked":  "2026-12-12",
                        "baitChecked":  null,
                        "check":  {
-                                     "phone":  null,
+                                     "phone":  "official",
                                      "address":  "confirmed",
-                                     "hours":  "confirmed",
+                                     "hours":  "official",
                                      "bait":  null,
-                                     "fees":  null
+                                     "fees":  "official"
                                  },
                        "source":  [
                                       {
                                           "url":  "https://www.miamidade.gov/global/recreation/park/crandon-park.page",
-                                          "label":  "Miami-Dade Parks: Crandon Park",
+                                          "label":  "Miami-Dade Parks",
                                           "date":  "2026-12-12",
                                           "facts":  [
-                                                        "address",
-                                                        "hours"
+                                                        "phone",
+                                                        "hours",
+                                                        "fuel",
+                                                        "bait shop",
+                                                        "restrooms"
                                                     ]
                                       },
                                       {
-                                          "url":  "https://gis.myfwc.com/mapping/rest/services/Open_Data/FWC_Florida_Boat_Ramp_Inventory/MapServer/4",
-                                          "label":  "FWC Florida Boat Ramp Inventory (MI00045FS)",
+                                          "url":  "https://www.miamidade.gov/parks/marinas.asp",
+                                          "label":  "Miami-Dade Parks: marina fees and phone numbers",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "phone",
+                                                        "fees"
+                                                    ]
+                                      },
+                                      {
+                                          "url":  "https://www.google.com/maps/search/Crandon%20Park%20Marina",
+                                          "label":  "Google Maps listing",
                                           "date":  "2026-12-12",
                                           "facts":  [
                                                         "address",
-                                                        "hours",
-                                                        "pin"
+                                                        "phone"
                                                     ]
                                       }
                                   ]
@@ -1908,12 +1986,11 @@
                        "area":  "miami",
                        "type":  "both",
                        "access":  "public",
-                       "limited":  true,
                        "address":  "1275 NE 79th St, Miami, FL 33138",
                        "latitude":  25.84749,
                        "longitude":  -80.16804,
-                       "phone":  null,
-                       "website":  null,
+                       "phone":  "(305) 754-9330",
+                       "website":  "https://www.miamidade.gov/global/recreation/park/pelican-harbor-marina.page",
                        "baitSold":  null,
                        "baitHours":  null,
                        "hours":  {
@@ -1949,48 +2026,49 @@
                        "dayNotes":  [
 
                                     ],
-                       "notes":  "",
+                       "notes":  "County marina on the 79th Street Causeway. The boat ramps are open 24 hours; the office is open 8 AM to 5 PM daily. Non-ethanol gas and diesel, fish-cleaning area, restrooms and showers. The county says launch fees apply but does not post the amount.",
                        "ramp":  null,
-                       "fuel":  null,
+                       "fuel":  true,
                        "ice":  null,
                        "baitShop":  null,
-                       "restrooms":  null,
-                       "fishCleaning":  null,
+                       "restrooms":  true,
+                       "fishCleaning":  true,
                        "lastChecked":  "2026-12-12",
                        "baitChecked":  null,
                        "check":  {
-                                     "phone":  null,
+                                     "phone":  "official",
                                      "address":  "confirmed",
-                                     "hours":  "confirmed",
+                                     "hours":  "official",
                                      "bait":  null,
                                      "fees":  null
                                  },
                        "source":  [
                                       {
                                           "url":  "https://www.miamidade.gov/global/recreation/park/pelican-harbor-marina.page",
-                                          "label":  "Miami-Dade Parks: Pelican Harbor Marina",
+                                          "label":  "Miami-Dade Parks",
                                           "date":  "2026-12-12",
                                           "facts":  [
-                                                        "address",
-                                                        "hours"
-                                                    ]
-                                      },
-                                      {
-                                          "url":  "https://www.miamiandbeaches.com/l/outdoor-experiences/pelican-harbor-marina/1001?category=31",
-                                          "label":  "Greater Miami & Miami Beach",
-                                          "date":  "2026-12-12",
-                                          "facts":  [
-                                                        "address"
-                                                    ]
-                                      },
-                                      {
-                                          "url":  "https://gis.myfwc.com/mapping/rest/services/Open_Data/FWC_Florida_Boat_Ramp_Inventory/MapServer/4",
-                                          "label":  "FWC Florida Boat Ramp Inventory (MI00170NU)",
-                                          "date":  "2026-12-12",
-                                          "facts":  [
-                                                        "address",
                                                         "hours",
-                                                        "pin"
+                                                        "fuel",
+                                                        "restrooms",
+                                                        "fish cleaning"
+                                                    ]
+                                      },
+                                      {
+                                          "url":  "https://www.miamidade.gov/parks/marinas.asp",
+                                          "label":  "Miami-Dade Parks: marina fees and phone numbers",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "phone"
+                                                    ]
+                                      },
+                                      {
+                                          "url":  "https://www.google.com/maps/search/Pelican%20Harbor%20Marina",
+                                          "label":  "Google Maps listing",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "address",
+                                                        "phone"
                                                     ]
                                       }
                                   ]
@@ -2001,12 +2079,11 @@
                        "area":  "miami",
                        "type":  "both",
                        "access":  "public",
-                       "limited":  true,
                        "address":  "9610 Old Cutler Rd, Coral Gables, FL 33156",
                        "latitude":  25.67880,
                        "longitude":  -80.26049,
-                       "phone":  null,
-                       "website":  null,
+                       "phone":  "(305) 665-5475",
+                       "website":  "https://www.miamidade.gov/global/recreation/park/matheson-hammock-park.page",
                        "baitSold":  null,
                        "baitHours":  null,
                        "hours":  {
@@ -2042,40 +2119,55 @@
                        "dayNotes":  [
 
                                     ],
-                       "notes":  "",
-                       "ramp":  null,
-                       "fuel":  null,
+                       "notes":  "County marina south of Coconut Grove. The boat ramp is open sunrise to sunset; the office is open 8 AM to 5 PM daily. Fuel dock and bait and tackle shop (fuel line: (305) 669-3020). The county does not say whether live bait is sold.",
+                       "ramp":  {
+                                    "fee":  "$20 plus tax Monday to Thursday, $30 plus tax Friday to Sunday and holidays. Yearly ramp decal $360 plus tax.",
+                                    "lanes":  11,
+                                    "parking":  null
+                                },
+                       "fuel":  true,
                        "ice":  null,
-                       "baitShop":  null,
+                       "baitShop":  true,
                        "restrooms":  null,
                        "fishCleaning":  null,
                        "lastChecked":  "2026-12-12",
                        "baitChecked":  null,
                        "check":  {
-                                     "phone":  null,
+                                     "phone":  "official",
                                      "address":  "confirmed",
-                                     "hours":  "confirmed",
+                                     "hours":  "official",
                                      "bait":  null,
-                                     "fees":  null
+                                     "fees":  "official"
                                  },
                        "source":  [
                                       {
                                           "url":  "https://www.miamidade.gov/global/recreation/park/matheson-hammock-park.page",
-                                          "label":  "Miami-Dade Parks: Matheson Hammock Park",
+                                          "label":  "Miami-Dade Parks",
                                           "date":  "2026-12-12",
                                           "facts":  [
-                                                        "address",
-                                                        "hours"
+                                                        "phone",
+                                                        "hours",
+                                                        "fees",
+                                                        "lanes",
+                                                        "fuel",
+                                                        "bait shop"
                                                     ]
                                       },
                                       {
-                                          "url":  "https://gis.myfwc.com/mapping/rest/services/Open_Data/FWC_Florida_Boat_Ramp_Inventory/MapServer/4",
-                                          "label":  "FWC Florida Boat Ramp Inventory (MI00034XS)",
+                                          "url":  "https://www.miamidade.gov/parks/marinas.asp",
+                                          "label":  "Miami-Dade Parks: marina fees and phone numbers",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "phone"
+                                                    ]
+                                      },
+                                      {
+                                          "url":  "https://www.google.com/maps/search/Matheson%20Hammock%20Park%20%26%20Marina",
+                                          "label":  "Google Maps listing",
                                           "date":  "2026-12-12",
                                           "facts":  [
                                                         "address",
-                                                        "hours",
-                                                        "pin"
+                                                        "phone"
                                                     ]
                                       }
                                   ]
@@ -2086,12 +2178,11 @@
                        "area":  "miami",
                        "type":  "both",
                        "access":  "public",
-                       "limited":  true,
                        "address":  "24775 SW 87th Ave, Homestead, FL 33032",
                        "latitude":  25.53836,
                        "longitude":  -80.32766,
-                       "phone":  null,
-                       "website":  null,
+                       "phone":  "(305) 258-4092",
+                       "website":  "https://www.miamidade.gov/global/recreation/park/black-point-park-and-marina.page",
                        "baitSold":  null,
                        "baitHours":  null,
                        "hours":  {
@@ -2127,7 +2218,7 @@
                        "dayNotes":  [
 
                                     ],
-                       "notes":  "",
+                       "notes":  "County marina in Cutler Bay, close to Biscayne National Park. The marina and boat ramp are open 24 hours; the office is open 8 AM to 5 PM daily. A 1.5-mile jetty for shore fishing and the Black Point Ocean Grill restaurant. The county says launch fees apply but does not post the amount.",
                        "ramp":  null,
                        "fuel":  null,
                        "ice":  null,
@@ -2137,30 +2228,36 @@
                        "lastChecked":  "2026-12-12",
                        "baitChecked":  null,
                        "check":  {
-                                     "phone":  null,
-                                     "address":  "disagree",
-                                     "hours":  "confirmed",
+                                     "phone":  "official",
+                                     "address":  "confirmed",
+                                     "hours":  "official",
                                      "bait":  null,
                                      "fees":  null
                                  },
                        "source":  [
                                       {
                                           "url":  "https://www.miamidade.gov/global/recreation/park/black-point-park-and-marina.page",
-                                          "label":  "Miami-Dade Parks: Black Point Park and Marina",
+                                          "label":  "Miami-Dade Parks",
                                           "date":  "2026-12-12",
                                           "facts":  [
-                                                        "address",
                                                         "hours"
                                                     ]
                                       },
                                       {
-                                          "url":  "https://gis.myfwc.com/mapping/rest/services/Open_Data/FWC_Florida_Boat_Ramp_Inventory/MapServer/4",
-                                          "label":  "FWC Florida Boat Ramp Inventory (MI00155RM)",
+                                          "url":  "https://www.miamidade.gov/parks/marinas.asp",
+                                          "label":  "Miami-Dade Parks: marina fees and phone numbers",
                                           "date":  "2026-12-12",
                                           "facts":  [
-                                                        "other address",
-                                                        "hours",
-                                                        "pin"
+                                                        "phone"
+                                                    ]
+                                      },
+                                      {
+                                          "url":  "https://www.google.com/maps/search/Black%20Point%20Park%20and%20Marina",
+                                          "label":  "Google Maps listing",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "address",
+                                                        "phone"
                                                     ]
                                       }
                                   ]
@@ -2171,12 +2268,11 @@
                        "area":  "miami",
                        "type":  "both",
                        "access":  "public",
-                       "limited":  true,
                        "address":  "9698 N Canal Dr, Homestead, FL 33033",
                        "latitude":  25.46254,
                        "longitude":  -80.33825,
-                       "phone":  null,
-                       "website":  null,
+                       "phone":  "(305) 230-3033",
+                       "website":  "https://www.miamidade.gov/global/recreation/park/homestead-bayfront-park.page",
                        "baitSold":  null,
                        "baitHours":  null,
                        "hours":  {
@@ -2212,40 +2308,53 @@
                        "dayNotes":  [
 
                                     ],
-                       "notes":  "",
-                       "ramp":  null,
-                       "fuel":  null,
+                       "notes":  "County marina (Herbert Hoover Marina) next to Biscayne National Park. Boat ramps open 6 AM to 10 PM; marina office 8:30 AM to 4:30 PM. Bait and tackle shop, gas and diesel, marine store. The county does not say whether live bait is sold.",
+                       "ramp":  {
+                                    "fee":  "The county page lists two different launch rates: $17 weekdays and $24 weekends, and also $20 weekdays and $30 Friday to Sunday and holidays.",
+                                    "lanes":  null,
+                                    "parking":  null
+                                },
+                       "fuel":  true,
                        "ice":  null,
-                       "baitShop":  null,
-                       "restrooms":  null,
+                       "baitShop":  true,
+                       "restrooms":  true,
                        "fishCleaning":  null,
                        "lastChecked":  "2026-12-12",
                        "baitChecked":  null,
                        "check":  {
-                                     "phone":  null,
+                                     "phone":  "official",
                                      "address":  "confirmed",
-                                     "hours":  "confirmed",
+                                     "hours":  "official",
                                      "bait":  null,
-                                     "fees":  null
+                                     "fees":  "official"
                                  },
                        "source":  [
                                       {
                                           "url":  "https://www.miamidade.gov/global/recreation/park/homestead-bayfront-park.page",
-                                          "label":  "Miami-Dade Parks: Homestead Bayfront Park",
+                                          "label":  "Miami-Dade Parks",
                                           "date":  "2026-12-12",
                                           "facts":  [
-                                                        "address",
-                                                        "hours"
+                                                        "hours",
+                                                        "fees",
+                                                        "fuel",
+                                                        "bait shop",
+                                                        "restrooms"
                                                     ]
                                       },
                                       {
-                                          "url":  "https://gis.myfwc.com/mapping/rest/services/Open_Data/FWC_Florida_Boat_Ramp_Inventory/MapServer/4",
-                                          "label":  "FWC Florida Boat Ramp Inventory (MI00141FL)",
+                                          "url":  "https://www.miamidade.gov/parks/marinas.asp",
+                                          "label":  "Miami-Dade Parks: marina fees and phone numbers",
                                           "date":  "2026-12-12",
                                           "facts":  [
-                                                        "address",
-                                                        "hours",
-                                                        "pin"
+                                                        "phone"
+                                                    ]
+                                      },
+                                      {
+                                          "url":  "https://www.google.com/maps/search/Homestead%20Bayfront%20Park",
+                                          "label":  "Google Maps listing",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "phone"
                                                     ]
                                       }
                                   ]
@@ -2256,50 +2365,47 @@
                        "area":  "miami",
                        "type":  "launch",
                        "access":  "public",
-                       "limited":  true,
                        "address":  "3500 Pan American Dr, Miami, FL 33133",
                        "latitude":  25.72745,
                        "longitude":  -80.23774,
                        "phone":  null,
-                       "website":  null,
-                       "baitSold":  [
-
-                                    ],
+                       "website":  "https://www.miami.gov/Parks-Public-Places/Parks-Directory/Regatta-Park",
+                       "baitSold":  null,
                        "baitHours":  null,
                        "hours":  {
                                      "mon":  [
-                                                 "00:00",
-                                                 "24:00"
+                                                 "sunrise",
+                                                 "sunset"
                                              ],
                                      "tue":  [
-                                                 "00:00",
-                                                 "24:00"
+                                                 "sunrise",
+                                                 "sunset"
                                              ],
                                      "wed":  [
-                                                 "00:00",
-                                                 "24:00"
+                                                 "sunrise",
+                                                 "sunset"
                                              ],
                                      "thu":  [
-                                                 "00:00",
-                                                 "24:00"
+                                                 "sunrise",
+                                                 "sunset"
                                              ],
                                      "fri":  [
-                                                 "00:00",
-                                                 "24:00"
+                                                 "sunrise",
+                                                 "sunset"
                                              ],
                                      "sat":  [
-                                                 "00:00",
-                                                 "24:00"
+                                                 "sunrise",
+                                                 "sunset"
                                              ],
                                      "sun":  [
-                                                 "00:00",
-                                                 "24:00"
+                                                 "sunrise",
+                                                 "sunset"
                                              ]
                                  },
                        "dayNotes":  [
 
                                     ],
-                       "notes":  "",
+                       "notes":  "City of Miami ramp at Regatta Park in Coconut Grove. Lot parking fees are collected by the Miami Parking Authority.",
                        "ramp":  null,
                        "fuel":  null,
                        "ice":  null,
@@ -2311,19 +2417,25 @@
                        "check":  {
                                      "phone":  null,
                                      "address":  "single",
-                                     "hours":  "single",
-                                     "bait":  "single",
+                                     "hours":  "official",
+                                     "bait":  null,
                                      "fees":  null
                                  },
                        "source":  [
                                       {
-                                          "url":  "https://gis.myfwc.com/mapping/rest/services/Open_Data/FWC_Florida_Boat_Ramp_Inventory/MapServer/4",
-                                          "label":  "FWC Florida Boat Ramp Inventory (MI00233MB)",
+                                          "url":  "https://www.miami.gov/Parks-Public-Places/Parks-Directory/Regatta-Park",
+                                          "label":  "City of Miami Parks",
                                           "date":  "2026-12-12",
                                           "facts":  [
-                                                        "address",
-                                                        "hours",
-                                                        "pin"
+                                                        "hours"
+                                                    ]
+                                      },
+                                      {
+                                          "url":  "https://gis.myfwc.com/mapping/rest/services/Open_Data/FWC_Florida_Boat_Ramp_Inventory/MapServer/4",
+                                          "label":  "FWC Florida Boat Ramp Inventory",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "address"
                                                     ]
                                       }
                                   ]
@@ -2334,79 +2446,76 @@
                        "area":  "miami",
                        "type":  "launch",
                        "access":  "public",
-                       "limited":  true,
                        "address":  "750 NE 55th Terrace, Miami, FL 33137",
                        "latitude":  25.82322,
                        "longitude":  -80.17857,
-                       "phone":  null,
-                       "website":  null,
-                       "baitSold":  [
-
-                                    ],
+                       "phone":  "(305) 533-3531",
+                       "website":  "https://www.miami.gov/Parks-Public-Places/Parks-Directory/Morningside-Park",
+                       "baitSold":  null,
                        "baitHours":  null,
                        "hours":  {
                                      "mon":  [
-                                                 "sunrise",
-                                                 "sunset"
+                                                 "08:00",
+                                                 "18:00"
                                              ],
                                      "tue":  [
-                                                 "sunrise",
-                                                 "sunset"
+                                                 "08:00",
+                                                 "18:00"
                                              ],
                                      "wed":  [
-                                                 "sunrise",
-                                                 "sunset"
+                                                 "08:00",
+                                                 "18:00"
                                              ],
                                      "thu":  [
-                                                 "sunrise",
-                                                 "sunset"
+                                                 "08:00",
+                                                 "18:00"
                                              ],
                                      "fri":  [
-                                                 "sunrise",
-                                                 "sunset"
+                                                 "08:00",
+                                                 "18:00"
                                              ],
                                      "sat":  [
-                                                 "sunrise",
-                                                 "sunset"
+                                                 "08:00",
+                                                 "18:00"
                                              ],
                                      "sun":  [
-                                                 "sunrise",
-                                                 "sunset"
+                                                 "08:00",
+                                                 "18:00"
                                              ]
                                  },
                        "dayNotes":  [
 
                                     ],
-                       "notes":  "",
+                       "notes":  "City of Miami park ramp on Biscayne Bay. The ramp is open 8 AM to 6 PM daily; the park is open 7 AM to 9 PM.",
                        "ramp":  null,
                        "fuel":  null,
                        "ice":  null,
                        "baitShop":  null,
-                       "restrooms":  null,
+                       "restrooms":  true,
                        "fishCleaning":  null,
                        "lastChecked":  "2026-12-12",
                        "baitChecked":  null,
                        "check":  {
-                                     "phone":  null,
+                                     "phone":  "official",
                                      "address":  "confirmed",
-                                     "hours":  "single",
-                                     "bait":  "single",
+                                     "hours":  "official",
+                                     "bait":  null,
                                      "fees":  null
                                  },
                        "source":  [
                                       {
-                                          "url":  "https://gis.myfwc.com/mapping/rest/services/Open_Data/FWC_Florida_Boat_Ramp_Inventory/MapServer/4",
-                                          "label":  "FWC Florida Boat Ramp Inventory (MI00174KL)",
+                                          "url":  "https://www.miami.gov/Parks-Public-Places/Parks-Directory/Morningside-Park",
+                                          "label":  "City of Miami Parks",
                                           "date":  "2026-12-12",
                                           "facts":  [
-                                                        "address",
+                                                        "phone",
                                                         "hours",
-                                                        "pin"
+                                                        "restrooms"
                                                     ]
                                       },
                                       {
-                                          "url":  "https://www.miami.gov/files/assets/public/v/2/document-resources/pdf-docs/capital-improvements/m-dc-public-boat-ramps.pdf",
-                                          "label":  "City of Miami: public boat ramps list",
+                                          "url":  "https://www.google.com/maps/search/Morningside%20Park%20Miami",
+                                          "label":  "Google Maps listing",
                                           "date":  "2026-12-12",
                                           "facts":  [
                                                         "address"
@@ -2420,50 +2529,18 @@
                        "area":  "miami",
                        "type":  "launch",
                        "access":  "public",
-                       "limited":  true,
                        "address":  "1050 MacArthur Causeway, Miami, FL 33132",
                        "latitude":  25.78365,
                        "longitude":  -80.17257,
                        "phone":  null,
                        "website":  null,
-                       "baitSold":  [
-
-                                    ],
+                       "baitSold":  null,
                        "baitHours":  null,
-                       "hours":  {
-                                     "mon":  [
-                                                 "00:00",
-                                                 "24:00"
-                                             ],
-                                     "tue":  [
-                                                 "00:00",
-                                                 "24:00"
-                                             ],
-                                     "wed":  [
-                                                 "00:00",
-                                                 "24:00"
-                                             ],
-                                     "thu":  [
-                                                 "00:00",
-                                                 "24:00"
-                                             ],
-                                     "fri":  [
-                                                 "00:00",
-                                                 "24:00"
-                                             ],
-                                     "sat":  [
-                                                 "00:00",
-                                                 "24:00"
-                                             ],
-                                     "sun":  [
-                                                 "00:00",
-                                                 "24:00"
-                                             ]
-                                 },
+                       "hours":  null,
                        "dayNotes":  [
 
                                     ],
-                       "notes":  "",
+                       "notes":  "City ramp on Watson Island, by the MacArthur Causeway.",
                        "ramp":  null,
                        "fuel":  null,
                        "ice":  null,
@@ -2475,27 +2552,25 @@
                        "check":  {
                                      "phone":  null,
                                      "address":  "disagree",
-                                     "hours":  "single",
-                                     "bait":  "single",
+                                     "hours":  null,
+                                     "bait":  null,
                                      "fees":  null
                                  },
                        "source":  [
                                       {
                                           "url":  "https://gis.myfwc.com/mapping/rest/services/Open_Data/FWC_Florida_Boat_Ramp_Inventory/MapServer/4",
-                                          "label":  "FWC Florida Boat Ramp Inventory (MI00009AA)",
+                                          "label":  "FWC Florida Boat Ramp Inventory",
                                           "date":  "2026-12-12",
                                           "facts":  [
-                                                        "address",
-                                                        "hours",
-                                                        "pin"
+                                                        "address"
                                                     ]
                                       },
                                       {
-                                          "url":  "https://www.miami.gov/files/assets/public/v/2/document-resources/pdf-docs/capital-improvements/m-dc-public-boat-ramps.pdf",
-                                          "label":  "City of Miami: public boat ramps list",
+                                          "url":  "https://www.google.com/maps/search/Watson%20Island%20boat%20ramp",
+                                          "label":  "Google Maps listing",
                                           "date":  "2026-12-12",
                                           "facts":  [
-                                                        "other address"
+                                                        "address"
                                                     ]
                                       }
                                   ]
@@ -2506,36 +2581,33 @@
                        "area":  "miami",
                        "type":  "launch",
                        "access":  "public",
-                       "limited":  true,
                        "address":  "2396 NW River Dr, Miami, FL 33125",
                        "latitude":  25.79046,
                        "longitude":  -80.23385,
-                       "phone":  null,
-                       "website":  null,
-                       "baitSold":  [
-
-                                    ],
+                       "phone":  "(305) 634-4961",
+                       "website":  "https://www.miami.gov/Parks-Public-Places/Parks-Directory/Gerry-Curtis-Park",
+                       "baitSold":  null,
                        "baitHours":  null,
                        "hours":  {
                                      "mon":  [
-                                                 "08:00",
-                                                 "18:00"
+                                                 "07:00",
+                                                 "21:30"
                                              ],
                                      "tue":  [
-                                                 "08:00",
-                                                 "18:00"
+                                                 "07:00",
+                                                 "21:30"
                                              ],
                                      "wed":  [
-                                                 "08:00",
-                                                 "18:00"
+                                                 "07:00",
+                                                 "21:30"
                                              ],
                                      "thu":  [
-                                                 "08:00",
-                                                 "18:00"
+                                                 "07:00",
+                                                 "21:30"
                                              ],
                                      "fri":  [
-                                                 "08:00",
-                                                 "18:00"
+                                                 "07:00",
+                                                 "21:30"
                                              ],
                                      "sat":  [
                                                  "08:00",
@@ -2549,39 +2621,40 @@
                        "dayNotes":  [
 
                                     ],
-                       "notes":  "",
+                       "notes":  "City of Miami park with a boat ramp on the Miami River. Hours are the park's.",
                        "ramp":  null,
                        "fuel":  null,
                        "ice":  null,
                        "baitShop":  null,
-                       "restrooms":  null,
+                       "restrooms":  true,
                        "fishCleaning":  null,
                        "lastChecked":  "2026-12-12",
                        "baitChecked":  null,
                        "check":  {
-                                     "phone":  null,
+                                     "phone":  "official",
                                      "address":  "single",
-                                     "hours":  "single",
-                                     "bait":  "single",
+                                     "hours":  "official",
+                                     "bait":  null,
                                      "fees":  null
                                  },
                        "source":  [
                                       {
-                                          "url":  "https://gis.myfwc.com/mapping/rest/services/Open_Data/FWC_Florida_Boat_Ramp_Inventory/MapServer/4",
-                                          "label":  "FWC Florida Boat Ramp Inventory (MI00228LE)",
+                                          "url":  "https://www.miami.gov/Parks-Public-Places/Parks-Directory/Gerry-Curtis-Park",
+                                          "label":  "City of Miami Parks",
                                           "date":  "2026-12-12",
                                           "facts":  [
-                                                        "address",
+                                                        "phone",
                                                         "hours",
-                                                        "pin"
+                                                        "restrooms"
                                                     ]
                                       },
                                       {
-                                          "url":  "https://www.miami.gov/files/assets/public/v/2/document-resources/pdf-docs/capital-improvements/m-dc-public-boat-ramps.pdf",
-                                          "label":  "City of Miami: public boat ramps list",
+                                          "url":  "https://www.google.com/maps/search/Gerry%20Curtis%20Park%20Miami",
+                                          "label":  "Google Maps listing",
                                           "date":  "2026-12-12",
                                           "facts":  [
-                                                        "address"
+                                                        "phone",
+                                                        "hours"
                                                     ]
                                       }
                                   ]
@@ -2592,12 +2665,11 @@
                        "area":  "keylargo",
                        "type":  "launch",
                        "access":  "public",
-                       "limited":  true,
                        "address":  "102601 Overseas Hwy, Key Largo, FL 33037",
                        "latitude":  25.12430,
                        "longitude":  -80.40718,
-                       "phone":  null,
-                       "website":  null,
+                       "phone":  "(305) 676-3777",
+                       "website":  "https://www.floridastateparks.org/parks-and-trails/john-pennekamp-coral-reef-state-park",
                        "baitSold":  null,
                        "baitHours":  null,
                        "hours":  {
@@ -2633,8 +2705,12 @@
                        "dayNotes":  [
 
                                     ],
-                       "notes":  "",
-                       "ramp":  null,
+                       "notes":  "State park ramp. The park says one of its two boat ramps is closed and boat trailer parking is much smaller because of construction.",
+                       "ramp":  {
+                                    "fee":  "$10 per boat, day use only, plus park entry: $8 per vehicle plus 50 cents per person.",
+                                    "lanes":  null,
+                                    "parking":  null
+                                },
                        "fuel":  null,
                        "ice":  null,
                        "baitShop":  null,
@@ -2643,29 +2719,31 @@
                        "lastChecked":  "2026-12-12",
                        "baitChecked":  null,
                        "check":  {
-                                     "phone":  null,
-                                     "address":  "single",
-                                     "hours":  "confirmed",
+                                     "phone":  "official",
+                                     "address":  "official",
+                                     "hours":  "official",
                                      "bait":  null,
-                                     "fees":  null
+                                     "fees":  "official"
                                  },
                        "source":  [
                                       {
-                                          "url":  "https://www.floridastateparks.org/index.php/parks-and-trails/john-pennekamp-coral-reef-state-park/hours-fees",
-                                          "label":  "Florida State Parks: Pennekamp hours and fees",
-                                          "date":  "2026-12-12",
-                                          "facts":  [
-                                                        "hours"
-                                                    ]
-                                      },
-                                      {
-                                          "url":  "https://gis.myfwc.com/mapping/rest/services/Open_Data/FWC_Florida_Boat_Ramp_Inventory/MapServer/4",
-                                          "label":  "FWC Florida Boat Ramp Inventory (MO00090VN)",
+                                          "url":  "https://www.floridastateparks.org/parks-and-trails/john-pennekamp-coral-reef-state-park/hours-fees",
+                                          "label":  "Florida State Parks",
                                           "date":  "2026-12-12",
                                           "facts":  [
                                                         "address",
+                                                        "phone",
                                                         "hours",
-                                                        "pin"
+                                                        "fees",
+                                                        "construction"
+                                                    ]
+                                      },
+                                      {
+                                          "url":  "https://www.google.com/maps/search/John%20Pennekamp%20Coral%20Reef%20State%20Park%20Boat%20Ramp",
+                                          "label":  "Google Maps listing",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "phone"
                                                     ]
                                       }
                                   ]
@@ -2676,20 +2754,23 @@
                        "area":  "keylargo",
                        "type":  "launch",
                        "access":  "private",
-                       "limited":  true,
                        "address":  "104080 Overseas Hwy, Key Largo, FL 33037",
                        "latitude":  25.14541,
                        "longitude":  -80.39689,
-                       "phone":  null,
-                       "website":  null,
+                       "phone":  "(305) 451-4466",
+                       "website":  "https://www.caribbeanclubkl.com/boat-ramp",
                        "baitSold":  null,
                        "baitHours":  null,
                        "hours":  null,
                        "dayNotes":  [
 
                                     ],
-                       "notes":  "",
-                       "ramp":  null,
+                       "notes":  "Private pay ramp behind the Caribbean Club bar, on Blackwater Sound. Cash only, no reservations, first come first served; the lot often fills on weekends. No sailboats. If no ramp attendant is on duty, the bartender sells ramp and parking tickets.",
+                       "ramp":  {
+                                    "fee":  "Monday to Thursday: $10 launch per boat, $20 a day trailer parking. Friday to Sunday and holidays: $20 launch, $30 a day parking. Cash only.",
+                                    "lanes":  null,
+                                    "parking":  null
+                                },
                        "fuel":  null,
                        "ice":  null,
                        "baitShop":  null,
@@ -2698,29 +2779,30 @@
                        "lastChecked":  "2026-12-12",
                        "baitChecked":  null,
                        "check":  {
-                                     "phone":  null,
-                                     "address":  "disagree",
+                                     "phone":  "official",
+                                     "address":  "official",
                                      "hours":  null,
                                      "bait":  null,
-                                     "fees":  null
+                                     "fees":  "official"
                                  },
                        "source":  [
                                       {
-                                          "url":  "https://www.caribbeanclubkl.com/visit",
-                                          "label":  "Caribbean Club (own site): visit",
+                                          "url":  "https://www.caribbeanclubkl.com/boat-ramp",
+                                          "label":  "Caribbean Club: Boat Ramp",
                                           "date":  "2026-12-12",
                                           "facts":  [
-                                                        "address"
+                                                        "address",
+                                                        "phone",
+                                                        "fees"
                                                     ]
                                       },
                                       {
-                                          "url":  "https://gis.myfwc.com/mapping/rest/services/Open_Data/FWC_Florida_Boat_Ramp_Inventory/MapServer/4",
-                                          "label":  "FWC Florida Boat Ramp Inventory (MO00264PP)",
+                                          "url":  "https://www.google.com/maps/search/Caribbean%20Club%20Key%20Largo",
+                                          "label":  "Google Maps listing",
                                           "date":  "2026-12-12",
                                           "facts":  [
-                                                        "other address",
-                                                        "hours",
-                                                        "pin"
+                                                        "address",
+                                                        "phone"
                                                     ]
                                       }
                                   ]
@@ -2731,83 +2813,55 @@
                        "area":  "keylargo",
                        "type":  "launch",
                        "access":  "public",
-                       "limited":  true,
                        "address":  "20 Sunset Rd, Key Largo, FL 33037",
                        "latitude":  25.04967,
                        "longitude":  -80.48932,
-                       "phone":  null,
-                       "website":  null,
-                       "baitSold":  [
-
-                                    ],
+                       "phone":  "(305) 453-8748",
+                       "website":  "https://www.monroecounty-fl.gov/1365/Key-LargoMike-Forster-Memorial-Park",
+                       "baitSold":  null,
                        "baitHours":  null,
-                       "hours":  {
-                                     "mon":  [
-                                                 "07:30",
-                                                 "sunset"
-                                             ],
-                                     "tue":  [
-                                                 "07:30",
-                                                 "sunset"
-                                             ],
-                                     "wed":  [
-                                                 "07:30",
-                                                 "sunset"
-                                             ],
-                                     "thu":  [
-                                                 "07:30",
-                                                 "sunset"
-                                             ],
-                                     "fri":  [
-                                                 "07:30",
-                                                 "sunset"
-                                             ],
-                                     "sat":  [
-                                                 "07:30",
-                                                 "sunset"
-                                             ],
-                                     "sun":  [
-                                                 "07:30",
-                                                 "sunset"
-                                             ]
-                                 },
+                       "hours":  null,
                        "dayNotes":  [
 
                                     ],
-                       "notes":  "",
-                       "ramp":  null,
+                       "notes":  "Small county ramp on the bay side at mile marker 95.2, meant for small boats like kayaks. Parking is first come, first served, and parking on the street brings a $200 fine. The phone is Monroe County Parks & Beaches.",
+                       "ramp":  {
+                                    "fee":  "Free for Monroe County residents.",
+                                    "lanes":  1,
+                                    "parking":  "6 truck-and-trailer spaces"
+                                },
                        "fuel":  null,
                        "ice":  null,
                        "baitShop":  null,
-                       "restrooms":  null,
+                       "restrooms":  false,
                        "fishCleaning":  null,
                        "lastChecked":  "2026-12-12",
                        "baitChecked":  null,
                        "check":  {
-                                     "phone":  null,
-                                     "address":  "confirmed",
-                                     "hours":  "single",
-                                     "bait":  "single",
-                                     "fees":  null
+                                     "phone":  "official",
+                                     "address":  "official",
+                                     "hours":  null,
+                                     "bait":  null,
+                                     "fees":  "official"
                                  },
                        "source":  [
                                       {
                                           "url":  "https://www.monroecounty-fl.gov/1365/Key-LargoMike-Forster-Memorial-Park",
-                                          "label":  "Monroe County Parks: Mike Forster Memorial Park",
+                                          "label":  "Monroe County: Mike Forster Memorial Park",
                                           "date":  "2026-12-12",
                                           "facts":  [
                                                         "address",
-                                                        "pin"
+                                                        "lanes",
+                                                        "parking"
                                                     ]
                                       },
                                       {
-                                          "url":  "https://gis.myfwc.com/mapping/rest/services/Open_Data/FWC_Florida_Boat_Ramp_Inventory/MapServer/4",
-                                          "label":  "FWC Florida Boat Ramp Inventory (MO00299FI)",
+                                          "url":  "https://www.monroecounty-fl.gov/824/Boat-Ramps",
+                                          "label":  "Monroe County: Boat Ramps",
                                           "date":  "2026-12-12",
                                           "facts":  [
-                                                        "address",
-                                                        "hours",
-                                                        "pin"
+                                                        "fees",
+                                                        "phone"
                                                     ]
                                       }
                                   ]
@@ -2818,15 +2872,12 @@
                        "area":  "keylargo",
                        "type":  "launch",
                        "access":  "public",
-                       "limited":  true,
                        "address":  "50 E Beach Rd, Tavernier, FL 33070",
                        "latitude":  25.02474,
                        "longitude":  -80.49446,
-                       "phone":  null,
-                       "website":  null,
-                       "baitSold":  [
-
-                                    ],
+                       "phone":  "(305) 453-8748",
+                       "website":  "https://www.monroecounty-fl.gov/1354/Harry-Harris-Park",
+                       "baitSold":  null,
                        "baitHours":  null,
                        "hours":  {
                                      "mon":  [
@@ -2861,8 +2912,12 @@
                        "dayNotes":  [
 
                                     ],
-                       "notes":  "",
-                       "ramp":  null,
+                       "notes":  "County oceanfront park in Tavernier with a boat ramp, beach and picnic areas. The county says it is open until half an hour after sunset. The phone is Monroe County Parks & Beaches.",
+                       "ramp":  {
+                                    "fee":  "Free for Monroe County residents. Non-residents: $15 per vehicle, plus $40 for the ramp on weekends and $60 on holidays and lobster mini-season.",
+                                    "lanes":  null,
+                                    "parking":  null
+                                },
                        "fuel":  null,
                        "ice":  null,
                        "baitShop":  null,
@@ -2871,30 +2926,36 @@
                        "lastChecked":  "2026-12-12",
                        "baitChecked":  null,
                        "check":  {
-                                     "phone":  null,
+                                     "phone":  "official",
                                      "address":  "confirmed",
-                                     "hours":  "disagree",
-                                     "bait":  "single",
-                                     "fees":  null
+                                     "hours":  "official",
+                                     "bait":  null,
+                                     "fees":  "official"
                                  },
                        "source":  [
                                       {
                                           "url":  "https://www.monroecounty-fl.gov/1354/Harry-Harris-Park",
-                                          "label":  "Monroe County Parks: Harry Harris Park",
+                                          "label":  "Monroe County: Harry Harris Park",
                                           "date":  "2026-12-12",
                                           "facts":  [
-                                                        "address",
-                                                        "hours"
+                                                        "hours",
+                                                        "fees"
                                                     ]
                                       },
                                       {
-                                          "url":  "https://gis.myfwc.com/mapping/rest/services/Open_Data/FWC_Florida_Boat_Ramp_Inventory/MapServer/4",
-                                          "label":  "FWC Florida Boat Ramp Inventory (MO00350CA)",
+                                          "url":  "https://www.monroecounty-fl.gov/824/Boat-Ramps",
+                                          "label":  "Monroe County: Boat Ramps",
                                           "date":  "2026-12-12",
                                           "facts":  [
-                                                        "address",
-                                                        "hours",
-                                                        "pin"
+                                                        "phone"
+                                                    ]
+                                      },
+                                      {
+                                          "url":  "https://www.google.com/maps/search/Harry%20Harris%20Park%20Tavernier",
+                                          "label":  "Google Maps listing",
+                                          "date":  "2026-12-12",
+                                          "facts":  [
+                                                        "address"
                                                     ]
                                       }
                                   ]
@@ -2905,12 +2966,11 @@
                        "area":  "keylargo",
                        "type":  "marina",
                        "access":  "private",
-                       "limited":  true,
                        "address":  "13 Seagate Blvd, Key Largo, FL 33037",
                        "latitude":  25.08767,
                        "longitude":  -80.44069,
-                       "phone":  null,
-                       "website":  null,
+                       "phone":  "(305) 747-4359",
+                       "website":  "https://www.pilothousemarina.com",
                        "baitSold":  null,
                        "baitHours":  null,
                        "hours":  {
@@ -2946,39 +3006,41 @@
                        "dayNotes":  [
 
                                     ],
-                       "notes":  "",
+                       "notes":  "Marina in Key Largo Harbor with a restaurant. The ship store sells bait, ice, drinks and snacks; the site does not say whether the bait is live. Gas and diesel. Restaurant: (305) 451-3142.",
                        "ramp":  null,
-                       "fuel":  null,
-                       "ice":  null,
-                       "baitShop":  null,
+                       "fuel":  true,
+                       "ice":  true,
+                       "baitShop":  true,
                        "restrooms":  null,
                        "fishCleaning":  null,
                        "lastChecked":  "2026-12-12",
                        "baitChecked":  null,
                        "check":  {
-                                     "phone":  null,
+                                     "phone":  "official",
                                      "address":  "confirmed",
-                                     "hours":  "single",
+                                     "hours":  "official",
                                      "bait":  null,
                                      "fees":  null
                                  },
                        "source":  [
                                       {
-                                          "url":  "https://waterwayguide.com/marina/pilot-house-marina",
-                                          "label":  "Waterway Guide",
+                                          "url":  "https://www.pilothousemarina.com",
+                                          "label":  "Pilot House Marina",
                                           "date":  "2026-12-12",
                                           "facts":  [
-                                                        "address",
-                                                        "hours"
+                                                        "phone",
+                                                        "hours",
+                                                        "fuel",
+                                                        "ice",
+                                                        "bait shop"
                                                     ]
                                       },
                                       {
-                                          "url":  "https://marinas.com/view/marina/d9cqz8_Pilot_House_Marina_Key_Largo_FL_United_States",
-                                          "label":  "Marinas.com",
+                                          "url":  "https://www.google.com/maps/search/Pilot%20House%20Restaurant%20%26%20Marina",
+                                          "label":  "Google Maps listing",
                                           "date":  "2026-12-12",
                                           "facts":  [
-                                                        "address",
-                                                        "bait"
+                                                        "address"
                                                     ]
                                       }
                                   ]
@@ -2989,49 +3051,80 @@
                        "area":  "keylargo",
                        "type":  "marina",
                        "access":  "private",
-                       "limited":  true,
                        "address":  "1313 Ocean Bay Dr, Suite B, Key Largo, FL 33037",
                        "latitude":  25.08787,
                        "longitude":  -80.44165,
-                       "phone":  null,
-                       "website":  null,
+                       "phone":  "(305) 451-3782",
+                       "website":  "https://www.keylargofisheries.com",
                        "baitSold":  null,
                        "baitHours":  null,
-                       "hours":  null,
+                       "hours":  {
+                                     "mon":  [
+                                                 "09:00",
+                                                 "19:00"
+                                             ],
+                                     "tue":  [
+                                                 "09:00",
+                                                 "19:00"
+                                             ],
+                                     "wed":  [
+                                                 "09:00",
+                                                 "19:00"
+                                             ],
+                                     "thu":  [
+                                                 "09:00",
+                                                 "19:00"
+                                             ],
+                                     "fri":  [
+                                                 "08:00",
+                                                 "19:00"
+                                             ],
+                                     "sat":  [
+                                                 "08:00",
+                                                 "19:00"
+                                             ],
+                                     "sun":  [
+                                                 "09:00",
+                                                 "16:00"
+                                             ]
+                                 },
                        "dayNotes":  [
 
                                     ],
-                       "notes":  "",
+                       "notes":  "Seafood market, cafe, bar and marina in Key Largo Harbor. Hours are the seafood market's. It sells its own frozen bait (ballyhoo, squid, mullet, shrimp and more); the site does not list live bait.",
                        "ramp":  null,
                        "fuel":  null,
                        "ice":  null,
-                       "baitShop":  null,
+                       "baitShop":  true,
                        "restrooms":  null,
                        "fishCleaning":  null,
                        "lastChecked":  "2026-12-12",
                        "baitChecked":  null,
                        "check":  {
-                                     "phone":  null,
-                                     "address":  "single",
-                                     "hours":  null,
+                                     "phone":  "confirmed",
+                                     "address":  "confirmed",
+                                     "hours":  "confirmed",
                                      "bait":  null,
                                      "fees":  null
                                  },
                        "source":  [
                                       {
-                                          "url":  "https://marinas.com/view/marina/95c7jry_Key_Largo_Fisheries_Marina_Key_Largo_FL_United_States",
-                                          "label":  "Marinas.com",
+                                          "url":  "https://www.keylargofisheries.com/pages/contact",
+                                          "label":  "Key Largo Fisheries",
                                           "date":  "2026-12-12",
                                           "facts":  [
-                                                        "address"
+                                                        "hours",
+                                                        "bait"
                                                     ]
                                       },
                                       {
-                                          "url":  "https://ownoutdoors.com/en/keylargofisheries",
-                                          "label":  "OwnOutdoors",
+                                          "url":  "https://www.google.com/maps/search/Key%20Largo%20Fisheries",
+                                          "label":  "Google Maps listing",
                                           "date":  "2026-12-12",
                                           "facts":  [
-                                                        "bait"
+                                                        "address",
+                                                        "phone",
+                                                        "hours"
                                                     ]
                                       }
                                   ]
@@ -3040,14 +3133,13 @@
                        "id":  "mangrove-marina",
                        "name":  "Mangrove Marina",
                        "area":  "keylargo",
-                       "type":  "marina",
+                       "type":  "both",
                        "access":  "private",
-                       "limited":  true,
                        "address":  "200 Florida Ave, Tavernier, FL 33070",
                        "latitude":  25.01080,
                        "longitude":  -80.52039,
-                       "phone":  null,
-                       "website":  null,
+                       "phone":  "(305) 852-8380",
+                       "website":  "https://mangrovemarina.com",
                        "baitSold":  null,
                        "baitHours":  null,
                        "hours":  {
@@ -3075,49 +3167,68 @@
                                                  "08:00",
                                                  "17:00"
                                              ],
-                                     "sun":  null
+                                     "sun":  [
+                                                 "08:00",
+                                                 "17:00"
+                                             ]
                                  },
                        "dayNotes":  [
-
+                                        {
+                                            "date":  "2026-12-25",
+                                            "text":  "Closed for Christmas Day"
+                                        },
+                                        {
+                                            "date":  "2027-01-01",
+                                            "text":  "Closed for New Year's Day"
+                                        }
                                     ],
-                       "notes":  "",
-                       "ramp":  null,
-                       "fuel":  null,
-                       "ice":  null,
+                       "notes":  "Bayside marina in Tavernier with a boat ramp, fuel, ice, a bathhouse, a restaurant and a pool. The office is open daily except Christmas and New Year's Day.",
+                       "ramp":  {
+                                    "fee":  "$50 one way. Trailer parking $20 a day.",
+                                    "lanes":  null,
+                                    "parking":  null
+                                },
+                       "fuel":  true,
+                       "ice":  true,
                        "baitShop":  null,
-                       "restrooms":  null,
+                       "restrooms":  true,
                        "fishCleaning":  null,
                        "lastChecked":  "2026-12-12",
                        "baitChecked":  null,
                        "check":  {
-                                     "phone":  null,
-                                     "address":  "confirmed",
-                                     "hours":  "single",
+                                     "phone":  "official",
+                                     "address":  "official",
+                                     "hours":  "official",
                                      "bait":  null,
-                                     "fees":  null
+                                     "fees":  "official"
                                  },
                        "source":  [
                                       {
-                                          "url":  "https://dockwa.com/explore/destination/55c3w7-mangrove-marina",
-                                          "label":  "Dockwa",
+                                          "url":  "https://mangrovemarina.com/faq/",
+                                          "label":  "Mangrove Marina: FAQ",
                                           "date":  "2026-12-12",
                                           "facts":  [
-                                                        "address"
+                                                        "hours",
+                                                        "fees"
                                                     ]
                                       },
                                       {
-                                          "url":  "https://marinas.com/view/marina/55c3w7_Mangrove_Marina_Tavernier_FL_United_States",
-                                          "label":  "Marinas.com",
+                                          "url":  "https://mangrovemarina.com/marina/",
+                                          "label":  "Mangrove Marina: The Marina",
                                           "date":  "2026-12-12",
                                           "facts":  [
-                                                        "address"
+                                                        "fuel",
+                                                        "ice",
+                                                        "restrooms"
                                                     ]
                                       },
                                       {
-                                          "url":  "https://waterwayguide.com/marina/mangrove-marina",
-                                          "label":  "Waterway Guide",
+                                          "url":  "https://www.google.com/maps/search/Mangrove%20Marina%20Tavernier",
+                                          "label":  "Google Maps listing",
                                           "date":  "2026-12-12",
                                           "facts":  [
+                                                        "address",
+                                                        "phone",
                                                         "hours"
                                                     ]
                                       }

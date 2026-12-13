@@ -328,7 +328,7 @@ export const ES = {
   'sunset': 'atardecer', 'sunrise': 'amanecer', 'Sunrise to sunset': 'Del amanecer al atardecer', 'Open until sunset': 'Abierto hasta el atardecer', 'Live bait (types not listed)': 'Carnada viva (tipos no indicados)',
   'phone': 'teléfono', 'address': 'dirección', 'hours': 'horario', 'bait': 'carnada', 'fees': 'tarifas', 'https://': 'https://',
   'Open now': 'Abierto ahora', 'Closed now': 'Cerrado ahora', 'Hours not confirmed': 'Horario no confirmado', 'Eastern time': 'Hora del Este',
-  'Public': 'Público', 'Private': 'Privado', 'Public or private': 'Público o privado', 'Public: run by a city, county or the state': 'Público: lo administra una ciudad, un condado o el estado',
+  'From the official site': 'Del sitio oficial', 'Public': 'Público', 'Private': 'Privado', 'Public or private': 'Público o privado', 'Public: run by a city, county or the state': 'Público: lo administra una ciudad, un condado o el estado',
   'Private business': 'Negocio privado', 'Only the location, hours and live bait are shown here. Other details could not be confirmed by two sources.': 'Aquí solo se muestran la ubicación, el horario y la carnada viva. Los demás datos no se pudieron confirmar con dos fuentes.',
   'Bait': 'Carnada', 'Boat ramp': 'Rampa', 'Near me': 'Cerca de mí', 'Finding you...': 'Buscando tu ubicación...',
   'Any bait': 'Cualquier carnada', 'Search name, street or bait': 'Buscar nombre, calle o carnada', 'Filters': 'Filtros',
