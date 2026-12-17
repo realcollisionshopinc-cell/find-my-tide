@@ -29,3 +29,24 @@ Export/import = one JSON file with all of the above.
 2. Research, one area at a time; save marinas.json after each area; check script.
 3. Filters (area, open now, live bait + picker, ramp, fuel, search), Open/Closed badge, pin colors, Near me.
 4. Tests (badge cases, Eastern time, links, pins, phone/computer, light/dark, EN/ES) + summary table.
+
+# Trip checklist: plan
+
+New "Checklist" tab + a button on Home. Opens the last-used list right away.
+
+## Files
+- `js/checklist-data.js`: saved data (localStorage `checklists`), starter list, progress. No screen code, so app.js can import it.
+- `js/checklist.js`: the screen (#/checklist), editing, undo, tips, share/print, calendar alarm.
+- Small edits: `ui.js` (tab), `app.js` (Home button, progress bar on a spot), `log.js` (progress bar on new catch, backup), `settingsview.js` (tips + reminder switches), `es.js`, `app.css` (+ print), `sw.js` (cache new files, new version), `main.js` (import).
+
+## Saved data
+{ v:1, current, tips:true, remind:true, groups:[{id,name}],
+  lists:[{id,name,items:[{id,name,group,note,done,always,missed}]}] }
+- "Always" items are copied into every new list. missed counts trips an item was left unchecked; 2+ shows a star.
+
+## Weather tips (from the forecast the app already has, next 24 h at the last spot)
+rain >= 50% or storms >= 30% -> rain jacket; few clouds in daytime -> sunscreen, hat;
+wind or waves at the CAUTION level -> life jackets, check the marine forecast. air below 65 F -> warm layer (air temperature added to the forecast in data.js, 2026-12-17).
+
+## Reminder
+The app's push alerts come from the GitHub job and can't fire at a time you pick, so: "Add to phone calendar" (.ics with an alarm).

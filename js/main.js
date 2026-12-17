@@ -6,6 +6,7 @@ import { warmOverlays } from './map.js';
 import './log.js';
 import './settingsview.js';
 import './marinas.js';
+import './checklist.js';
 import { startOnboarding } from './onboard.js';
 
 if ('serviceWorker' in navigator && location.protocol === 'https:') {

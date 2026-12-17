@@ -6,6 +6,7 @@ import { store } from './store.js';
 import { DEFAULT_SPOTS } from './spots.js';
 import { lang, setLang } from './i18n.js';
 import { showInstall, standalone as installed } from './onboard.js';
+import { loadCL, saveCL } from './checklist-data.js';
 
 const b64u = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const fromB64u = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((s.length + 3) % 4)), c => c.charCodeAt(0));
@@ -49,6 +50,7 @@ route(/^\/settings$/, async () => {
     ['Marine forecasts', sh.zones?.fetched], ['Forecast accuracy check', sh.skill?.updated],
   ];
   const theme = p.theme || 'light';
+  const cl = loadCL();
   show(`${back('#/', 'Home')}<h1>Settings</h1>
     <div class="card" data-notr><b>${lang() === 'es' ? 'Idioma' : 'Language'}</b><div class="grid2" style="margin-top:8px"><button class="btn ${lang() === 'en' ? '' : 'ghost'} small" data-lang="en">English</button><button class="btn ${lang() === 'es' ? '' : 'ghost'} small" data-lang="es">Español</button></div></div>
     <div class="card"><b>Appearance</b><div class="sm">Dark mode is easier on the eyes indoors. Night mode (red on black) still takes over at night if it is on.</div>
@@ -56,6 +58,9 @@ route(/^\/settings$/, async () => {
     <div class="card"><b>Night mode</b><div class="sm">Red on black to protect night vision.</div>
       ${[['auto', 'Automatic: on after sunset, off at sunrise'], ['on', 'Always on'], ['off', 'Always off']].map(([v, l]) => `<label class="toggle"><span>${l}</span><input type="radio" name="night" value="${v}" ${p.night === v ? 'checked' : ''}></label>`).join('')}
       <div class="sm">The Night mode / Day mode button on a spot switches by hand until the next sunrise or sunset.</div></div>
+    <div class="card"><b>Trip checklist</b>
+      <label class="toggle"><span>Weather tips on the checklist</span><input type="checkbox" id="clTips" ${cl.tips ? 'checked' : ''}></label>
+      <label class="toggle"><span>"Remind me to check the list" button</span><input type="checkbox" id="clRemind" ${cl.remind ? 'checked' : ''}></label></div>
     <div class="card"><b>Phone alerts</b><div class="sm" style="margin-bottom:6px">Free web push, sent by your GitHub update job every 30 minutes.</div>${alertsBlock}</div>
     <div class="card"><b>Data status</b><table class="t"><tbody>${ages.map(([l, t]) => `<tr><td>${l}</td><td class="n">${t ? esc(fmtAge(Date.parse(t))) : 'not yet'}</td></tr>`).join('')}</tbody></table>
       <button class="btn ghost small" id="refresh" style="margin-top:8px;width:100%">Refresh everything now</button></div>
@@ -66,6 +71,7 @@ route(/^\/settings$/, async () => {
   document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => setLang(b.dataset.lang));
   document.querySelectorAll('input[name=theme]').forEach(r => r.onchange = () => { const q = store.prefs(); q.theme = r.value; store.setPrefs(q); go('#/settings'); });
   document.getElementById('install')?.addEventListener('click', showInstall);
+  for (const [id, k] of [['clTips', 'tips'], ['clRemind', 'remind']]) document.getElementById(id).onchange = e => { const d = loadCL(); d[k] = e.target.checked; saveCL(d); };
   document.getElementById('refresh').onclick = async e => { e.target.textContent = 'Refreshing...'; app.conds.clear(); await getShared(true); go('#/'); };
   const saveToggles = () => { const q = store.prefs(); q.alerts = { fishDays: document.getElementById('aFish').checked, storms: document.getElementById('aStorm').checked }; store.setPrefs(q); };
   document.getElementById('aFish')?.addEventListener('change', saveToggles);

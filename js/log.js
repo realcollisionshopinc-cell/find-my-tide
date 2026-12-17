@@ -7,6 +7,7 @@ import { banner, tag } from './ui.js';
 import { store } from './store.js';
 import { myPatterns } from './features.js';
 import { SETTINGS } from './settings.js';
+import { loadCL, saveCL, valid as validCL } from './checklist-data.js';
 
 const LABEL_KEY = {
   'tide rising': 'tideMoving', 'tide falling': 'tideMoving', 'slack tide': 'slackTide', 'good current': 'currentGood',
@@ -116,7 +117,7 @@ route(/^\/log(?:\/new\/([^/]+))?$/, async sidArg => {
   });
   document.querySelectorAll('[data-undo]').forEach(b => b.onclick = () => { const o = store.overrides(); delete o[b.dataset.undo]; store.setOverrides(o); location.reload(); });
   const dl = (name, text, type) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); };
-  document.getElementById('exJson').onclick = () => dl(`fishing-backup-${todayKey()}.json`, JSON.stringify({ app: 'fishing-conditions', version: 1, saved: new Date().toISOString(), spots: store.spots(), points: store.points(), log: store.log(), overrides: store.overrides(), prefs: store.prefs() }, null, 1), 'application/json');
+  document.getElementById('exJson').onclick = () => dl(`fishing-backup-${todayKey()}.json`, JSON.stringify({ app: 'fishing-conditions', version: 1, saved: new Date().toISOString(), spots: store.spots(), points: store.points(), log: store.log(), overrides: store.overrides(), prefs: store.prefs(), checklists: loadCL() }, null, 1), 'application/json');
   document.getElementById('exCsv').onclick = () => {
     const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
     const rows = [['date', 'time', 'spot', 'lat', 'lon', 'fish', 'count', 'biggest_in', 'notes', 'rating', 'safety', 'tide', 'wind_mph', 'wind_dir', 'waves_ft', 'current_mph', 'pressure_mb', 'moon', 'water_f']]
@@ -133,7 +134,9 @@ route(/^\/log(?:\/new\/([^/]+))?$/, async sidArg => {
       if (d.spots?.length) store.setSpots(d.spots);
       if (d.points) store.setPoints(d.points);
       if (d.overrides) store.setOverrides(d.overrides);
-      msg(banner('info', 'info', `Restored ${d.log?.length || 0} log entries, ${d.spots?.length || 0} spots and ${d.points?.length || 0} points.`));
+      const cl = validCL(d.checklists);
+      if (cl) saveCL(d.checklists);
+      msg(banner('info', 'info', `Restored ${d.log?.length || 0} log entries, ${d.spots?.length || 0} spots and ${d.points?.length || 0} points.`) + (cl ? banner('info', 'info', `Restored ${d.checklists.lists.length} checklists.`) : ''));
     } catch (e) { msg(banner('warn', 'info', `Could not restore: ${esc(e.message)}`)); }
   };
 });

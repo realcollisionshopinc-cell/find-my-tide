@@ -358,7 +358,7 @@ export async function buildConditions(spot, shared, opts = {}) {
   const { lat, lon } = spot;
   const S = SETTINGS.data;
   const loc = `latitude=${lat}&longitude=${lon}`;
-  const wfields = 'wind_speed_10m,wind_gusts_10m,wind_direction_10m,pressure_msl,precipitation_probability,weather_code,cloud_cover';
+  const wfields = 'wind_speed_10m,wind_gusts_10m,wind_direction_10m,pressure_msl,precipitation_probability,weather_code,cloud_cover,temperature_2m';
   const mfields = 'wave_height,wave_direction,wave_period,swell_wave_height,swell_wave_period,swell_wave_direction,wind_wave_height';
   const ofields = 'ocean_current_velocity,ocean_current_direction,sea_level_height_msl,sea_surface_temperature';
   const force = !!opts.force;
@@ -370,7 +370,7 @@ export async function buildConditions(spot, shared, opts = {}) {
   const metNear = nearest(st.waterlevel, lat, lon, 3).filter(x => x.dist <= S.measuredMaxMiles);
 
   const [fc0, mar, ocean, tideR, curR, alerts, zoneIds, wl, met] = await Promise.all([
-    getJSON(`https://api.open-meteo.com/v1/forecast?${loc}&hourly=${wfields}&models=${WIND_MODELS.map(m => m.id).join(',')}&wind_speed_unit=mph&timeformat=unixtime&past_days=1&forecast_days=16`, { ttl: S.refreshMinutes, force }),
+    getJSON(`https://api.open-meteo.com/v1/forecast?${loc}&hourly=${wfields}&models=${WIND_MODELS.map(m => m.id).join(',')}&wind_speed_unit=mph&temperature_unit=fahrenheit&timeformat=unixtime&past_days=1&forecast_days=16`, { ttl: S.refreshMinutes, force }),
     getJSON(`https://marine-api.open-meteo.com/v1/marine?${loc}&hourly=${mfields}&models=${WAVE_MODELS.map(m => m.id).join(',')}&length_unit=imperial&timeformat=unixtime&past_days=1&forecast_days=10`, { ttl: S.refreshMinutes, force }),
     getJSON(`https://marine-api.open-meteo.com/v1/marine?${loc}&hourly=${ofields}&length_unit=imperial&timeformat=unixtime&past_days=1&forecast_days=10`, { ttl: 60, force }),
     tideNear ? loadCoopsTide(tideNear[0]) : Promise.resolve(null),
@@ -387,10 +387,10 @@ export async function buildConditions(spot, shared, opts = {}) {
   let fc = fc0, models = WIND_MODELS;
   if (!fc.data) {
     await new Promise(r => setTimeout(r, 1500));
-    fc = await getJSON(`https://api.open-meteo.com/v1/forecast?${loc}&hourly=${wfields}&models=${WIND_MODELS.map(m => m.id).join(',')}&wind_speed_unit=mph&timeformat=unixtime&past_days=1&forecast_days=16`, { ttl: S.refreshMinutes, force: true });
+    fc = await getJSON(`https://api.open-meteo.com/v1/forecast?${loc}&hourly=${wfields}&models=${WIND_MODELS.map(m => m.id).join(',')}&wind_speed_unit=mph&temperature_unit=fahrenheit&timeformat=unixtime&past_days=1&forecast_days=16`, { ttl: S.refreshMinutes, force: true });
   }
   if (!fc.data) {
-    const lite = await getJSON(`https://api.open-meteo.com/v1/forecast?${loc}&hourly=${wfields}&models=best_match&wind_speed_unit=mph&timeformat=unixtime&past_days=1&forecast_days=10`, { ttl: S.refreshMinutes, key: 'lite:' + loc });
+    const lite = await getJSON(`https://api.open-meteo.com/v1/forecast?${loc}&hourly=${wfields}&models=best_match&wind_speed_unit=mph&temperature_unit=fahrenheit&timeformat=unixtime&past_days=1&forecast_days=10`, { ttl: S.refreshMinutes, key: 'lite:' + loc });
     if (lite.data) {
       for (const k of Object.keys(lite.data.hourly)) if (k !== 'time') lite.data.hourly[`${k}_best_match`] = lite.data.hourly[k];
       fc = lite; models = [{ id: 'best_match', short: 'Best model', name: 'Open-Meteo best model for this spot' }];
@@ -417,13 +417,13 @@ export async function buildConditions(spot, shared, opts = {}) {
 
   for (let i = 0; i < T.length; i++) {
     const t = T[i];
-    const w = {}, g = {}, d = {}, p = [], rain = [], storm = [], cloud = [], wts = [];
+    const w = {}, g = {}, d = {}, p = [], rain = [], storm = [], cloud = [], air = [], wts = [];
     for (const m of models) {
       if (m.short === 'HRRR' && t > now + S.hrrrHours * HOUR) continue;
       const ws = get(H, 'wind_speed_10m', m.id, i);
       if (ws == null) continue;
       w[m.short] = ws; g[m.short] = get(H, 'wind_gusts_10m', m.id, i); d[m.short] = get(H, 'wind_direction_10m', m.id, i);
-      p.push(get(H, 'pressure_msl', m.id, i)); cloud.push(get(H, 'cloud_cover', m.id, i));
+      p.push(get(H, 'pressure_msl', m.id, i)); cloud.push(get(H, 'cloud_cover', m.id, i)); air.push(get(H, 'temperature_2m', m.id, i));
       const pp = get(H, 'precipitation_probability', m.id, i); if (pp != null) rain.push({ m: m.short, v: pp });
       const code = get(H, 'weather_code', m.id, i); if (code != null) storm.push(code >= 95 ? 1 : 0);
       wts.push(weightOf(m.short));
@@ -443,6 +443,7 @@ export async function buildConditions(spot, shared, opts = {}) {
       hr.rain = nbm ? nbm.v : (rain.length ? Math.round(avg(rain.map(r => r.v))) : null);
       hr.stormChance = storm.length ? Math.round(100 * storm.reduce((a, b) => a + b, 0) / storm.length) : null;
       hr.cloud = avg(cloud);
+      hr.air = avg(air); // air temperature, F
     }
     const mi = mIdx.get(t);
     if (MH && mi != null) {

@@ -6,6 +6,7 @@ import { moonSvg, dayAstro } from './astro.js';
 import { fish, pill, wordClass, tag, banner, biteBar, tabBar, loading, back } from './ui.js';
 import { store, idbCache, applyOverrides } from './store.js';
 import { SETTINGS } from './settings.js';
+import { checkBar } from './checklist-data.js';
 
 applyOverrides();
 configure({ cache: idbCache });
@@ -122,7 +123,7 @@ route(/^\/$/, async () => {
   const spots = store.spots();
   const head = `<div class="row"><div><h1>My spots</h1><div class="sm">Today, ${esc(fmtDate(Date.now()))}</div></div>
     <div style="display:flex;gap:8px"><a href="#/settings" class="btn ghost small" aria-label="Settings">&#9881;</a><a href="#/map" class="btn small">+ Add spot</a></div></div>
-    <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Find a spot" aria-label="Find a spot" autocomplete="off"></label>`;
+    <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Find a spot" aria-label="Find a spot" autocomplete="off"></label>` + checkBar();
   show(head + loading('Getting today\'s conditions for ' + spots.length + ' spots...'), 'home');
   if (!spots.length) { show(head + `<div class="card">No spots yet. Tap <b>+ Add spot</b> to add one from the map.</div>`, 'home'); return; }
   const conds = await Promise.all(spots.map(s => getCond(s).catch(e => ({ spot: s, hours: [], errors: [e.message] }))));
@@ -203,6 +204,8 @@ route(/^\/spot\/([^/]+)(?:\/(day|night))?(?:\/d\/(\d{4}-\d\d-\d\d))?$/, async (s
   const key = dkey || (night && Date.now() < (c.days[todayKey()]?.sunrise || 0) ? addDays(todayKey(), -1) : todayKey());
   const rep = dayReport(c, key);
   show(night ? nightHtml(c, rep, key) : dayHtml(c, rep, key), 'home');
+  const h1 = $app().querySelector('h1');
+  if (h1) (h1.closest('.row') || h1).insertAdjacentHTML('afterend', checkBar());
   document.getElementById('nightBtn')?.addEventListener('click', () => { setNight(night ? 'off' : 'on'); location.hash = `#/spot/${sid}/${night ? 'day' : 'night'}${dkey ? '/d/' + dkey : ''}`; });
 });
 
@@ -260,6 +263,11 @@ function presTile(c, sid) {
   const ar = t.word === 'falling' ? '&#8600;' : t.word === 'rising' ? '&#8599;' : '&#8594;';
   return `<a class="card tap" href="#/spot/${esc(sid)}/hours/pres"><div class="sm">Pressure${tag('forecast')}</div><div class="big">${mb2in(t.mb).toFixed(2)} in</div><div class="sm">${ar} ${t.word[0].toUpperCase() + t.word.slice(1)} (${t.d3 > 0 ? '+' : ''}${t.d3.toFixed(1)} mb in 3 hrs)</div></a>`;
 }
+function airTile(R, night) {
+  if (R.air?.[0] == null) return '';
+  const sub = R.air[1] - R.air[0] < 2 ? `About the same all ${night ? 'night' : 'day'}` : night ? `Coldest around ${esc(fmtHour(R.airLoAt))}` : `Warmest around ${esc(fmtHour(R.airHiAt))}`;
+  return `<div class="card"><div class="sm">Air${tag('forecast')}</div><div class="big">${rng(R.air[0], R.air[1])}&deg;F</div><div class="sm">${sub}</div></div>`;
+}
 function rainTile(R, sid, night) {
   const st = R.storm != null && R.storm >= 40 ? `Storms possible (${R.storm}%)` : R.storm ? `Storm risk low (${R.storm}%)` : 'No storms in forecast';
   return `<a class="card tap" href="#/spot/${esc(sid)}/hours/rain${night ? '/night' : ''}"><div class="sm">Rain${tag('forecast')}</div><div class="big">${R.rain != null ? Math.round(R.rain) + '%' : '--'}</div><div class="sm">${esc(st)}</div></a>`;
@@ -302,7 +310,7 @@ function dayHtml(c, rep, key) {
       <div class="ticks"><span>12a</span><span>6a</span><span>12p</span><span>6p</span><span>11p</span></div></div>
     ${periodCard('DAY', rep.day, sid, 'day')}${periodCard('NIGHT', rep.night, sid, 'night')}
     <div class="lbl">${isToday ? "Today's" : 'The day\'s'} range (lowest to highest), 5 AM - 7 PM</div>
-    <div class="grid2">${rangeTiles(c, R, sid, false).join('')}${sunTile(a)}${rainTile(R, sid, false)}${waterTile(c, sid)}${presTile(c, sid)}</div>
+    <div class="grid2">${rangeTiles(c, R, sid, false).join('')}${sunTile(a)}${rainTile(R, sid, false)}${airTile(R, false)}${waterTile(c, sid)}${presTile(c, sid)}</div>
     ${moonCard(c, key)}
     ${tideCard(c, rep.tides, key, sid, etTime(key, 0), etTime(addDays(key, 1), 0), 'All tides today')}
     <div class="btns"><a class="btn go" href="#/log/new/${esc(sid)}">+ Log</a><a class="btn ghost" href="#/spot/${esc(sid)}/rules">Rules</a><a class="btn" href="#/spot/${esc(sid)}/details">Details</a></div>
@@ -341,7 +349,7 @@ function nightHtml(c, rep, key) {
     ${periodCard('NIGHT', p, sid, 'night')}
     <div class="card"><div class="lbl" style="margin-bottom:6px">Bite by the hour, 5 PM - 5 AM</div>${biteBar(hrs, true, r => `/spot/${sid}/hour/${r.t}`)}
       <div class="ticks"><span>5p</span><span>9p</span><span>1a</span><span>5a</span></div></div>
-    <div class="grid2">${rangeTiles(c, R, sid, true).join('')}${rainTile(R, sid, true)}</div>
+    <div class="grid2">${rangeTiles(c, R, sid, true).join('')}${rainTile(R, sid, true)}${airTile(R, true)}</div>
     ${moonCard(c, key)}
     ${tideCard(c, rep.nightTides, key, sid, etTime(key, 19), etTime(addDays(key, 1), 5), 'Tides tonight')}
     <div class="btns"><a class="btn go" href="#/log/new/${esc(sid)}">+ Log</a><a class="btn ghost" href="#/spot/${esc(sid)}/rules">Rules</a><a class="btn" href="#/spot/${esc(sid)}/details">Details</a></div>`;

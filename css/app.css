@@ -265,3 +265,50 @@ body.night .obadge { background: var(--ink); }
 .mlegend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 4px 2px 8px; }
 .mlegend i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; border: 2px solid #fff; box-shadow: 0 0 0 1px var(--line); }
 body.night .obadge { color: #000; }
+
+/* Trip checklist */
+.meter { display: block; height: 10px; border-radius: 5px; background: var(--line); overflow: hidden; }
+.meter i { display: block; height: 100%; background: var(--teal); transition: width .2s; }
+.ready .meter i { background: var(--go); }
+.clbar { display: flex; flex-direction: column; gap: 6px; padding: 10px 14px; border-radius: 14px; border: 1px solid var(--teal); background: var(--tealbg); color: var(--tealink); text-decoration: none; font-size: 16px; }
+.clbar .cltxt { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+.clbar .cltxt .sm { color: var(--tealink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.clbar.ready { border-color: var(--go); }
+.clprog { display: flex; flex-direction: column; gap: 8px; font-size: 18px; }
+.clprog .go { color: var(--go); }
+.cl { display: flex; flex-direction: column; gap: 12px; }
+.cl > .btn { width: 100%; }
+.cllist { display: flex; flex-direction: column; gap: 8px; }
+.cllist .lbl { margin-top: 6px; }
+.clitem { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); font: 600 18px/1.3 system-ui, sans-serif; text-align: left; cursor: pointer; }
+.clitem.edit { cursor: default; gap: 6px; padding-right: 6px; }
+.clitem .box { flex: none; width: 36px; height: 36px; border: 2px solid var(--teal); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: transparent; font-size: 22px; font-weight: 700; }
+.clitem .nm { flex: 1; display: flex; flex-direction: column; gap: 2px; overflow-wrap: anywhere; }
+.clitem .tag { text-transform: none; flex: none; }
+.clitem .star { display: inline; width: auto; height: auto; color: var(--caution); cursor: inherit; }
+.clitem.done { background: transparent; color: var(--mute); }
+.clitem.done .box { background: var(--mute); border-color: var(--mute); color: var(--card); }
+.clitem.done .tx > span:first-child { text-decoration: line-through; }
+.clitem .ib { flex: none; width: 44px; height: 44px; border-radius: 10px; border: 1px solid var(--field); background: var(--card); color: var(--teal); font-size: 20px; cursor: pointer; }
+.clform { display: flex; flex-direction: column; gap: 10px; }
+.cladd { display: flex; gap: 8px; }
+.cladd .btn { flex: none; }
+.cltips { display: flex; flex-direction: column; gap: 8px; }
+.cltip { border-top: 1px solid var(--line); padding-top: 8px; }
+.cltip .btn { flex: none; }
+.printonly { display: none; }
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(84px + env(safe-area-inset-bottom)); z-index: 1100; display: flex; align-items: center; gap: 12px; width: max-content; max-width: calc(100% - 32px); background: var(--ink); color: var(--bg); padding: 8px 8px 8px 16px; border-radius: 12px; font-size: 16px; box-shadow: 0 4px 16px rgba(0,0,0,.25); }
+.toast span { padding: 8px 0; }
+.toast button { flex: none; min-height: 44px; padding: 0 18px; border: 0; border-radius: 10px; background: var(--teal); color: #fff; font: 700 16px system-ui, sans-serif; cursor: pointer; }
+body.night .toast button { background: #2a0907; color: var(--ink); }
+nav.tabs a { padding: 0 2px; text-align: center; }
+@media (max-width: 400px) { nav.tabs a { font-size: 12px; letter-spacing: -.01em; } }
+@media print {
+  nav.tabs, .noprint, .toast, .cltips { display: none !important; }
+  body, body.dark, body.night { background: #fff; color: #000; --ink: #000; --mute: #333; --card: #fff; --line: #999; --teal: #000; }
+  #app { padding: 0; max-width: none; }
+  .printonly { display: block; }
+  .clprog { border: 0; padding: 0; }
+  .clitem { min-height: 0; padding: 4px 0; border: 0; break-inside: avoid; }
+  .clitem .box { width: 18px; height: 18px; border-radius: 3px; border-width: 1px; font-size: 14px; }
+}

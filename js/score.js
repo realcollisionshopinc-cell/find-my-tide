@@ -236,6 +236,9 @@ export function dayReport(cond, key) {
     cur: [min(hs.map(h => h.cur)), max(hs.map(h => h.cur))], curDir: circMean(hs.map(h => h.curDir), hs.map(h => h.cur ?? 0)),
     rain: max(hs.map(h => h.rain)), storm: max(hs.map(h => h.stormChance)),
     pres: [hs[0]?.pres, hs[hs.length - 1]?.pres],
+    air: [min(hs.map(h => h.air)), max(hs.map(h => h.air))],
+    airLoAt: hs.filter(h => h.air != null).reduce((a, h) => !a || h.air < a.air ? h : a, null)?.t,
+    airHiAt: hs.filter(h => h.air != null).reduce((a, h) => !a || h.air > a.air ? h : a, null)?.t,
   });
   return {
     key, day: dayR, night: nightR, astro: cond.days[key] || dayAstro(key, cond.spot.lat, cond.spot.lon),
