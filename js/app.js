@@ -63,6 +63,10 @@ export function applyTheme() {
   const n = nightActive(), d = !n && darkActive();
   document.body.classList.toggle('night', n);
   document.body.classList.toggle('dark', d);
+  const ts = store.prefs().textSize;
+  document.body.classList.toggle('text-l', ts === 'l');
+  document.body.classList.toggle('text-xl', ts === 'xl');
+  document.body.classList.toggle('simple', !!store.prefs().simple);
   document.querySelector('meta[name=theme-color]')?.setAttribute('content', n ? '#000000' : d ? '#0e1621' : '#f2f5f6');
 }
 window.matchMedia?.('(prefers-color-scheme: dark)').addEventListener?.('change', () => applyTheme());
@@ -110,6 +114,15 @@ function alertBanners(alerts, spotNames) {
     return banner(lvl >= 2 ? 'warn' : 'info', /Thunder|Lightning|Marine Warning|Storm/i.test(a.event) ? 'bolt' : 'info',
       `<b>${esc(a.event)}</b>${esc(from + until)}.${spotNames ? ` ${esc(spotNames)}.` : ''} <span style="font-size:13px">(NWS)</span>`);
   }).join('');
+}
+// "Head in" warning: safe now, but DON'T GO weather (wind, gusts, waves, storms or a warning) within 12 hours.
+function headInBanner(c) {
+  const now = Date.now(), cur = c.rated?.find(r => r.t <= now && r.t + HOUR > now);
+  if (!cur || cur.safety?.level === 2) return '';
+  const bad = c.rated.find(r => r.t > now && r.t < now + 12 * HOUR && r.safety?.level === 2);
+  if (!bad) return '';
+  const day = dayKey(bad.t) !== todayKey() ? ` ${fmtDayShort(dayKey(bad.t)).split(' ')[0]}` : '';
+  return banner('warn', 'bolt', `<b>Head in by ${esc(fmtHour(bad.t))}${esc(day)}.</b> DON'T GO from then: ${esc(bad.safety.why.map(w => w.msg).join(', '))}.`);
 }
 function stormBanner(c, key) {
   const hs = c.rated.filter(r => dayKey(r.t) === key && r.t + HOUR > Date.now() && r.h.stormChance >= 40);
@@ -160,7 +173,11 @@ route(/^\/$/, async () => {
   if (good) top += banner('info', 'bell', `<b>${esc(fishText(good.p.score))} ${good.label} ${good.n === 0 ? 'today' : good.n === 1 ? 'tomorrow' : esc(fmtDayShort(good.key).split(' ')[0])}</b> at ${esc(good.c.spot.name)}, ${esc(fmtRange(good.p.best.a, good.p.best.b))}.`);
   if (items.some(({ c }) => c.offlineCopy)) top += banner('info', 'wifi', 'Weak or no signal: showing the last saved data. Ages are shown on each screen.');
   const buoyAge = sh?.buoys?.fetched ? Date.now() - Date.parse(sh.buoys.fetched) : null;
-  if (buoyAge != null && buoyAge > 3 * HOUR) top += banner('info', 'info', `Offshore buoy readings are ${esc(fmtAge(Date.parse(sh.buoys.fetched)))}, so they are not used. Showing live NOAA station readings where there is one, and the latest forecast everywhere else. (Buoys update when the GitHub job runs.)`);
+  // The GitHub job is set to write these every 30 minutes, but GitHub often skips scheduled runs
+  // for a few hours when it is busy. If none is newer than 8 hours, the job has likely stopped.
+  const lastRun = Math.max(...[sh?.buoys?.fetched, sh?.zones?.fetched, sh?.nhc?.fetched].map(x => Date.parse(x || '') || 0));
+  if (lastRun && Date.now() - lastRun > 8 * HOUR) top += banner('warn', 'info', `<b>The data update job has not run for over 8 hours.</b> Buoy readings, marine forecasts, hurricane news and phone alerts may be out of date. On GitHub, open your repository's <b>Actions</b> tab to see why it stopped. The forecasts on this screen are still live.`);
+  else if (buoyAge != null && buoyAge > 3 * HOUR) top += banner('info', 'info', `Offshore buoy readings are ${esc(fmtAge(Date.parse(sh.buoys.fetched)))}, so they are not used. Showing live NOAA station readings where there is one, and the latest forecast everywhere else. (Buoys update when the GitHub job runs.)`);
 
   // Best spot for the day and for tonight, each with its best hours
   const bestOf = p => items.filter(it => it.rep?.[p]?.best && it.rep[p].safety?.level !== 2 && !(p === 'day' && it.rep.day.best.b < Date.now()))
@@ -194,9 +211,8 @@ route(/^\/spot\/([^/]+)(?:\/(day|night))?(?:\/d\/(\d{4}-\d\d-\d\d))?$/, async (s
   const spot = findSpot(sid);
   if (!spot) { location.hash = '#/'; return; }
   const p = store.prefs(); p.lastSpot = sid; store.setPrefs(p);
-  if (mode === 'night' && !document.body.classList.contains('night')) { document.body.classList.add('night'); }
-  if (mode === 'day') document.body.classList.remove('night');
-  const night = mode ? mode === 'night' : nightActive();
+  // Which report to show (tonight or the day) follows the sun; the colors follow the Night mode setting only.
+  const night = mode ? mode === 'night' : sunNow().dark;
   show(`<h1>${esc(spot.name)}</h1>` + loading('Loading conditions...'), 'home');
   const c = await getCond(spot);
   if (id !== renderId) return;
@@ -206,7 +222,7 @@ route(/^\/spot\/([^/]+)(?:\/(day|night))?(?:\/d\/(\d{4}-\d\d-\d\d))?$/, async (s
   show(night ? nightHtml(c, rep, key) : dayHtml(c, rep, key), 'home');
   const h1 = $app().querySelector('h1');
   if (h1) (h1.closest('.row') || h1).insertAdjacentHTML('afterend', checkBar());
-  document.getElementById('nightBtn')?.addEventListener('click', () => { setNight(night ? 'off' : 'on'); location.hash = `#/spot/${sid}/${night ? 'day' : 'night'}${dkey ? '/d/' + dkey : ''}`; });
+  document.getElementById('nightBtn')?.addEventListener('click', () => { if (store.prefs().night === 'auto') setNight(night ? 'off' : 'on'); location.hash = `#/spot/${sid}/${night ? 'day' : 'night'}${dkey ? '/d/' + dkey : ''}`; });
 });
 
 function wordBlock(p, summary, sid, period) {
@@ -218,18 +234,18 @@ function wordBlock(p, summary, sid, period) {
 export function winText(w) { const pre = dayKey(w.a) !== todayKey() ? fmtDayShort(dayKey(w.a)).split(' ')[0] + ' ' : ''; return pre + fmtRange(w.a, w.b); }
 function periodCard(label, p, sid, period) {
   if (!p) return `<div class="card"><b>${label}</b><div class="sm">No data</div></div>`;
-  const slow = p.slow.map(s => `<div class="slowt">&#9660; Slow: <b>${esc(winText(s))}${s.why.length ? ` (${esc(s.why.join(', '))})` : ''}</b></div>`).join('');
+  const slow = p.slow.map(s => `<div class="slowt">&#9660; Slow: <b>${esc(winText(s))}</b>${s.why.length ? ` <b class="adv">(${esc(s.why.join(', '))})</b>` : ''}</div>`).join('');
   return `<a class="card tap" href="#/spot/${esc(sid)}/why/${period}" style="display:flex;flex-direction:column;gap:6px">
     <div class="row" style="font-size:15px;font-weight:700"><span>${label}</span><span>${esc(fishText(p.score))}</span></div>${fish(p.score)}
-    ${p.best ? `<div class="best">&#9650; Best: <b>${esc(winText(p.best))}</b>${p.best.why.length ? ` <span class="sm">(${esc(p.best.why.join(', '))})</span>` : ''}</div>` : ''}${slow}
-    <div class="sm">Confidence: ${esc(p.confidence.level)} · tap to see why</div></a>`;
+    ${p.best ? `<div class="best">&#9650; Best: <b>${esc(winText(p.best))}</b>${p.best.why.length ? ` <span class="sm adv">(${esc(p.best.why.join(', '))})</span>` : ''}</div>` : ''}${slow}
+    <div class="sm adv">Confidence: ${esc(p.confidence.level)} · tap to see why</div></a>`;
 }
-function tile(href, label, big, sub, lab, extra = '') {
-  return `<a class="card tap" href="${href}"><div class="sm">${label}${tag(lab)}</div><div class="big">${big}</div><div class="sm">${sub}</div>${extra}</a>`;
+function tile(href, label, big, sub, lab, extra = '', cls = '') {
+  return `<a class="card tap${cls}" href="${href}"><div class="sm">${label}${tag(lab)}</div><div class="big">${big}</div><div class="sm">${sub}</div>${extra}</a>`;
 }
 function nowLine(o, text) {
   if (!o) return '';
-  return `<div class="sm" style="margin-top:4px;border-top:1px solid var(--line);padding-top:4px">Now: ${text} <span class="tag measured">measured</span><br>${esc(o.name)}, ${Math.round(o.dist)} mi, ${esc(fmtAge(o.t))}</div>`;
+  return `<div class="sm adv" style="margin-top:4px;border-top:1px solid var(--line);padding-top:4px">Now: ${text} <span class="tag measured">measured</span><br>${esc(o.name)}, ${Math.round(o.dist)} mi, ${esc(fmtAge(o.t))}</div>`;
 }
 function rangeTiles(c, R, sid, night) {
   const H = f => `#/spot/${esc(sid)}/hours/${f}${night ? '/night' : ''}`;
@@ -244,7 +260,7 @@ function rangeTiles(c, R, sid, night) {
   const ph = c.hours.filter(h => h.t >= (night ? etTime(todayKey(), 19) : etTime(todayKey(), 5)) && h.t < etTime(addDays(todayKey(), 1), night ? 5 : 0) && h.curType);
   const fl = ph.filter(h => h.curType === 'flood'), eb = ph.filter(h => h.curType === 'ebb');
   const curSub = ph.length ? `Floods toward ${esc(compass(circMean(fl.map(h => h.curDir))))}, ebbs toward ${esc(compass(circMean(eb.map(h => h.curDir))))}` : R.curDir != null ? `Heading ${esc(compassWord(R.curDir))}` : 'No current data';
-  out.push(tile(H('current'), 'Current', R.cur[0] != null ? `${ph.length ? '&#8645;' : arrow(R.curDir)} ${rng(R.cur[0], R.cur[1], 1)} mph` : '--', curSub, c.current?.src?.label));
+  out.push(tile(H('current'), 'Current', R.cur[0] != null ? `${ph.length ? '&#8645;' : arrow(R.curDir)} ${rng(R.cur[0], R.cur[1], 1)} mph` : '--', curSub, c.current?.src?.label, '', ' adv'));
   return out;
 }
 function sunTile(a) { return `<div class="card"><div class="sm">Sun</div><div class="big">${esc(fmtTime(a.sunrise))}</div><div class="sm">Sets ${esc(fmtTime(a.sunset))}</div></div>`; }
@@ -261,12 +277,12 @@ function presTile(c, sid) {
   const t = pressureTrend(c);
   if (!t) return '';
   const ar = t.word === 'falling' ? '&#8600;' : t.word === 'rising' ? '&#8599;' : '&#8594;';
-  return `<a class="card tap" href="#/spot/${esc(sid)}/hours/pres"><div class="sm">Pressure${tag('forecast')}</div><div class="big">${mb2in(t.mb).toFixed(2)} in</div><div class="sm">${ar} ${t.word[0].toUpperCase() + t.word.slice(1)} (${t.d3 > 0 ? '+' : ''}${t.d3.toFixed(1)} mb in 3 hrs)</div></a>`;
+  return `<a class="card tap adv" href="#/spot/${esc(sid)}/hours/pres"><div class="sm">Pressure${tag('forecast')}</div><div class="big">${mb2in(t.mb).toFixed(2)} in</div><div class="sm">${ar} ${t.word[0].toUpperCase() + t.word.slice(1)} (${t.d3 > 0 ? '+' : ''}${t.d3.toFixed(1)} mb in 3 hrs)</div></a>`;
 }
 function airTile(R, night) {
   if (R.air?.[0] == null) return '';
   const sub = R.air[1] - R.air[0] < 2 ? `About the same all ${night ? 'night' : 'day'}` : night ? `Coldest around ${esc(fmtHour(R.airLoAt))}` : `Warmest around ${esc(fmtHour(R.airHiAt))}`;
-  return `<div class="card"><div class="sm">Air${tag('forecast')}</div><div class="big">${rng(R.air[0], R.air[1])}&deg;F</div><div class="sm">${sub}</div></div>`;
+  return `<div class="card"><div class="sm">Air${tag('forecast')}</div><div class="big">${rng(R.air[0], R.air[1])}&deg;F</div><div class="sm">${sub}</div>${R.feels?.[0] != null ? `<div class="sm">Feels like ${rng(R.feels[0], R.feels[1])}&deg;F</div>` : ''}</div>`;
 }
 function rainTile(R, sid, night) {
   const st = R.storm != null && R.storm >= 40 ? `Storms possible (${R.storm}%)` : R.storm ? `Storm risk low (${R.storm}%)` : 'No storms in forecast';
@@ -277,7 +293,7 @@ function moonCard(c, key) {
   const next = [];
   for (let n = 1; n <= 7; n++) { const d = c.days[addDays(key, n)] || dayAstro(addDays(key, n), c.spot.lat, c.spot.lon); next.push(`<div>${moonSvg(d.moonPhase, 30)}${esc(fmtDayShort(d.key).split(' ')[0])}</div>`); }
   return `<div class="card moon"><div style="display:flex;align-items:center;gap:12px">${moonSvg(a.moonPhase, 56)}<div><div class="sm" style="font-weight:700">MOON</div><div style="font-size:18px;font-weight:700">${esc(a.moonName)}</div>
-    <div class="sm">${Math.round(a.moonFraction * 100)}% lit · Rises ${esc(fmtTime(a.moonrise))} · Sets ${esc(fmtTime(a.moonset))}</div></div></div><div class="moons">${next.join('')}</div></div>`;
+    <div class="sm">${Math.round(a.moonFraction * 100)}% lit · Rises ${esc(fmtTime(a.moonrise))} · Sets ${esc(fmtTime(a.moonset))}</div></div></div><div class="moons adv">${next.join('')}</div></div>`;
 }
 function tideGraph(c, key, a, b) {
   const hs = c.hours.filter(h => h.t >= a && h.t <= b && h.tide != null);
@@ -301,11 +317,11 @@ function dayHtml(c, rep, key) {
   const s = c.spot, sid = s.id, R = rep.ranges.day, a = rep.astro;
   const hrs = c.rated.filter(r => dayKey(r.t) === key);
   const isToday = key === todayKey();
-  return `<div><div class="row"><h1>${esc(s.name)}</h1><button id="nightBtn" class="btn ghost small" style="min-height:44px">Night mode</button></div>
+  return `<div><div class="row"><h1>${esc(s.name)}</h1><button id="nightBtn" class="btn ghost small" style="min-height:44px">Tonight</button></div>
     <div class="sm">${esc(fmtDate(etTime(key, 12)))}${isToday ? '' : ` · <a href="#/spot/${esc(sid)}">Back to today</a>`} · ${esc(dataAgeLine(c))}</div></div>
     ${c.offlineCopy ? banner('info', 'wifi', `No signal: showing data saved ${esc(fmtAge(c.fetchedAt.forecast))}.`) : ''}
     ${wordBlock(rep.day, rep.summary, sid, 'day')}
-    ${alertBanners((c.alerts || []).filter(al => isNaN(al.ends) || al.ends > etTime(key, 0)))}${isToday ? stormBanner(c, key) : ''}
+    ${alertBanners((c.alerts || []).filter(al => isNaN(al.ends) || al.ends > etTime(key, 0)))}${isToday ? headInBanner(c) + stormBanner(c, key) : ''}
     <div class="card"><div class="lbl" style="margin-bottom:6px">Bite by the hour</div>${biteBar(hrs, true, r => `/spot/${sid}/hour/${r.t}`)}
       <div class="ticks"><span>12a</span><span>6a</span><span>12p</span><span>6p</span><span>11p</span></div></div>
     ${periodCard('DAY', rep.day, sid, 'day')}${periodCard('NIGHT', rep.night, sid, 'night')}
@@ -315,7 +331,7 @@ function dayHtml(c, rep, key) {
     ${tideCard(c, rep.tides, key, sid, etTime(key, 0), etTime(addDays(key, 1), 0), 'All tides today')}
     <div class="btns"><a class="btn go" href="#/log/new/${esc(sid)}">+ Log</a><a class="btn ghost" href="#/spot/${esc(sid)}/rules">Rules</a><a class="btn" href="#/spot/${esc(sid)}/details">Details</a></div>
     ${sourcesCard(c)}
-    ${c.notes.length ? `<div class="sm">${c.notes.map(esc).join('<br>')}</div>` : ''}`;
+    ${c.notes.length ? `<div class="sm adv">${c.notes.map(esc).join('<br>')}</div>` : ''}`;
 }
 // For each value: the nearest source used, how far away, how old, and whether it is measured or forecast.
 function sourcesCard(c) {
@@ -333,7 +349,7 @@ function sourcesCard(c) {
     ['Forecast', `${tag('forecast')} ${esc(c.sources?.wind?.name || '')} at the spot; waves: ${esc(c.sources?.wave?.name || '')}`],
     ['Clarity', c.water ? `${tag('measured')} ${esc(c.water.word)}, satellite view ${esc(fmtAge(c.water.t))}` : '--'],
   ];
-  return `<div class="card"><div class="lbl" style="margin-bottom:6px">Where this data comes from</div>
+  return `<div class="card adv"><div class="lbl" style="margin-bottom:6px">Where this data comes from</div>
     <table class="t src">${rows.map(([k, v]) => `<tr><td style="white-space:nowrap;font-weight:600">${k}</td><td>${v}</td></tr>`).join('')}</table>
     <div class="sm" style="margin-top:6px">Measured readings are used when a station within ${SETTINGS.data.measuredMaxMiles} mi has a fresh one. Otherwise the forecast for this exact spot is shown.</div></div>`;
 }
@@ -342,10 +358,10 @@ function nightHtml(c, rep, key) {
   const a = c.days[key], b = c.days[addDays(key, 1)] || dayAstro(addDays(key, 1), s.lat, s.lon);
   const hrs = c.rated.filter(r => r.t + HOUR > etTime(key, 17) && r.t < etTime(addDays(key, 1), 5) + HOUR);
   const slow = p?.slow?.[0];
-  return `<div class="row"><h1>${esc(s.name)} · Night</h1><button id="nightBtn" class="btn ghost small" style="min-height:44px">Day mode</button></div>
+  return `<div class="row"><h1>${esc(s.name)} · Night</h1><button id="nightBtn" class="btn ghost small" style="min-height:44px">Daytime</button></div>
     <div class="sm">${esc(fmtDate(etTime(key, 12)))} night · Sunset ${esc(fmtTime(a.sunset))}, sunrise ${esc(fmtTime(b.sunrise))}</div>
     ${wordBlock(p, rep.nightSummary, sid, 'night')}
-    ${alertBanners(c.alerts || [])}
+    ${alertBanners(c.alerts || [])}${headInBanner(c)}
     ${periodCard('NIGHT', p, sid, 'night')}
     <div class="card"><div class="lbl" style="margin-bottom:6px">Bite by the hour, 5 PM - 5 AM</div>${biteBar(hrs, true, r => `/spot/${sid}/hour/${r.t}`)}
       <div class="ticks"><span>5p</span><span>9p</span><span>1a</span><span>5a</span></div></div>

@@ -7,7 +7,7 @@ import { banner, back, tag } from './ui.js';
 import { store } from './store.js';
 import { SETTINGS } from './settings.js';
 import { MIGRATION, PATHS, routeDir, areaWord, dirWord, liveFront } from './migration.js';
-import { lang } from './i18n.js';
+import { lang, t } from './i18n.js';
 
 const L = () => window.L;
 const TEAL = '#0b6e74', ORANGE = '#c2410c';
@@ -34,8 +34,31 @@ function baseMap(el, opts = {}) {
     },
   });
   const chart = new Chart('', { maxZoom: 18, opacity: 1, attribution: 'NOAA charts' });
-  L().control.layers({ 'Street map': osm }, { 'NOAA nautical chart': chart }, { position: 'topright' }).addTo(m);
+  L().control.layers({ 'Street map': osm }, { 'NOAA nautical chart': chart, 'Rain radar': radarLayer() }, { position: 'topright' }).addTo(m);
   return m;
+}
+// Rain radar from RainViewer (free for personal use, credit shown). Their free pictures stop at
+// zoom 7, so closer in the same picture is shown larger. The newest picture is loaded when the
+// layer is turned on, and again every 10 minutes while it stays on.
+function radarLayer() {
+  const group = L().layerGroup();
+  let tiles = null, timer = 0;
+  const load = async () => {
+    try {
+      const j = await (await fetch('https://api.rainviewer.com/public/weather-maps.json', { cache: 'no-store' })).json();
+      const f = j.radar?.past?.[j.radar.past.length - 1];
+      if (!f) throw new Error('no radar');
+      const at = new Date(f.time * 1000).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+      const url = `${j.host}${f.path}/256/{z}/{x}/{y}/2/1_1.png`;
+      const attribution = `<span data-notr>${t('Rain radar')} ${at}</span>: <a href="https://www.rainviewer.com/" target="_blank" rel="noopener">RainViewer</a>`;
+      if (tiles) group.removeLayer(tiles);
+      tiles = L().tileLayer(url, { maxNativeZoom: 7, maxZoom: 18, opacity: 0.7, zIndex: 400, attribution });
+      group.addLayer(tiles);
+    } catch { /* no signal: try again at the next refresh */ }
+  };
+  group.on('add', () => { load(); timer = setInterval(load, 10 * 6e4); });
+  group.on('remove', () => { clearInterval(timer); if (tiles) group.removeLayer(tiles); tiles = null; });
+  return group;
 }
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'spot';
 
@@ -89,6 +112,7 @@ export function parsePoints(text, filename = '') {
 // ---------- adding and editing spots (tools on the Standard look; spots tappable on every look) ----------
 const ADD_TOOLS = `<label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="ms" type="search" placeholder="Find a point by name" aria-label="Find a point by name" autocomplete="off"></label>
     <div id="results" style="display:flex;flex-direction:column;gap:6px"></div>
+    <button id="hereBtn" class="btn small">&#128205; Save where I am as a spot</button>
     <div class="grid2"><label class="btn ghost small" style="border-style:dashed">&#8593; Upload GPS file<input id="file" type="file" accept=".gpx,.csv,.txt,.kml,.xml" hidden></label><button id="typeBtn" class="btn ghost small" style="border-style:dashed">Type a list</button></div>
     <div id="typeBox" hidden class="card"><label class="f">One point per line: name, latitude, longitude<textarea id="typed" placeholder="409 Hump, 24.5917, -80.5917&#10;Wreck A 24 35.500 N 80 35.500 W"></textarea></label><button id="typedAdd" class="btn small" style="margin-top:8px;width:100%">Add as my spots</button><div class="sm" style="margin-top:6px">Each point gets its own conditions page under the name you typed, with the nearest stations.</div></div>`;
 const SPOT_KEY = `<div style="display:flex;gap:14px;font-size:13px;color:var(--mute);flex-wrap:wrap"><span><span class="dot" style="background:${TEAL}"></span>My spots (tap one)</span><span><span class="dot" style="border:2px solid ${ORANGE}"></span>Uploaded, not added yet</span><span>Points stay on this phone only.</span></div>`;
@@ -176,6 +200,24 @@ function spotTools(shared, marksR) {
   draw();
   if (!document.getElementById('file')) return; // add tools are on the Standard look only
   document.getElementById('file').onchange = async e => { const f = e.target.files[0]; if (!f) return; addPoints(parsePoints(await f.text(), f.name), f.name); e.target.value = ''; };
+  // One tap on the water: your GPS position becomes a new spot. The position stays on this phone.
+  document.getElementById('hereBtn').onclick = e => {
+    const b = e.currentTarget;
+    if (!navigator.geolocation) { msg(banner('warn', 'info', 'This phone cannot share its location.')); return; }
+    b.disabled = true; msg(banner('info', 'info', 'Finding you...'));
+    navigator.geolocation.getCurrentPosition(pos => {
+      b.disabled = false; msg('');
+      const { latitude: lat, longitude: lon, accuracy } = pos.coords;
+      const name = prompt(t('Name for this spot'), `${t('My spot')} ${new Date().toLocaleDateString(lang() === 'es' ? 'es-US' : 'en-US', { month: 'short', day: 'numeric' })}`);
+      if (name == null) return;
+      const s = makeSpot({ name: name.trim() || t('My spot'), lat: +lat.toFixed(5), lon: +lon.toFixed(5) });
+      draw(); map.setView([s.lat, s.lon], Math.max(map.getZoom(), 11));
+      msg(banner('info', 'bell', `<span>Saved:</span> <b data-notr>${esc(s.name)}</b><br><span>Accurate to about ${Math.round(accuracy * 3.28084)} ft.</span> <a href="#/spot/${esc(s.id)}">Open it</a><br><span>Tap it on the map to change its name or kind.</span>`));
+    }, err => {
+      b.disabled = false;
+      msg(banner('warn', 'info', err.code === 1 ? 'Location is off. Turn it on for this app, then try again.' : 'Could not get your location. Try again in the open, away from buildings.'));
+    }, { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 });
+  };
   document.getElementById('typeBtn').onclick = () => { const b = document.getElementById('typeBox'); b.hidden = !b.hidden; };
   document.getElementById('typedAdd').onclick = () => addPoints(parsePoints(document.getElementById('typed').value), 'typed list');
   document.getElementById('ms').addEventListener('input', e => {

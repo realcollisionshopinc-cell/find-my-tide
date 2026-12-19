@@ -68,7 +68,7 @@ function askNight() {
     <div class="sm">${T('Night mode is red on black, easier on your eyes on the boat at night.', 'El modo noche es rojo sobre negro, más cómodo para la vista en el bote de noche.')}
       ${T('You can change this anytime in Settings.', 'Puedes cambiarlo cuando quieras en Ajustes.')}</div>`, { onClose: () => { mark(STEP.night); next(); } });
   d.querySelectorAll('[data-n]').forEach(b => b.onclick = () => {
-    const p = store.prefs(); Object.assign(p, LOOK[b.dataset.n]); delete p.nightOverride; store.setPrefs(p);
+    const p = store.prefs(); Object.assign(p, LOOK[b.dataset.n], { nightChosen: true }); delete p.nightOverride; store.setPrefs(p);
     mark(STEP.night); close(); go(location.hash || '#/'); next();
   });
 }

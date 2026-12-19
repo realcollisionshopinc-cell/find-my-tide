@@ -12,11 +12,20 @@ async function networkFirst(e, cacheName, fallback) {
   const slow = new Promise(res => setTimeout(() => res(null), SLOW_MS));
   try { return (await Promise.race([net, slow])) || saved; } catch { return saved; }
 }
-const SHELL = `shell-${VERSION}`, DATA = 'data', LIB = 'lib';
+const SHELL = `shell-${VERSION}`, DATA = 'data', LIB = 'lib', TILES = 'tiles';
+// Keep at most this many map pictures (about 60 MB); the oldest saved go first.
+const MAX_TILES = 4000;
+let putsSinceTrim = 0;
+async function trimTiles(cache) {
+  if (++putsSinceTrim < 100) return;
+  putsSinceTrim = 0;
+  const keys = await cache.keys();
+  for (const k of keys.slice(0, Math.max(0, keys.length - MAX_TILES))) await cache.delete(k);
+}
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/main.js', 'js/app.js', 'js/views.js', 'js/map.js', 'js/log.js', 'js/settingsview.js', 'js/ui.js', 'js/store.js',
   'js/data.js', 'js/score.js', 'js/astro.js', 'js/util.js', 'js/settings.js', 'js/spots.js', 'js/features.js', 'js/migration.js',
-  'js/i18n.js', 'js/es.js', 'js/onboard.js', 'js/marinas.js', 'data/marinas.json', 'js/checklist.js', 'js/checklist-data.js',
+  'js/i18n.js', 'js/es.js', 'js/onboard.js', 'js/marinas.js', 'data/marinas.json', 'js/checklist.js', 'js/checklist-data.js', 'js/more.js',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png'];
 const LIBS = ['https://unpkg.com/leaflet@1.9.4/dist/leaflet.css', 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'];
 
@@ -46,14 +55,32 @@ self.addEventListener('fetch', e => {
     e.respondWith(networkFirst(e, SHELL, () => caches.match('index.html')));
     return;
   }
-  // Map library and map tiles: cache first
-  if (url.hostname === 'unpkg.com' || url.hostname.endsWith('tile.openstreetmap.org')) {
+  // Map library: cache first
+  if (url.hostname === 'unpkg.com') {
     e.respondWith((async () => {
       const hit = await caches.match(e.request);
       if (hit) return hit;
       const r = await fetch(e.request);
-      if (r.ok && url.hostname === 'unpkg.com') (await caches.open(LIB)).put(e.request, r.clone());
+      if (r.ok) (await caches.open(LIB)).put(e.request, r.clone());
       return r;
+    })());
+    return;
+  }
+  // Street map and NOAA chart pictures you have looked at are kept, so those areas still show with
+  // no signal. (Only what you have viewed: the map's rules don't allow downloading areas in bulk.)
+  // A saved picture less than 7 days old is used right away; older ones are fetched again when there is signal.
+  if (url.hostname.endsWith('tile.openstreetmap.org') || url.hostname === 'gis.charttools.noaa.gov') {
+    e.respondWith((async () => {
+      const cache = await caches.open(TILES);
+      const hit = await cache.match(e.request);
+      if (hit && Date.now() - Date.parse(hit.headers.get('date') || 0) < 7 * 864e5) return hit;
+      try {
+        const r = await fetch(e.request);
+        if (r.ok) { await cache.put(e.request, r.clone()); trimTiles(cache); }
+        return r.ok || !hit ? r : hit;
+      } catch {
+        return hit || Response.error();
+      }
     })());
   }
   // Everything else (forecast APIs) goes to the network; the app keeps its own saved copy.

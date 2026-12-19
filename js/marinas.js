@@ -7,7 +7,7 @@ import { banner, back } from './ui.js';
 import { isIOS } from './onboard.js';
 
 const L = () => window.L;
-const K = { edits: 'marinaEdits', mine: 'marinaMine', hidden: 'marinaHidden', deleted: 'marinaDeleted', fav: 'marinaFav', notes: 'marinaNotes' };
+const K = { edits: 'marinaEdits', mine: 'marinaMine', hidden: 'marinaHidden', deleted: 'marinaDeleted', fav: 'marinaFav', notes: 'marinaNotes', bait: 'marinaBait' };
 const get = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode */ } };
 
@@ -282,6 +282,29 @@ function wireBackup() {
   };
 }
 
+// ---------- my bait reports (from your own visits; kept on this phone and in the marinas backup) ----------
+function baitReports(p) {
+  const list = get(K.bait, {})[p.id] || [];
+  return `<div class="lbl" style="margin-top:12px">My bait reports</div>
+    ${list.length ? list.slice(0, 3).map(r => `<div><b>${esc(r.date)}:</b> ${r.had ? `Had live bait${r.baits?.length ? ` (${r.baits.map(esc).join(', ')})` : ''}` : 'No live bait'}</div>`).join('') : '<div class="sm">None yet.</div>'}
+    <div class="sm" style="margin:4px 0 8px">From your own visits only. Not confirmed by the place.</div>
+    <div class="chips mini" id="mBaitPick" role="group" aria-label="Which bait">${BAITS.map(b => `<button type="button" class="chip" data-b="${esc(b)}" aria-pressed="false">${esc(b[0].toUpperCase() + b.slice(1))}</button>`).join('')}</div>
+    <div class="grid2" style="margin-top:8px"><button type="button" class="btn small" id="mBaitYes">They had live bait today</button><button type="button" class="btn ghost small" id="mBaitNo">No live bait today</button></div>`;
+}
+function wireBaitReports(p) {
+  const pick = document.getElementById('mBaitPick');
+  if (!pick) return;
+  pick.onclick = e => { const c = e.target.closest('[data-b]'); if (!c) return; c.classList.toggle('on'); c.setAttribute('aria-pressed', c.classList.contains('on')); };
+  const save = had => {
+    const all = get(K.bait, {}), baits = had ? [...pick.querySelectorAll('.chip.on')].map(c => c.dataset.b) : [];
+    all[p.id] = [{ date: todayKey(), had, baits }, ...(all[p.id] || []).filter(r => r.date !== todayKey())].slice(0, 10);
+    put(K.bait, all);
+    dispatchEvent(new HashChangeEvent('hashchange'));
+  };
+  document.getElementById('mBaitYes').onclick = () => save(true);
+  document.getElementById('mBaitNo').onclick = () => save(false);
+}
+
 // ---------- one place ----------
 route(/^\/marina\/([^/]+)$/, async pid => {
   const id = current();
@@ -317,6 +340,7 @@ route(/^\/marina\/([^/]+)$/, async pid => {
       <div style="font-size:18px;font-weight:700;margin:4px 0">${esc(baitText(p))}</div>${mark(p, 'bait', p.baitSold != null)}
       ${(baitOld == null || baitOld > 90) && p.baitSold?.length ?'<div class="mk warn">Bait info may be old. Call first.</div>' : ''}
       ${p.baitSold?.length ? `<div class="lbl" style="margin-top:10px">Bait hours</div>${p.baitHours === 'same' ? '<div>Same as the hours below</div>' : `<table class="t"><tbody>${hoursRows(p.baitHours)}</tbody></table>`}` : ''}
+      ${baitReports(p)}
     </div>
     <div class="card"><div class="lbl">Open days and hours</div><table class="t"><tbody>${hoursRows(p.hours)}</tbody></table>${mark(p, 'hours', !!p.hours)}</div>
     ${hasRamp ? `<div class="card"><div class="lbl">Boat launch</div><table class="t mtab"><tbody>
@@ -337,6 +361,7 @@ route(/^\/marina\/([^/]+)$/, async pid => {
       <button class="btn ghost small" id="mHide">${p.hidden ? 'Show again' : 'Hide'}</button>
       <button class="btn danger small" id="mDel">Delete</button>
     </div>`, 'marinas');
+  wireBaitReports(p);
   document.getElementById('mFav').onclick = e => { const on = toggleIn(K.fav, p.id); const b = e.currentTarget; b.classList.toggle('on', on); b.innerHTML = STAR(on); b.setAttribute('aria-pressed', on); };
   let tmr; document.getElementById('mNote').oninput = e => { clearTimeout(tmr); tmr = setTimeout(() => { const n = get(K.notes, {}); if (e.target.value.trim()) n[p.id] = e.target.value; else delete n[p.id]; put(K.notes, n); document.getElementById('mNoteSaved').textContent = 'Saved'; }, 400); };
   document.getElementById('mHide').onclick = () => { toggleIn(K.hidden, p.id); location.hash = '#/marinas/' + (p.area || 'all'); };

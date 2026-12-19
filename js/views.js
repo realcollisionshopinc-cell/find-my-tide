@@ -69,7 +69,7 @@ route(/^\/spot\/([^/]+)\/hour\/(\d+)$/, async (sid, t) => {
       <tr><td>Tide${tag(c.tide?.src?.label)}</td><td>${h.tide != null ? `${h.tide.toFixed(1)} ft` : '--'}</td></tr>
       <tr><td>Rain${tag('forecast')}</td><td>${h.rain != null ? Math.round(h.rain) + '%' : '--'}${h.stormChance != null ? `, storms in ${h.stormChance}% of forecasts` : ''}</td></tr>
       <tr><td>Pressure${tag('forecast')}</td><td>${h.pres != null ? `${mb2in(h.pres).toFixed(2)} in (${Math.round(h.pres)} mb)` : '--'}${h.pres3 != null ? `, ${h.pres3 > 0 ? '+' : ''}${h.pres3.toFixed(1)} mb in 3 hrs` : ''}</td></tr>
-      <tr><td>Air${tag('forecast')}</td><td>${h.air != null ? Math.round(h.air) + '&deg;F' : '--'}</td></tr>
+      <tr><td>Air${tag('forecast')}</td><td>${h.air != null ? Math.round(h.air) + '&deg;F' : '--'}${h.feels != null ? `, feels like ${Math.round(h.feels)}&deg;F` : ''}</td></tr>
       <tr><td>Clouds${tag('forecast')}</td><td>${h.cloud != null ? Math.round(h.cloud) + '%' : '--'}</td></tr>
     </tbody></table></div>`;
   show(html, 'home');

@@ -22,10 +22,24 @@ let loadLocal = async path => { const r = await fetch(path, { cache: 'no-cache' 
 let extraHeaders = {};
 export function configure(o) { if (o.cache) cache = o.cache; if (o.loadLocal) loadLocal = o.loadLocal; if (o.headers) extraHeaders = o.headers; }
 
-async function timedFetch(url, ms = 25000) {
+async function timedFetch1(url, ms) {
   const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
   const tm = ctl && setTimeout(() => ctl.abort(), ms);
   try { return await fetch(url, { signal: ctl?.signal, headers: extraHeaders }); } finally { if (tm) clearTimeout(tm); }
+}
+// The free forecast service (Open-Meteo) blocks bursts of requests ("too many requests").
+// Ask it at most 3 at a time, and if it says "too many", wait and try once more.
+const OM = /open-meteo\.com/, OM_MAX = 3;
+let omBusy = 0; const omQueue = [];
+async function timedFetch(url, ms = 25000) {
+  if (!OM.test(url)) return timedFetch1(url, ms);
+  if (omBusy >= OM_MAX) await new Promise(res => omQueue.push(res));
+  omBusy++;
+  try {
+    let r = await timedFetch1(url, ms);
+    if (r.status === 429) { await new Promise(res => setTimeout(res, 4000)); r = await timedFetch1(url, ms); }
+    return r;
+  } finally { omBusy--; omQueue.shift()?.(); }
 }
 // Returns { data, at, fresh, error }. Falls back to the last good copy when offline.
 export async function getJSON(url, { ttl = 30, key = url, text = false, force = false, check } = {}) {
@@ -358,7 +372,7 @@ export async function buildConditions(spot, shared, opts = {}) {
   const { lat, lon } = spot;
   const S = SETTINGS.data;
   const loc = `latitude=${lat}&longitude=${lon}`;
-  const wfields = 'wind_speed_10m,wind_gusts_10m,wind_direction_10m,pressure_msl,precipitation_probability,weather_code,cloud_cover,temperature_2m';
+  const wfields = 'wind_speed_10m,wind_gusts_10m,wind_direction_10m,pressure_msl,precipitation_probability,weather_code,cloud_cover,temperature_2m,apparent_temperature';
   const mfields = 'wave_height,wave_direction,wave_period,swell_wave_height,swell_wave_period,swell_wave_direction,wind_wave_height';
   const ofields = 'ocean_current_velocity,ocean_current_direction,sea_level_height_msl,sea_surface_temperature';
   const force = !!opts.force;
@@ -417,13 +431,13 @@ export async function buildConditions(spot, shared, opts = {}) {
 
   for (let i = 0; i < T.length; i++) {
     const t = T[i];
-    const w = {}, g = {}, d = {}, p = [], rain = [], storm = [], cloud = [], air = [], wts = [];
+    const w = {}, g = {}, d = {}, p = [], rain = [], storm = [], cloud = [], air = [], feels = [], wts = [];
     for (const m of models) {
       if (m.short === 'HRRR' && t > now + S.hrrrHours * HOUR) continue;
       const ws = get(H, 'wind_speed_10m', m.id, i);
       if (ws == null) continue;
       w[m.short] = ws; g[m.short] = get(H, 'wind_gusts_10m', m.id, i); d[m.short] = get(H, 'wind_direction_10m', m.id, i);
-      p.push(get(H, 'pressure_msl', m.id, i)); cloud.push(get(H, 'cloud_cover', m.id, i)); air.push(get(H, 'temperature_2m', m.id, i));
+      p.push(get(H, 'pressure_msl', m.id, i)); cloud.push(get(H, 'cloud_cover', m.id, i)); air.push(get(H, 'temperature_2m', m.id, i)); feels.push(get(H, 'apparent_temperature', m.id, i));
       const pp = get(H, 'precipitation_probability', m.id, i); if (pp != null) rain.push({ m: m.short, v: pp });
       const code = get(H, 'weather_code', m.id, i); if (code != null) storm.push(code >= 95 ? 1 : 0);
       wts.push(weightOf(m.short));
@@ -444,6 +458,7 @@ export async function buildConditions(spot, shared, opts = {}) {
       hr.stormChance = storm.length ? Math.round(100 * storm.reduce((a, b) => a + b, 0) / storm.length) : null;
       hr.cloud = avg(cloud);
       hr.air = avg(air); // air temperature, F
+      hr.feels = avg(feels); // feels like (wind and humidity counted), F
     }
     const mi = mIdx.get(t);
     if (MH && mi != null) {

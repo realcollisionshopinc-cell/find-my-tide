@@ -53,11 +53,14 @@ route(/^\/settings$/, async () => {
   const cl = loadCL();
   show(`${back('#/', 'Home')}<h1>Settings</h1>
     <div class="card" data-notr><b>${lang() === 'es' ? 'Idioma' : 'Language'}</b><div class="grid2" style="margin-top:8px"><button class="btn ${lang() === 'en' ? '' : 'ghost'} small" data-lang="en">English</button><button class="btn ${lang() === 'es' ? '' : 'ghost'} small" data-lang="es">Español</button></div></div>
+    <div class="card"><label class="toggle"><span><b>Simple mode</b><span class="sm" style="display:block">Spot pages show only the main things: GO or not, fish, best times, wind, waves, rain, tides. Tap Details on a spot for everything.</span></span><input type="checkbox" id="simple" ${p.simple ? 'checked' : ''}></label></div>
     <div class="card"><b>Appearance</b><div class="sm">Dark mode is easier on the eyes indoors. Night mode (red on black) still takes over at night if it is on.</div>
       ${[['light', 'Light'], ['dark', 'Dark'], ['system', 'Match my device']].map(([v, l]) => `<label class="toggle"><span>${l}</span><input type="radio" name="theme" value="${v}" ${theme === v ? 'checked' : ''}></label>`).join('')}</div>
+    <div class="card"><b>Text size</b><div class="sm">Bigger text is easier to read in bright sun.</div>
+      ${[['', 'Normal'], ['l', 'Large'], ['xl', 'Extra large']].map(([v, l]) => `<label class="toggle"><span>${l}</span><input type="radio" name="tsize" value="${v}" ${(p.textSize || '') === v ? 'checked' : ''}></label>`).join('')}</div>
     <div class="card"><b>Night mode</b><div class="sm">Red on black to protect night vision.</div>
       ${[['auto', 'Automatic: on after sunset, off at sunrise'], ['on', 'Always on'], ['off', 'Always off']].map(([v, l]) => `<label class="toggle"><span>${l}</span><input type="radio" name="night" value="${v}" ${p.night === v ? 'checked' : ''}></label>`).join('')}
-      <div class="sm">The Night mode / Day mode button on a spot switches by hand until the next sunrise or sunset.</div></div>
+      <div class="sm">The app stays light unless you pick night mode here. With Automatic, the Tonight / Daytime button on a spot also switches it until the next sunrise or sunset.</div></div>
     <div class="card"><b>Trip checklist</b>
       <label class="toggle"><span>Weather tips on the checklist</span><input type="checkbox" id="clTips" ${cl.tips ? 'checked' : ''}></label>
       <label class="toggle"><span>"Remind me to check the list" button</span><input type="checkbox" id="clRemind" ${cl.remind ? 'checked' : ''}></label></div>
@@ -65,10 +68,12 @@ route(/^\/settings$/, async () => {
     <div class="card"><b>Data status</b><table class="t"><tbody>${ages.map(([l, t]) => `<tr><td>${l}</td><td class="n">${t ? esc(fmtAge(Date.parse(t))) : 'not yet'}</td></tr>`).join('')}</tbody></table>
       <button class="btn ghost small" id="refresh" style="margin-top:8px;width:100%">Refresh everything now</button></div>
     ${installed() ? '' : '<div class="card"><b>Install the app</b><div class="sm" style="margin-bottom:8px">Put Find My Tide on your phone or computer.</div><button class="btn ghost small" id="install" style="width:100%">Install the app</button></div>'}
-    <div class="card"><b>Scoring</b><div class="sm">All rating and safety numbers are in <b>js/settings.js</b> in your GitHub repository. Edit it there and the app and alerts both use the new numbers. Changes you approve from the catch log apply on this phone right away.</div></div>`, 'home');
+    <div class="card"><b>Scoring</b><div class="sm">All rating and safety numbers are in <b>js/settings.js</b> in your GitHub repository. Edit it there and the app and alerts both use the new numbers. Changes you approve from the catch log apply on this phone right away.</div></div>`, 'settings');
 
-  document.querySelectorAll('input[name=night]').forEach(r => r.onchange = () => { const q = store.prefs(); q.night = r.value; delete q.nightOverride; store.setPrefs(q); go('#/settings'); });
+  document.querySelectorAll('input[name=night]').forEach(r => r.onchange = () => { const q = store.prefs(); q.night = r.value; q.nightChosen = true; delete q.nightOverride; store.setPrefs(q); go('#/settings'); });
   document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => setLang(b.dataset.lang));
+  document.getElementById('simple').onchange = e => { const q = store.prefs(); q.simple = e.target.checked; store.setPrefs(q); go('#/settings'); };
+  document.querySelectorAll('input[name=tsize]').forEach(r => r.onchange = () => { const q = store.prefs(); q.textSize = r.value; store.setPrefs(q); go('#/settings'); });
   document.querySelectorAll('input[name=theme]').forEach(r => r.onchange = () => { const q = store.prefs(); q.theme = r.value; store.setPrefs(q); go('#/settings'); });
   document.getElementById('install')?.addEventListener('click', showInstall);
   for (const [id, k] of [['clTips', 'tips'], ['clRemind', 'remind']]) document.getElementById(id).onchange = e => { const d = loadCL(); d[k] = e.target.checked; saveCL(d); };

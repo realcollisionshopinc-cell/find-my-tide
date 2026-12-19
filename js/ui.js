@@ -40,9 +40,19 @@ export function biteBar(rated, onlyNow, hrefFor) {
 
 const TABS = [['home', '#/', 'Home', '<path d="M3 11l9-8 9 8M5 10v10h14V10"/>'], ['map', '#/map', 'Map', '<path d="M9 4l-6 2v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>'],
   ['week', '#/week', 'Week', '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'], ['log', '#/log', 'Log', '<path d="M5 4h11l3 3v13H5z"/><path d="M8 10h8M8 14h8M8 18h5"/>'],
-  ['marinas', '#/marinas', 'Marinas', '<circle cx="12" cy="5" r="2"/><path d="M12 7v14M8 11h8M5 14a7 7 0 0014 0"/>'],
-  ['checklist', '#/checklist', 'Checklist', '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 9l2 2 4-4M8 16h8"/>']];
+  ['more', '#/more', 'More', '<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>']];
+// Screens reached from the More menu light up the More tab.
+const UNDER_MORE = new Set(['marinas', 'checklist', 'float', 'rules', 'settings']);
+// Big buttons on the More screen: [link, label, short line, icon]
+export const MORE = [
+  ['#/marinas', 'Marinas', 'Boat ramps, fuel and bait', '<circle cx="12" cy="5" r="2"/><path d="M12 7v14M8 11h8M5 14a7 7 0 0014 0"/>'],
+  ['#/checklist', 'Trip checklist', 'What to bring', '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 9l2 2 4-4M8 16h8"/>'],
+  ['#/float', 'Float plan', 'Text someone where you are going', '<path d="M3 17l3-6h12l3 6z"/><path d="M12 11V4l5 3-5 2"/>'],
+  ['#/rules', 'Fishing rules', 'Official FWC seasons and size limits', '<path d="M6 3h9l3 3v15H6z"/><path d="M9 10h6M9 14h6M9 18h3"/>'],
+  ['#/settings', 'Settings', 'Language, look, text size, alerts', '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>'],
+];
 export function tabBar(active) {
+  if (UNDER_MORE.has(active)) active = 'more';
   return `<nav class="tabs" aria-label="Main"><div>${TABS.map(([id, href, label, svg]) =>
     `<a href="${href}" class="${active === id ? 'on' : ''}" ${active === id ? 'aria-current="page"' : ''}><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">${svg}</svg>${label}</a>`).join('')}</div></nav>`;
 }

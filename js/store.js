@@ -33,7 +33,13 @@ export const store = {
   setPoints: p => save('points', p),
   log: () => load('catchLog', []),
   setLog: l => save('catchLog', l),
-  prefs: () => load('prefs', { night: 'auto', lastSpot: null, alerts: { fishDays: true, storms: true } }),
+  // Light by default, day and night. Night mode only when picked (Settings or the first-visit pop-up).
+  prefs: () => {
+    const p = load('prefs', { night: 'off', lastSpot: null, alerts: { fishDays: true, storms: true } });
+    // One time (Dec 18, 2026): "auto" used to be the default, so a saved "auto" that was never picked becomes "off".
+    if (!p.nightV2) { if (p.night === 'auto' && !p.nightChosen) p.night = 'off'; p.nightV2 = true; save('prefs', p); }
+    return p;
+  },
   setPrefs: p => save('prefs', p),
   overrides: () => load('scoreOverrides', {}),
   setOverrides: o => save('scoreOverrides', o),

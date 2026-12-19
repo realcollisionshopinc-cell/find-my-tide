@@ -23,9 +23,19 @@ export const FWC = {
   snook: ['Snook', 'https://myfwc.com/fishing/saltwater/recreational/snook/'],
   tarpon: ['Tarpon', 'https://myfwc.com/fishing/saltwater/recreational/tarpon/'],
   permit: ['Permit', 'https://myfwc.com/fishing/saltwater/recreational/permit/'],
+  // added Dec 18, 2026 (each link checked that day)
+  redDrum: ['Redfish (red drum)', 'https://myfwc.com/fishing/saltwater/recreational/red-drum/'],
+  trout: ['Spotted seatrout', 'https://myfwc.com/fishing/saltwater/recreational/spotted-seatrout/'],
+  cobia: ['Cobia', 'https://myfwc.com/fishing/saltwater/recreational/cobia/'],
+  trigger: ['Gray triggerfish', 'https://myfwc.com/fishing/saltwater/recreational/triggerfish/'],
+  hogfish: ['Hogfish', 'https://myfwc.com/fishing/saltwater/recreational/hogfish/'],
+  bonefish: ['Bonefish', 'https://myfwc.com/fishing/saltwater/recreational/bonefish/'],
+  sharks: ['Sharks', 'https://myfwc.com/fishing/saltwater/recreational/sharks/'],
+  lobster: ['Spiny lobster', 'https://myfwc.com/fishing/saltwater/recreational/lobster/'],
+  stoneCrab: ['Stone crab', 'https://myfwc.com/fishing/saltwater/recreational/stone-crab/'],
 };
 export const FWC_BY_TYPE = {
-  offshore: ['mahi', 'billfishTuna', 'wahoo', 'king', 'snappers', 'groupers', 'federal', 'all'],
-  reef: ['snappers', 'groupers', 'king', 'mahi', 'billfishTuna', 'wahoo', 'permit', 'federal', 'all'],
-  inlet: ['snook', 'tarpon', 'permit', 'snappers', 'king', 'all'],
+  offshore: ['mahi', 'billfishTuna', 'wahoo', 'king', 'snappers', 'groupers', 'cobia', 'trigger', 'sharks', 'federal', 'all'],
+  reef: ['snappers', 'groupers', 'hogfish', 'trigger', 'lobster', 'king', 'cobia', 'mahi', 'billfishTuna', 'wahoo', 'permit', 'federal', 'all'],
+  inlet: ['snook', 'tarpon', 'redDrum', 'trout', 'permit', 'bonefish', 'snappers', 'king', 'stoneCrab', 'all'],
 };
