@@ -23,8 +23,9 @@ const UA = { 'User-Agent': 'personal-fishing-conditions-app (GitHub Actions job)
 const NOW = new Date();
 const START = Date.now(); // the slow optional downloads are skipped once the job has run this long, so the site always publishes
 const iso = d => d.toISOString().replace(/\.\d+Z$/, 'Z');
-// Area covered: Texas coast / Houston to Villahermosa, east past Haiti, north to the South Carolina coast.
-const BOX = { s: 17.5, n: 34, w: -98, e: -71 };
+// Area covered (made bigger 2026-12-18): Mexico east to Bermuda, Venezuela north to Virginia.
+// Every source covers it: water temp, currents and depth are worldwide; clarity to 60 N; weed 0-38 N, 98-38 W.
+const BOX = { s: 10, n: 38, w: -98, e: -60 };
 const mapBox = step => `%5B(${BOX.n}):${step}:(${BOX.s})%5D%5B(${BOX.w}):${step}:(${BOX.e})%5D`;
 const KD_STEP = 4; // clarity: every 4th 750 m cell = 3.3 km
 const inBox = (la, lo) => la >= BOX.s && la <= BOX.n && lo >= BOX.w && lo <= BOX.e;
@@ -178,7 +179,7 @@ async function sstFor(t2, t5) {
 async function ocean() {
   const old = await readJSON('ocean.json');
   const [tc, ts] = await Promise.all([lastTime('noaacwBLENDEDNRTcurrentsDaily'), lastTime('noaacwBLENDEDsshDaily')]);
-  if (old?.time === tc && old?.sshTime === ts) return `unchanged (${tc})`;
+  if (old?.time === tc && old?.sshTime === ts && sameBox(old, 0.3)) return `unchanged (${tc})`;
   const [u, v, h] = await Promise.all([
     asciiRetry(`${ERD}/noaacwBLENDEDNRTcurrentsDaily.esriAscii?u_current%5B(${tc})%5D${mapBox(1)}`),
     asciiRetry(`${ERD}/noaacwBLENDEDNRTcurrentsDaily.esriAscii?v_current%5B(${tc})%5D${mapBox(1)}`),
@@ -191,6 +192,17 @@ async function ocean() {
   return `new ${tc}`;
 }
 
+// Sea floor depth: NOAA ETOPO 2022, every 4th 15-arc-second cell (about 1.8 km), in feet; land = no value.
+// It never changes, so it is only downloaded again when the area above changes.
+async function depth() {
+  if (sameBox(await readJSON('depth.json'))) return 'up to date';
+  const g = await asciiRetry(`https://coastwatch.pfeg.noaa.gov/erddap/griddap/ETOPO_2022_v1_15s.esriAscii?z%5B(${BOX.s}):4:(${BOX.n})%5D%5B(${BOX.w}):4:(${BOX.e})%5D`);
+  const val = Int16Array.from(g.v, z => isNaN(z) || z >= 0 ? NODATA : Math.min(32767, Math.round(-z * 3.28084)));
+  await writeJSON('depth.json', { lat0: +g.y0.toFixed(6), lon0: +g.x0.toFixed(6), dlat: g.d, dlon: g.d, nlat: g.nr, nlon: g.nc, scale: 1, enc: 'i16dgz',
+    source: 'NOAA ETOPO 2022 (15 arc-second sea floor model), shown at 1.8 km', units: 'ft below sea level', v64: pack(i16d(val, g.nc)) });
+  return `new: ${g.nc} x ${g.nr}`;
+}
+
 // Weed (sargassum): USF / NOAA AOML floating algae index, 7-day composite. A cell counts as weed when it is
 // well above the water around it, not saturated, in water over 65 ft deep, at least 3 mi from land or shallow banks
 // (the signal is unreliable there), and next to at least 2 other weed cells (real weed forms lines and mats).
@@ -201,6 +213,7 @@ async function weed() {
   const tw = (await get(`${UPW}/${DS}.csv?time%5B(last)%5D`)).split('\n')[2]?.trim();
   if (old?.time === tw && sameBox(old, 0.1, 'u8gz')) return `unchanged (${tw})`;
   const dj = await readJSON('depth.json'); if (!dj) throw new Error('depth.json missing');
+  if (!sameBox(dj)) return 'waiting for the new depth file (next run)';
   const dep = undelta(zlib.gunzipSync(Buffer.from(dj.v64, 'base64')), dj.nlon), dn = dep.length, dnc = dj.nlon, dnr = dj.nlat;
   const a = await asciiRetry(`${UPW}/${DS}.esriAscii?AFAI%5B(${tw})%5D%5B(${BOX.s}):2:(${BOX.n})%5D%5B(${BOX.w}):2:(${BOX.e})%5D`);
   const nc = a.nc, nr = a.nr, n = nc * nr;
@@ -395,6 +408,7 @@ await step('satellite water temp', sst);
 await step('satellite water clarity', clarity);
 const late = () => Date.now() - START > 15 * 60e3; // past 15 min: leave the extras for the next run
 await step('currents and eddies', () => late() ? 'skipped (out of time, next run)' : ocean());
+await step('sea floor depth', () => late() ? 'skipped (out of time, next run)' : depth());
 await step('weed (sargassum)', () => late() ? 'skipped (out of time, next run)' : weed());
 await step('forecast accuracy', () => skill(allSpots, obs));
 if (cfg) await step('phone alerts', () => alerts(cfg, allSpots));

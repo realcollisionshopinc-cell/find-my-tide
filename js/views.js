@@ -1,5 +1,5 @@
 // Hour-by-hour, why, details, rules, week and month screens.
-import { route, show, getCond, getShared, findSpot, app, current } from './app.js';
+import { route, show, getCond, getShared, findSpot, app, current, hi, scoreTxt } from './app.js';
 import { dayReport, safetyAt, biteClass, extendOutlook, outlookDay, tideState } from './score.js';
 import { modelRuns, hoursOfDay, zoneFirstPeriods, WIND_MODELS, WAVE_MODELS } from './data.js';
 import { HOUR, esc, fmtTime, fmtHour, fmtRange, fmtDate, fmtAge, fmtDayShort, todayKey, addDays, dayKey, etTime, arrow, compass, compassWord, rng, mb2in, fishText, min, max, avg } from './util.js';
@@ -161,13 +161,23 @@ route(/^\/week(?:\/([^/]+))?$/, async sidArg => {
   const days = [...Array(7)].map((_, n) => dayReport(c, addDays(todayKey(), n)));
   const bestD = days.filter(d => d.day && d.day.safety?.level !== 2).sort((a, b) => b.day.score - a.day.score)[0];
   const bestN = days.filter(d => d.night && d.night.safety?.level !== 2).sort((a, b) => b.night.score - a.night.score)[0];
+  // One row per day, like Home: date, safety symbol, word, fish; then best time, wind, waves, rain.
   const row = d => {
-    const w = d.day?.safety?.word, mark = [d === bestD ? 'best day' : '', d === bestN ? 'best night' : ''].filter(Boolean).join(' · ');
-    return `<a class="card tap" href="#/spot/${esc(spot.id)}/d/${d.key}" style="display:flex;flex-direction:column;gap:5px">
-      <div class="row"><span style="font-size:16px;font-weight:700">${esc(fmtDayShort(d.key))}${mark ? ` <span class="sm" style="color:var(--teal)">★ ${mark}</span>` : ''}</span><span class="sm">${d.ranges.day.rain != null ? Math.round(d.ranges.day.rain) + '% rain' : ''}</span>${pill(w)}</div>
-      <div class="row"><div><div class="sm">Day</div>${fish(d.day?.score ?? 0, 24)}</div><div><div class="sm">Night</div>${fish(d.night?.score ?? 0, 24)}</div></div>
-      <div class="sm">${d.day?.best ? `Best ${esc(fmtRange(d.day.best.a, d.day.best.b))}` : ''}${d.ranges.day.wind[1] != null ? ` · wind ${rng(d.ranges.day.wind[0], d.ranges.day.wind[1])} mph · waves ${rng(d.ranges.day.wave[0], d.ranges.day.wave[1], 1)} ft` : ''}${d.day?.confidence ? ` · ${esc(d.day.confidence.level)} confidence` : ''}</div>
-      ${d.day?.safety?.from ? `<div class="sm"><b>${esc(w)} ${esc(fmtRange(d.day.safety.from, d.day.safety.to))}</b>: ${esc(d.day.safety.why.join(', '))}</div>` : ''}</a>`;
+    const w = d.day?.safety?.word, cls = wordClass(w), icon = { GO: 'go', CAUTION: 'caution', NOGO: 'nogo' }[cls] || 'none';
+    const mark = [d === bestD ? 'Best day' : '', d === bestN ? 'Best night' : ''].filter(Boolean).join(' · ');
+    const [dn, dd] = fmtDayShort(d.key).split(' '), R = d.ranges.day;
+    const stats = [
+      d.day?.best ? `<span>${hi('hook', 13)}Best ${esc(fmtRange(d.day.best.a, d.day.best.b))}</span>` : '',
+      R.wind[1] != null ? `<span>${hi('wind', 13)}${rng(R.wind[0], R.wind[1])} mph</span>` : '',
+      R.wave[1] != null ? `<span>${hi('wave', 13)}${rng(R.wave[0], R.wave[1], 1)} ft</span>` : '',
+      R.rain != null ? `<span>${hi('rain', 13)}${Math.round(R.rain)}%</span>` : '',
+    ].join('');
+    return `<a class="srow wkrow${mark ? ' wkbest' : ''}" href="#/spot/${esc(spot.id)}/d/${d.key}"><span class="wkd"><b>${esc(dn)}</b><span>${esc(dd || '')}</span></span><span class="ring ${cls}">${scoreTxt(d.day?.score)}</span><span class="sb">
+      <span class="sl1"><b class="w ${cls}">${hi(icon, 16)} ${esc(w || '--')}</b>${fish(d.day?.score ?? 0, 15)}</span>
+      ${mark ? `<span class="sl2 wkmark">${hi('star', 13)} ${mark}</span>` : ''}
+      <span class="sl3">${stats}</span>
+      <span class="sl3 wkn"><span>Night</span>${fish(d.night?.score ?? 0, 13)}</span>
+      ${d.day?.safety?.from ? `<span class="sl4 ${cls}">${esc(fmtRange(d.day.safety.from, d.day.safety.to))}: ${esc(d.day.safety.why.join(', '))}</span>` : ''}</span></a>`;
   };
   // best spot each day, from spots already loaded
   const others = spots.map(s => app.conds.get(s.id)).filter(x => x?.rated);
@@ -178,10 +188,11 @@ route(/^\/week(?:\/([^/]+))?$/, async sidArg => {
     const bn = reps.filter(x => x.r.night && x.r.night.safety?.level !== 2).sort((a, b) => b.r.night.score - a.r.night.score)[0];
     return `<tr><td>${esc(fmtDayShort(k))}</td><td>${bd ? `${esc(bd.oc.spot.name)} <span class="sm">${bd.r.day.score}</span>` : '--'}</td><td>${bn ? `${esc(bn.oc.spot.name)} <span class="sm">${bn.r.night.score}</span>` : '--'}</td></tr>`;
   }).join('')}</tbody></table><div class="sm">Open Home first to load every spot.</div></div>` : '';
-  show(`<h1>This week</h1>${chips}
-    <div class="card"><b>Best day fishing:</b> ${bestD ? `${esc(fmtDayShort(bestD.key))}, ${esc(fishText(bestD.day.score))}${bestD.day.best ? `, ${esc(fmtRange(bestD.day.best.a, bestD.day.best.b))}` : ''}` : '--'}<br>
-      <b>Best night fishing:</b> ${bestN ? `${esc(fmtDayShort(bestN.key))}, ${esc(fishText(bestN.night.score))}${bestN.night.best ? `, ${esc(fmtRange(bestN.night.best.a, bestN.night.best.b))}` : ''}` : '--'}</div>
-    ${days.map(row).join('')}${across}
+  show(`<div><h1>This week</h1><div class="sm"><span data-notr>${esc(spot.name)}</span> · <span>tap a day for the full report</span></div></div>${chips}
+    <div class="slist"><div class="srow"><span class="sic GO">${hi('star', 22)}</span><span class="sb">
+      <span class="sl2"><b>Best day:</b> ${bestD ? `${esc(fmtDayShort(bestD.key))}, ${esc(fishText(bestD.day.score))}${bestD.day.best ? `, ${esc(fmtRange(bestD.day.best.a, bestD.day.best.b))}` : ''}` : '--'}</span>
+      <span class="sl2"><b>Best night:</b> ${bestN ? `${esc(fmtDayShort(bestN.key))}, ${esc(fishText(bestN.night.score))}${bestN.night.best ? `, ${esc(fmtRange(bestN.night.best.a, bestN.night.best.b))}` : ''}` : '--'}</span></span></div></div>
+    <div class="slist">${days.map(row).join('')}</div>${across}
     <a class="btn ghost" href="#/month/${esc(spot.id)}">Month outlook</a>`, 'week');
 });
 

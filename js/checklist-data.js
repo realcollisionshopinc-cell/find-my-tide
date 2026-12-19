@@ -1,6 +1,6 @@
 // Trip checklist: the saved lists (on this phone only, localStorage "checklists").
 // No screen code here, so Home and the spot pages can show the progress bar.
-import { t } from './i18n.js';
+import { t, tr } from './i18n.js';
 import { esc } from './util.js';
 
 const KEY = 'checklists';
@@ -18,8 +18,17 @@ function starter() {
   return { v: 1, current: list.id, tips: true, remind: true, groups, lists: [list] };
 }
 export function valid(d) { return !!(d && Array.isArray(d.lists) && d.lists.length && Array.isArray(d.groups) && d.lists.every(l => Array.isArray(l.items))); }
+// Names from the starter list that were never changed follow the language picked now (English or Spanish).
+const BUILT_IN = ['Boat trip', ...GROUPS, ...ITEMS.map(x => x[0])];
+function relabel(d) {
+  const now = new Map();
+  for (const n of BUILT_IN) { now.set(n, t(n)); now.set(tr(n), t(n)); }
+  const fix = o => { if (o && now.has(o.name)) o.name = now.get(o.name); };
+  d.groups.forEach(fix); d.lists.forEach(l => { fix(l); l.items.forEach(fix); });
+  return d;
+}
 export function loadCL() {
-  try { const d = JSON.parse(localStorage.getItem(KEY)); if (valid(d)) return d; } catch { /* broken copy: start over */ }
+  try { const d = JSON.parse(localStorage.getItem(KEY)); if (valid(d)) return relabel(d); } catch { /* broken copy: start over */ }
   const s = starter(); saveCL(s); return s;
 }
 export function saveCL(d) { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch { /* storage full */ } }

@@ -24,9 +24,47 @@ const ICON = {
   wifi: '<path d="M2 8a15 15 0 0120 0M5 12a10 10 0 0114 0M8.5 15.5a5 5 0 017 0"/><path d="M3 3l18 18"/>',
   storm: '<path d="M4 4l4 16M20 4l-4 16"/><path d="M12 2v6M9 22l3-6 3 6"/>',
 };
-export function banner(kind, icon, html) {
-  return `<div role="status" class="banner ${kind}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">${ICON[icon] || ICON.info}</svg><div>${html}</div></div>`;
+export function banner(kind, icon, html, closeId) {
+  return `<div role="status" class="banner ${kind}${closeId ? ' closable' : ''}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">${ICON[icon] || ICON.info}</svg><div>${html}</div>${closeId ? `<button class="bclose" data-close="${esc(closeId)}" aria-label="Close">&#10005;</button>` : ''}</div>`;
 }
+
+// Notices (warnings and notes at the top of Home and spot pages). Each kind can be turned off in Settings,
+// and each single notice can be closed with its X (it stays closed; a new or changed one shows again).
+export const NOTICE_KINDS = [
+  ['nhc', 'Hurricanes and tropical storms', true],
+  ['nws:Small Craft Advisory', 'Small Craft Advisory', true],
+  ['nws:Gale Warning', 'Gale Warning', true],
+  ['nws:Special Marine Warning', 'Special Marine Warning', true],
+  ['nws:Hazardous Seas Warning', 'Hazardous Seas Warning', true],
+  ['nws:Marine Weather Statement', 'Marine Weather Statement', false],
+  ['nws:Dense Fog Advisory', 'Dense Fog Advisory', false],
+  ['nws:Rip Current Statement', 'Rip Current Statement', false],
+  ['nws:other', 'Other weather service alerts', true],
+  ['headin', '"Head in by" warnings', true],
+  ['storm', 'Storms possible later today', true],
+  ['good', 'Good fishing days', false],
+  ['offline', 'No signal notes', false],
+  ['job', 'Data update job warning', false],
+  ['buoy', 'Old buoy readings note', false],
+];
+export const nwsKind = ev => NOTICE_KINDS.some(([k]) => k === 'nws:' + ev) ? 'nws:' + ev : 'nws:other';
+const readJSON = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch { return d; } };
+export function notice(kindKey, id, kind, icon, html) {
+  if ((readJSON('prefs', {}).noticesOff || []).includes(kindKey)) return '';
+  if (readJSON('closedNotices', {})[id]) return '';
+  return banner(kind, icon, html, id);
+}
+export function reopenNotices() { localStorage.removeItem('closedNotices'); }
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-close]');
+  if (!b) return;
+  e.preventDefault(); e.stopPropagation();
+  const all = readJSON('closedNotices', {}), now = Date.now();
+  for (const k of Object.keys(all)) if (now - all[k] > 45 * 864e5) delete all[k]; // forget after 45 days
+  all[b.dataset.close] = now;
+  localStorage.setItem('closedNotices', JSON.stringify(all));
+  b.closest('.banner')?.remove();
+});
 
 export function biteBar(rated, onlyNow, hrefFor) {
   const now = Date.now();
@@ -57,4 +95,4 @@ export function tabBar(active) {
     `<a href="${href}" class="${active === id ? 'on' : ''}" ${active === id ? 'aria-current="page"' : ''}><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">${svg}</svg>${label}</a>`).join('')}</div></nav>`;
 }
 export const loading = msg => `<div class="loading"><span class="spin"></span>${esc(msg)}</div>`;
-export const back = (href, label = 'Back') => `<a href="${href}" style="font-size:16px;font-weight:700;text-decoration:none;min-height:44px;display:inline-flex;align-items:center">&#8592; ${esc(label)}</a>`;
+export const back = (href, label = 'Back') => `<a class="back" href="${href}" style="font-size:16px;font-weight:700;text-decoration:none;min-height:44px;display:inline-flex;align-items:center">&#8592; ${esc(label)}</a>`;

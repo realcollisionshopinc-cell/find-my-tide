@@ -1,5 +1,5 @@
 // More menu, fishing rules (all fish) and the float plan.
-import { route, show } from './app.js';
+import { route, show, hi } from './app.js';
 import { esc } from './util.js';
 import { back, MORE } from './ui.js';
 import { store } from './store.js';
@@ -10,8 +10,8 @@ import { places } from './marinas.js';
 
 // ---------- More ----------
 route(/^\/more$/, () => {
-  show(`<h1>More</h1><div class="morelist">${MORE.map(([href, label, sub, svg]) =>
-    `<a class="card tap" href="${href}"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">${svg}</svg><span><b>${label}</b><span class="sm">${sub}</span></span></a>`).join('')}</div>`, 'more');
+  show(`<h1>More</h1><div class="slist">${MORE.map(([href, label, sub, svg]) =>
+    `<a class="srow" href="${href}"><span class="sic wic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">${svg}</svg></span><span class="sb"><span class="sl1"><b>${label}</b></span><span class="sl2">${sub}</span></span>${hi('chev', 18)}</a>`).join('')}</div>`, 'more');
 });
 
 // ---------- Fishing rules (official FWC pages only) ----------

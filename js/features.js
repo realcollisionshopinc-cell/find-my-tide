@@ -41,13 +41,17 @@ function milesTo(g, dist, lat, lon) {
 
 // ---------- contour lines (marching squares), chained into polylines ----------
 // val(i, j) returns a number or null (no data). keep(i, j) can drop squares (e.g. weak color changes).
-export function contour(g, val, level, keep) {
+// cells (optional): only look at these squares (i * nlon + j), much faster when only a few matter.
+export function contour(g, val, level, keep, cells) {
   const N = g.nlon, M = g.nlat, seg = [];
   const pt = (i1, j1, v1, i2, j2, v2) => { const t = (level - v1) / (v2 - v1 || 1e-9); return [g.lat0 + (i1 + (i2 - i1) * t) * g.dlat, g.lon0 + (j1 + (j2 - j1) * t) * g.dlon]; };
   // edge ids: bottom of square (i,j) = h(i,j); left = v(i,j)
   const H = (i, j) => (i * N + j) * 2, V = (i, j) => (i * N + j) * 2 + 1;
   const pts = new Map();
-  for (let i = 0; i < M - 1; i++) for (let j = 0; j < N - 1; j++) {
+  const todo = cells || { length: (M - 1) * (N - 1) }, all = !cells;
+  for (let q = 0; q < todo.length; q++) {
+    const i = all ? (q / (N - 1)) | 0 : (cells[q] / N) | 0, j = all ? q % (N - 1) : cells[q] % N;
+    if (i >= M - 1 || j >= N - 1) continue;
     const a = val(i, j), b = val(i, j + 1), c = val(i + 1, j + 1), d = val(i + 1, j);
     if (a == null || b == null || c == null || d == null) continue;
     const idx = (a >= level ? 1 : 0) | (b >= level ? 2 : 0) | (c >= level ? 4 : 0) | (d >= level ? 8 : 0);
@@ -88,9 +92,23 @@ export function contour(g, val, level, keep) {
         if (dir) ids.push(other); else ids.unshift(other);
       }
     }
-    if (ids.length >= 3 || seg.length < 50) lines.push(ids.map(x => pts.get(x)));
+    if (ids.length >= 3 || seg.length < 50) lines.push(smoothLine(ids.map(x => pts.get(x))));
   }
   return lines;
+}
+// Round off the corners of a grid-traced line (Chaikin's method, 2 passes) so it doesn't look jagged.
+export function smoothLine(p, passes = 2) {
+  for (let k = 0; k < passes && p.length >= 3; k++) {
+    const closed = p[0][0] === p[p.length - 1][0] && p[0][1] === p[p.length - 1][1];
+    const q = closed ? [] : [p[0]];
+    for (let i = 0; i < p.length - 1; i++) {
+      const a = p[i], b = p[i + 1];
+      q.push([a[0] * 0.75 + b[0] * 0.25, a[1] * 0.75 + b[1] * 0.25], [a[0] * 0.25 + b[0] * 0.75, a[1] * 0.25 + b[1] * 0.75]);
+    }
+    q.push(closed ? q[0] : p[p.length - 1]);
+    p = q;
+  }
+  return p;
 }
 
 // ---------- depth ----------

@@ -1,5 +1,5 @@
 // Catch log: kept on the phone, with backup export. Suggests scoring changes (asks first).
-import { route, show, getCond, findSpot, current, go } from './app.js';
+import { route, show, getCond, findSpot, current, go, hi } from './app.js';
 import { tideState } from './score.js';
 import { HOUR, esc, fmtTime, fmtDate, compass, todayKey, dayKey, avg } from './util.js';
 import { dayAstro } from './astro.js';
@@ -61,15 +61,16 @@ route(/^\/log(?:\/new\/([^/]+))?$/, async sidArg => {
 
   const list = log.slice(0, 30).map(e => {
     const m = matchOf(e);
-    return `<div class="card"><div class="row" style="font-size:15px;font-weight:700"><span>${esc(fmtDate(e.t))} · ${esc(e.spotName)}</span>${m ? `<b style="color:${m === 'Matched' ? 'var(--go)' : m === 'Missed' ? 'var(--nogo)' : 'var(--mute)'}">${m === 'Close' ? 'Rating close' : m}</b>` : ''}</div>
-      <div style="font-size:15px">${e.count} ${esc(e.fish || 'fish')}${e.size ? `, biggest ${e.size} in` : ''} · ${esc(fmtTime(e.t))}</div>
-      <div class="sm">${esc(condText(e.cond))}${e.notes ? ` · ${esc(e.notes)}` : ''}</div>
-      <button class="btn ghost small" data-del="${esc(e.id)}" style="margin-top:6px;min-height:44px">Delete</button></div>`;
+    return `<div class="srow"><span class="sic wic">${hi('fish', 22)}</span><span class="sb">
+      <span class="sl1"><b>${e.count} ${esc(e.fish || 'fish')}${e.size ? `, biggest ${e.size} in` : ''}</b>${m ? `<b class="lmatch" style="color:${m === 'Matched' ? 'var(--go)' : m === 'Missed' ? 'var(--nogo)' : 'var(--mute)'}">${m === 'Close' ? 'Rating close' : m}</b>` : ''}</span>
+      <span class="sl2">${esc(fmtDate(e.t))} · ${esc(fmtTime(e.t))} · ${esc(e.spotName)}</span>
+      <span class="sl3">${esc(condText(e.cond))}${e.notes ? ` · ${esc(e.notes)}` : ''}</span>
+      <button class="btn ghost small" data-del="${esc(e.id)}" style="margin-top:6px;min-height:40px;align-self:flex-start">Delete</button></span></div>`;
   }).join('');
 
   show(`<h1>Log a catch</h1><div id="lmsg"></div>${form}
     <div class="lbl">Recent${scored.length ? ` · Ratings matched ${matched} of ${scored.length} trips` : ''}</div>
-    ${list || '<div class="card">No catches logged yet.</div>'}
+    ${list ? `<div class="slist">${list}</div>` : '<div class="card">No catches logged yet.</div>'}
     ${patternsHtml(log)}
     ${suggestionsHtml(log)}
     <div class="card" style="display:flex;flex-direction:column;gap:8px"><b>Backup</b><div class="sm">Your log, spots and points live on this phone. Save a backup file now and then.</div>

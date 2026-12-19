@@ -1,6 +1,6 @@
 // Marinas: marinas and public boat launches on a map and in a list, for four areas.
 // Starting list: data/marinas.json. My changes are saved on this phone (see PLAN.md).
-import { route, show, current } from './app.js';
+import { route, show, current, hi } from './app.js';
 import { esc, todayKey, et, etTime, addDays, fmtHour } from './util.js';
 import { dayAstro } from './astro.js';
 import { banner, back } from './ui.js';
@@ -182,7 +182,8 @@ function wireFilters(refresh) {
 
 function item(p) {
   return `<div class="card mitem${p.hidden ? ' faded' : ''}" id="m-${esc(p.id)}" data-id="${esc(p.id)}">
-    <div class="row" style="align-items:flex-start">
+    <div class="row" style="align-items:flex-start;gap:12px">
+      <span class="sic wic">${hi(p.type === 'marina' ? (p.fuel ? 'fuel' : 'anchor') : 'ramp', 22)}</span>
       <button class="mhead" data-focus="${esc(p.id)}" aria-label="Show ${esc(p.name)} on the map">
         <b data-notr>${esc(p.name)}</b><span class="sm">${subLine(p)}</span>
         <span class="mst">${badge(p.st)}${p.dist != null ? `<span class="sm">${p.dist < 10 ? p.dist.toFixed(1) : Math.round(p.dist)} mi away</span>` : ''}</span>

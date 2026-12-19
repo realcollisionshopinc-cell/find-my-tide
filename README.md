@@ -69,7 +69,7 @@ measured, forecast or estimate, and shows its age.
 | Currents and eddies | NOAA blended satellite sea height, 25 km detail, daily | Shown only over water 300 ft or deeper; near shore, the tide current on each spot's page |
 | Break movement | Newest water temp picture vs. the 2 days before it | Missing day = no trail |
 
-Both maps (and the station list) cover the rectangle 17.5–34° N, 98–71° W: the Texas coast and Houston, south to Villahermosa, east past Haiti, north to the South Carolina coast.
+Both maps, depth, weed, currents and the station list cover the rectangle 10–38° N, 98–60° W: Mexico east to Bermuda, the Venezuela coast north to Virginia. Depth (`data/depth.json`) is rebuilt by the job only when this area changes.
 
 **Fish water.** On the water temp map, tap a fish (mahi, sailfish, wahoo, blackfin, yellowfin, kingfish, cobia, tarpon). Its best temps turn soft mint, water that is too cold or too warm is greyed out, and each spot shows its temp and the nearest best water. The ranges and depths are typical ones from fishing guides (an estimate); edit them in `fishTemps` in `js/settings.js`. Snapper and grouper are left out because they go by the bottom temp, not the surface. White dots with a navy ring mark up to 15 likely spots per fish (an estimate). A dot needs all of these: best temp, a temp break within 3 mi, the fish's depth range, and clear enough water (for offshore fish). Dots rank higher with a ledge, a color edge, weed nearby (for weed fish like mahi) or, once you have 5+ catches of that fish, the temps you caught them in. Dots are at least 30 mi apart. Tap a dot to see each reason. Tune them in `likely` in `js/settings.js`.
 
