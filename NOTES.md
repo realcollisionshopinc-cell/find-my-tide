@@ -71,3 +71,4 @@ Next:
 - Upload when the user says so (GitHub Desktop: Commit, Fetch, Pull, Push). Marinas goes up at the same time.
 
 - 2026-12-20: Temp break lines made thinner and softer (brkWeight 0.6-1.5, line opacity 0.8, lighter white edge) on Home and the Map tab. sw.js v15.
+- 2026-12-21: theme-color now matches the light page color (#edf1f4) so Safari's top strip blends in. The fill-behind-the-clock only works from the Home Screen icon (iOS reads status-bar-style when the icon is added). sw.js v16.

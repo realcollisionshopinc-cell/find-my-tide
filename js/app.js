@@ -68,7 +68,7 @@ export function applyTheme() {
   document.body.classList.toggle('text-xl', ts === 'xl');
   document.body.classList.toggle('simple', !!store.prefs().simple);
   applyBg(n);
-  document.querySelector('meta[name=theme-color]')?.setAttribute('content', n ? '#000000' : d ? '#0e1621' : '#f2f5f6');
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content', n ? '#000000' : d ? '#0e1621' : '#edf1f4');
 }
 window.matchMedia?.('(prefers-color-scheme: dark)').addEventListener?.('change', () => applyTheme());
 // The background the user picked in Settings: a color, or a picture behind a light veil. Not in night mode.
