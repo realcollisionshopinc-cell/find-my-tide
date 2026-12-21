@@ -38,7 +38,7 @@ function baseMap(el, opts = {}) {
   return m;
 }
 // Temp break lines are thinner when zoomed out, where many lines sit close together.
-const brkWeight = z => z <= 5 ? 0.9 : z <= 6 ? 1.2 : z <= 7 ? 1.7 : 2.4;
+const brkWeight = z => z <= 5 ? 0.6 : z <= 6 ? 0.8 : z <= 7 ? 1.1 : 1.5;
 // Home: the water temp map with temp breaks and a scored pin for each spot. Its own view (the Map tab keeps its own).
 let homeView = null, homeM = null;
 export function homeMap(el, spots) {
@@ -61,9 +61,9 @@ export function homeMap(el, spots) {
     if (homeM !== m) return;
     if (o) L().imageOverlay(o.url, o.bounds, { pane: 'pics', opacity: 0.8, interactive: false }).addTo(m);
     const lines = breakLines(g);
-    const halo = L().polyline(lines, { renderer: linesR, color: '#ffffff', opacity: 0.45, lineCap: 'round', lineJoin: 'round', interactive: false }).addTo(m);
-    const line = L().polyline(lines, { renderer: linesR, color: '#0b2540', opacity: 0.95, lineCap: 'round', lineJoin: 'round', interactive: false }).addTo(m);
-    const size = () => { const w = brkWeight(m.getZoom()); line.setStyle({ weight: w }); halo.setStyle({ weight: w + 2 }); };
+    const halo = L().polyline(lines, { renderer: linesR, color: '#ffffff', opacity: 0.3, lineCap: 'round', lineJoin: 'round', interactive: false }).addTo(m);
+    const line = L().polyline(lines, { renderer: linesR, color: '#0b2540', opacity: 0.8, lineCap: 'round', lineJoin: 'round', interactive: false }).addTo(m);
+    const size = () => { const w = brkWeight(m.getZoom()); line.setStyle({ weight: w }); halo.setStyle({ weight: w + 1.2 }); };
     size(); m.on('zoomend', size);
   })().catch(() => {});
   return {
@@ -697,7 +697,7 @@ async function mapPage(kind) {
       if (d2?.v) brkSets.push([breakLines(d2), `rgb(${COLORS.trail2})`, 2, 0.85]);
       if (d1?.v) brkSets.push([breakLines(d1), `rgb(${COLORS.trail1})`, 2.2, 0.9]);
     }
-    if (on.breaks && g?.v) brkSets.push([breakLines(g), '#0b2540', 2.6, 1]);
+    if (on.breaks && g?.v) brkSets.push([breakLines(g), '#0b2540', 2.6, 0.8]);
     // live migration: the newest picture against the one 3 days before
     migr = null;
     if (mapFish && MIGRATION[mapFish]?.routes.length && g?.v) {
@@ -713,7 +713,7 @@ async function mapPage(kind) {
     for (const n of ['brk', 'depth', 'edges', 'weed', 'currents', 'dots']) groups[n].clearLayers();
     const zf = brkWeight(map.getZoom()) / 2.4;
     for (const [lines, color, weight, opacity] of brkSets) {
-      if (color === '#0b2540') L().polyline(lines, { renderer: linesR, color: '#ffffff', baseW: weight + 2.4, weight: (weight + 2.4) * zf, opacity: 0.45, lineCap: 'round', lineJoin: 'round', interactive: false, smoothFactor: 1 }).addTo(groups.brk);
+      if (color === '#0b2540') L().polyline(lines, { renderer: linesR, color: '#ffffff', baseW: weight + 1.6, weight: (weight + 1.6) * zf, opacity: 0.3, lineCap: 'round', lineJoin: 'round', interactive: false, smoothFactor: 1 }).addTo(groups.brk);
       L().polyline(lines, { renderer: linesR, color, baseW: weight, weight: weight * zf, opacity, lineCap: 'round', lineJoin: 'round', interactive: false, smoothFactor: 1 }).addTo(groups.brk);
     }
     // depth: a faint dark edge under each white dashed line, so it shows on light colors too

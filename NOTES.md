@@ -69,3 +69,5 @@ Done (2026-12-17), tested locally, NOT uploaded:
 
 Next:
 - Upload when the user says so (GitHub Desktop: Commit, Fetch, Pull, Push). Marinas goes up at the same time.
+
+- 2026-12-20: Temp break lines made thinner and softer (brkWeight 0.6-1.5, line opacity 0.8, lighter white edge) on Home and the Map tab. sw.js v15.
