@@ -56,6 +56,8 @@ Done (2026-12-17), tested locally, NOT uploaded:
   floating type switch (.mseg), fish chips over the map, color key pill (#mleg); panel has day picker (.mday),
   layer tiles (.ltile, handler on #layerChips .ltile), spot tool tiles (.atile), source notes folded into
   details.minfo. Map opens on your spots (maxZoom 9). Spot/point panel sits in the right panel on computers.
+- iPhone app: page reaches up behind the clock (index.html status-bar-style black-translucent; clock text is
+  white). A soft dark shade (body::before, only in display-mode standalone) keeps the clock readable. sw.js v14.
 - Bigger map area (user picked "bigger everywhere"): update.mjs BOX 10-38 N, 98-60 W (was 17.5-34 N, 98-71 W).
   Checked coverage: ACSPO/blend/currents/ETOPO worldwide, Kd490 0-60 N 142-52 W, weed AFAI 0-38 N 98-38 W.
   New depth() step rebuilds depth.json from ETOPO_2022_v1_15s (coastwatch.pfeg) when the box changes; weed waits

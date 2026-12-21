@@ -604,3 +604,11 @@ body.night .ltile.on { border-color: var(--ink); }
 @media (max-width: 419px) { .mseg a svg { display: none; } .mseg a { font-size: 13px; } }
 @media (min-width: 900px) { body.homeview .mpwrap .leaflet-top.leaflet-right, body.homeview .mpwrap .leaflet-top.leaflet-left { top: 120px; } }
 @media (min-width: 900px) { body.homeview .sheet { left: auto; right: 0; width: 440px; } }
+/* iPhone app: the page reaches up behind the clock and battery (status bar style black-translucent in index.html).
+   A soft shade under the clock keeps its white text readable on light pages; it fades into the page. */
+@media (display-mode: standalone) { body::before { content: ''; position: fixed; left: 0; right: 0; top: 0; height: calc(env(safe-area-inset-top) + 14px); z-index: 1300; pointer-events: none;
+  background: linear-gradient(rgba(0, 0, 0, .32), rgba(0, 0, 0, .14) 60%, rgba(0, 0, 0, 0)); } }
+@supports not (top: env(safe-area-inset-top)) { body::before { display: none; } }
+/* map type switch: long names (Spanish "Claridad del agua") go onto two lines inside the button instead of spilling out */
+.mseg a { min-width: 0; padding: 3px 6px; overflow: hidden; }
+.mseg a span { min-width: 0; white-space: normal; text-align: center; line-height: 1.15; }
