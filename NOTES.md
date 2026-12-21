@@ -72,3 +72,4 @@ Next:
 
 - 2026-12-20: Temp break lines made thinner and softer (brkWeight 0.6-1.5, line opacity 0.8, lighter white edge) on Home and the Map tab. sw.js v15.
 - 2026-12-21: theme-color now matches the light page color (#edf1f4) so Safari's top strip blends in. The fill-behind-the-clock only works from the Home Screen icon (iOS reads status-bar-style when the icon is added). sw.js v16.
+- 2026-12-21: Fix: the clock shade used body::before, the same layer as the background picture, so in the Home Screen app the picture shrank to the top strip. The shade is now body::after. sw.js v17.
